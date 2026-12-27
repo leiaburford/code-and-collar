@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { COLLAR_TIERS, type CollarLevel, type Jurisdiction } from "@/lib/collars";
+import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { SCHOOLS } from "@/lib/ranks";
 
 type RankInfo = { name: string; minXp: number; next: { name: string; minXp: number } | null };
+type Collar = { level: number; name: string; emoji: string; minScore: number };
+type RarityTier = "common" | "uncommon" | "rare" | "ultra";
 
 type Player = {
   displayName: string | null;
@@ -14,28 +15,40 @@ type Player = {
   rank: RankInfo;
 };
 
-type PublicQuestion = {
+type PublicPrompt = {
   index: number;
   id: string;
-  collar: CollarLevel;
-  collarName: string;
-  collarSubtitle: string;
-  collarEmoji: string;
-  jurisdiction: Jurisdiction;
-  jurisdictionLabel: string;
-  category: string;
   prompt: string;
-  choices: string[];
+  jurisdiction: "civil" | "common" | "mixed";
+  jurisdictionLabel: string;
   timed: boolean;
   runSeconds: number;
-  basePoints: number;
 };
 
-type BestCollarInfo = {
-  level: CollarLevel;
-  name: string;
-  subtitle: string;
-  emoji: string;
+type ResultCell = {
+  index: number;
+  matched: boolean;
+  tier: RarityTier | null;
+  tierLabel: string | null;
+  points: number;
+  skipped: boolean;
+  timedOut: boolean;
+};
+
+type Summary = {
+  score: number;
+  correctCount: number;
+  answeredCount: number;
+  rank: number | null;
+  field: number;
+  streak: number;
+  xp: number;
+  rankName: string;
+  collar: Collar;
+  timedOutRun: boolean;
+  elapsedMs: number;
+  rarestFind: { term: string | null; tier: RarityTier | null; tierLabel: string | null; points: number } | null;
+  results: ResultCell[];
 };
 
 type RunState = {
@@ -44,25 +57,11 @@ type RunState = {
   correctCount: number;
   answered: number;
   runDurationMs: number;
-  question: PublicQuestion | null;
+  question: PublicPrompt | null;
   remainingMs: number;
-  results: { index: number; correct: boolean; timedOut?: boolean }[];
-  summary: {
-    score: number;
-    correctCount: number;
-    bestRunStreak: number;
-    rank: number | null;
-    field: number;
-    streak: number;
-    xp: number;
-    rankName: string;
-    results: boolean[];
-    timedOutRun: boolean;
-    elapsedMs: number;
-    timeRemainingMs: number;
-    timeBonus: number;
-    bestCollar: BestCollarInfo | null;
-  } | null;
+  results: ResultCell[];
+  collar: Collar;
+  summary: Summary | null;
 };
 
 type TodayPayload = {
@@ -74,46 +73,36 @@ type TodayPayload = {
   run: RunState | null;
 };
 
+type Example = { term: string; tier: RarityTier; tierLabel: string; points: number };
+
 type Feedback = {
-  correct: boolean;
-  timedOut: boolean;
-  runTimedOut: boolean;
-  correctIndex: number;
-  citation: string;
-  explanation: string;
-  collar: CollarLevel;
-  collarName: string;
-  collarEmoji: string;
-  jurisdictionLabel: string;
+  matched: boolean;
+  skipped?: boolean;
+  timedOut?: boolean;
+  term?: string;
+  tier?: RarityTier;
+  tierLabel?: string;
+  explanation?: string;
+  message?: string;
   points: number;
-  timeBonus: number;
-  multiplier: number;
-  runStreak: number;
   score: number;
   completed: boolean;
-  xpGained: number;
-  streak: number;
-  rank: string;
-  leveledUp: boolean;
+  rarestExamples?: Example[];
+  collar?: Collar;
 };
 
 type ReviewItem = {
   index: number;
-  collar: CollarLevel;
-  collarName: string;
-  collarEmoji: string;
-  jurisdiction: Jurisdiction;
-  jurisdictionLabel: string;
-  category: string;
   prompt: string;
-  choices: string[];
-  selectedIndex: number | null;
-  correctIndex: number;
-  correct: boolean;
-  timedOut: boolean;
+  jurisdictionLabel: string;
+  typed: string | null;
+  matched: string | null;
+  tierLabel: string | null;
   points: number;
-  citation: string;
-  explanation: string;
+  skipped: boolean;
+  timedOut: boolean;
+  explanation: string | null;
+  rarestExamples: Example[];
 };
 
 type BoardEntry = {
@@ -148,7 +137,7 @@ function formatCountdown(ms: number): string {
   return [hours, minutes, seconds].map((n) => String(n).padStart(2, "0")).join(":");
 }
 
-function formatRunClock(ms: number): string {
+function formatClock(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
   const minutes = Math.floor(total / 60);
   const seconds = total % 60;
@@ -157,27 +146,32 @@ function formatRunClock(ms: number): string {
 
 function formatElapsed(ms: number): string {
   const total = Math.max(0, Math.round(ms / 1000));
-  const minutes = Math.floor(total / 60);
-  const seconds = total % 60;
-  return `${minutes}:${String(seconds).padStart(2, "0")}`;
+  return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`;
 }
 
-function jurisdictionClass(j: Jurisdiction): string {
+function jurisdictionClass(j: string): string {
   if (j === "civil") return "pill pill-civil";
   if (j === "common") return "pill pill-common";
   return "pill pill-mixed";
 }
 
-function dukeLine(feedback: Feedback | null, completed: boolean): string {
-  if (completed && feedback?.runTimedOut) return "Clock hit zero! Good run. Check the board and your collar.";
-  if (completed && feedback?.leveledUp) return `Rank up to ${feedback.rank}! The collar fits.`;
-  if (completed) return "That's a wrap. Check the board and come back after midnight Central.";
-  if (!feedback) return "You've got this. One question at a time.";
-  if (feedback.correct && feedback.collar >= 8) return "Best-in-show answer! That one was a tough collar.";
-  if (feedback.correct && feedback.runStreak >= 3) return `That's a ${feedback.runStreak}-answer heater. Keep climbing.`;
-  if (feedback.correct) return "Yes. Clean answer. On to the next one.";
-  if (feedback.timedOut) return "Clock ran out. Shake it off — Sheppie has the cite.";
-  return "Missed that one. No shame. Read Sheppie's note and come back sharper.";
+function tierMark(cell: ResultCell): string {
+  if (!cell.matched) return "⬜";
+  if (cell.tier === "ultra") return "🏆";
+  if (cell.tier === "rare") return "🦴";
+  if (cell.tier === "uncommon") return "🐾";
+  return "🐕";
+}
+
+function dukeLine(feedback: Feedback | null): string {
+  if (!feedback) return "Type the answer you know. The rarer the find, the bigger the treat.";
+  if (feedback.timedOut) return "Clock ran out. Shake it off. Sheppie saved the cites.";
+  if (feedback.skipped) return "Skipped. Save your nose for the next prompt.";
+  if (feedback.tier === "ultra") return "Best in Show! That is a rare find.";
+  if (feedback.tier === "rare") return "Good nose. That one is a rare treat.";
+  if (feedback.tier === "uncommon") return "Sharp answer. Keep sniffing for the rarer ones.";
+  if (feedback.matched) return "Solid textbook answer. A rarer one would earn more.";
+  return "Not in the kennel. Try another answer or skip.";
 }
 
 async function api<T>(path: string, token: string | null, init?: RequestInit): Promise<T> {
@@ -195,8 +189,10 @@ export function GameApp() {
   const [today, setToday] = useState<TodayPayload | null>(null);
   const [view, setView] = useState<"home" | "play" | "feedback" | "results" | "review" | "board">("home");
   const [run, setRun] = useState<RunState | null>(null);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [typed, setTyped] = useState("");
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [miss, setMiss] = useState("");
+  const [shake, setShake] = useState(false);
   const [review, setReview] = useState<ReviewItem[] | null>(null);
   const [boardKind, setBoardKind] = useState<"today" | "all">("today");
   const [school, setSchool] = useState("All");
@@ -212,12 +208,13 @@ export function GameApp() {
   const [copied, setCopied] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [fetchedAt, setFetchedAt] = useState(Date.now());
-  const [remainingMs, setRemainingMs] = useState<number>(180_000);
-  const [clockSyncAt, setClockSyncAt] = useState<number>(Date.now());
-  const [clockBaseMs, setClockBaseMs] = useState<number>(180_000);
+  const [remainingMs, setRemainingMs] = useState(180_000);
+  const [clockSyncAt, setClockSyncAt] = useState(Date.now());
+  const [clockBaseMs, setClockBaseMs] = useState(180_000);
   const [inquiry, setInquiry] = useState({ firmName: "", email: "", phone: "", message: "" });
   const [inquiryDone, setInquiryDone] = useState(false);
   const timeoutSent = useRef(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   const player = today?.player ?? null;
   const completed = run?.status === "completed" || today?.run?.status === "completed";
@@ -278,7 +275,6 @@ export function GameApp() {
     return () => window.clearInterval(timer);
   }, [sponsors.length]);
 
-  // Continuous full-run countdown across Q1–Q9 (active in play and feedback while in_progress)
   useEffect(() => {
     if ((view !== "play" && view !== "feedback") || run?.status !== "in_progress") return;
     const timer = window.setInterval(() => {
@@ -287,15 +283,18 @@ export function GameApp() {
     return () => window.clearInterval(timer);
   }, [view, run?.status, clockBaseMs, clockSyncAt]);
 
-  // Auto-conclude cleanly when the unified run clock reaches 0
   useEffect(() => {
     if ((view !== "play" && view !== "feedback") || run?.status !== "in_progress") return;
     if (remainingMs <= 0 && !timeoutSent.current && !busy) {
       timeoutSent.current = true;
-      void submit(null, true);
+      void submit({ timedOut: true });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remainingMs, view, run?.status, busy]);
+
+  useEffect(() => {
+    if (view === "play") inputRef.current?.focus();
+  }, [view, run?.question?.index]);
 
   const countdown = useMemo(() => {
     if (!today) return "00:00:00";
@@ -346,8 +345,9 @@ export function GameApp() {
     try {
       const next = await api<RunState>("/api/run/start", token, { method: "POST" });
       setRun(next);
-      setSelected(null);
+      setTyped("");
       setFeedback(null);
+      setMiss("");
       syncClock(next.remainingMs);
       setView(next.status === "completed" ? "results" : "play");
     } catch (err) {
@@ -357,29 +357,51 @@ export function GameApp() {
     }
   }
 
-  async function submit(choice: number | null, timedOut = false) {
+  async function submit(payload: { answer?: string; skip?: boolean; timedOut?: boolean }) {
     if (!token || busy) return;
     setBusy(true);
     setError("");
     try {
-      const result = await api<{ feedback: Feedback; state: RunState }>("/api/run/answer", token, {
+      const result = await api<{
+        matched: boolean;
+        retry?: boolean;
+        message?: string;
+        feedback?: Feedback;
+        state: RunState;
+      }>("/api/run/answer", token, {
         method: "POST",
-        body: JSON.stringify({ choice, timedOut }),
+        body: JSON.stringify(payload),
       });
-      setFeedback(result.feedback);
       setRun(result.state);
       syncClock(result.state.remainingMs);
-      if (result.feedback.runTimedOut) {
-        await refreshToday();
-        setView("results");
-      } else {
-        setView("feedback");
+      if (result.retry) {
+        setMiss(result.message || "Not in the kennel — try another answer or skip");
+        setShake(true);
+        window.setTimeout(() => setShake(false), 450);
+        setView("play");
+        return;
+      }
+      if (result.feedback) {
+        setFeedback(result.feedback);
+        setMiss("");
+        if (result.feedback.timedOut || result.state.status === "completed" && result.feedback.timedOut) {
+          await refreshToday();
+          setView("results");
+        } else {
+          setView("feedback");
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not submit that answer.");
     } finally {
       setBusy(false);
     }
+  }
+
+  function onSubmitTyped(event: FormEvent) {
+    event.preventDefault();
+    if (!typed.trim()) return;
+    void submit({ answer: typed.trim() });
   }
 
   async function continueAfterFeedback() {
@@ -390,8 +412,9 @@ export function GameApp() {
       setFeedback(null);
       return;
     }
-    setSelected(null);
+    setTyped("");
     setFeedback(null);
+    setMiss("");
     setView("play");
   }
 
@@ -432,30 +455,17 @@ export function GameApp() {
   function shareCard(): string {
     const summary = run?.summary ?? today?.run?.summary;
     const results = summary?.results ?? [];
-    const rows = [0, 3, 6]
-      .map((start) =>
-        [0, 1, 2]
-          .map((offset) => {
-            const idx = start + offset;
-            const tier = COLLAR_TIERS[idx];
-            const ok = results[idx] === true;
-            return `${tier.emoji}${ok ? "🟩" : "🟥"}`;
-          })
-          .join(" "),
-      )
-      .join("\n");
+    const row = results.map((cell) => tierMark(cell)).join("");
     const rank = summary?.rank ? `Rank #${summary.rank}` : "Rank —";
-    const timeStr = summary
-      ? `${formatElapsed(summary.elapsedMs)}${summary.timedOutRun ? " (Time)" : ""}`
-      : "—";
-    const collarLine = summary?.bestCollar
-      ? `Best Collar: ${summary.bestCollar.emoji} ${summary.bestCollar.name}`
-      : "Best Collar: none yet";
+    const rarest = summary?.rarestFind?.term
+      ? `Rarest Find: ${summary.rarestFind.term} (${summary.rarestFind.tierLabel})`
+      : "Rarest Find: —";
     return [
       `Code & Collar #${today?.dayNumber ?? 1}`,
-      `${summary?.correctCount ?? 0}/9 · ${summary?.score ?? 0} pts · ⏱ ${timeStr} · ${rank} · Streak ${summary?.streak ?? 0}`,
-      collarLine,
-      rows,
+      `Rarity score ${summary?.score ?? 0} · ${summary?.collar?.name ?? "Puppy"} · ${summary?.answeredCount ?? 0}/9 answered · ${rank}`,
+      `Time ${summary ? formatElapsed(summary.elapsedMs) : "—"} · Streak ${summary?.streak ?? 0}`,
+      rarest,
+      row,
       "Sheppie & Duke Daily",
     ].join("\n");
   }
@@ -487,7 +497,6 @@ export function GameApp() {
   const summary = run?.summary ?? today?.run?.summary ?? null;
   const clockClass =
     remainingMs <= 20_000 ? "run-clock urgent" : remainingMs <= 45_000 ? "run-clock warn" : "run-clock";
-  const currentTier = question ? COLLAR_TIERS[question.collar - 1] : null;
 
   return (
     <div className="app-shell">
@@ -505,15 +514,13 @@ export function GameApp() {
         {view === "home" && (
           <>
             <section className="hero-card">
-              <img
-                src="/images/sheppie-duke.jpg"
-                alt="Sheppie, the Civil Code scholar, and Duke, the courtroom hype buddy"
-              />
+              <img src="/images/sheppie-duke.jpg" alt="Sheppie, the Civil Code scholar, and Duke, the courtroom hype buddy" />
               <div className="hero-copy">
                 <div className="kicker">Day {today?.dayNumber ?? "—"} · Resets midnight CT</div>
-                <h1>Nine questions. One 3:00 clock. Same run for every classmate.</h1>
+                <h1>Type your answer. The rarer the find, the higher the collar.</h1>
                 <p className="lede">
-                  Sheppie keeps the citations honest. Duke keeps the streak loud. Nine crisp questions, Louisiana Civil Law and Common Law, on one clock.
+                  Nine short prompts, one 3:00 clock. Louisiana Civil Law, Common Law, and Mixed Jurisdiction.
+                  Sheppie keeps the citations honest. Duke cheers the rare finds.
                 </p>
                 <div className="stats">
                   <div className="stat"><b>{player?.streak ?? 0}</b><span>Day streak</span></div>
@@ -536,7 +543,8 @@ export function GameApp() {
             <section className="panel">
               <h2>How the run works</h2>
               <p className="lede">
-                Every daily run is 9 crisp questions on one continuous 3:00 clock. The collars climb from Puppy to Best in Show as the questions get harder, mixing Louisiana Civil Law, Common Law, and Mixed Jurisdiction. Finish fast with a hot streak for a time bonus.
+                Type one legal answer for each prompt. A textbook answer earns fewer points. A rare or Best in Show answer earns more.
+                Your collar rank, from Puppy to Best in Show, comes from that rarity score. A wrong guess does not end the prompt: try again or skip while the clock runs.
               </p>
             </section>
           </>
@@ -545,8 +553,8 @@ export function GameApp() {
         {(view === "play" || view === "feedback") && run?.status === "in_progress" && (
           <div className={clockClass} role="timer" aria-live="polite">
             <div className="run-clock-row">
-              <span>Run Clock · Q{Math.min((run.answered ?? 0) + (view === "play" ? 1 : 0), 9)} of 9</span>
-              <span className="run-clock-time">⏱ {formatRunClock(remainingMs)}</span>
+              <span>Run Clock · Prompt {Math.min((run.answered ?? 0) + (view === "play" ? 1 : 0), 9)} of 9</span>
+              <span className="run-clock-time">⏱ {formatClock(remainingMs)}</span>
             </div>
             <div className="run-clock-bar" aria-hidden="true">
               <span style={{ width: `${Math.max(0, Math.min(100, (remainingMs / runDurationMs) * 100))}%` }} />
@@ -554,85 +562,69 @@ export function GameApp() {
           </div>
         )}
 
-        {view === "play" && question && currentTier && (
+        {view === "play" && question && (
           <section className="question-card">
-            <div className="collar-track">
-              <div className="collar-track-top">
-                <div className="collar-title">
-                  <span>{question.collarEmoji}</span>
-                  <span>Collar {question.collar} · {question.collarName}</span>
-                </div>
-                <span className="collar-pill">{question.collarSubtitle}</span>
-              </div>
-              <div className="collar-ladder" aria-label={`Collar ${question.collar} of 9`}>
-                {COLLAR_TIERS.map((tier, idx) => {
-                  const past = run?.results.find((r) => r.index === idx);
-                  const cls =
-                    idx === question.index
-                      ? "collar-step now"
-                      : past
-                        ? past.correct
-                          ? "collar-step ok"
-                          : "collar-step miss"
-                        : "collar-step";
-                  return <span key={tier.level} className={cls} title={`Collar ${tier.level}: ${tier.name}`} />;
-                })}
-              </div>
+            <div className="round-label">
+              <span>Prompt {question.index + 1} of 9</span>
+              <span>Score {run?.score ?? 0} · {run?.collar?.name ?? "Puppy"}</span>
             </div>
-
             <div className="meta-pills">
               <span className={jurisdictionClass(question.jurisdiction)}>{question.jurisdictionLabel}</span>
-              <span className="pill pill-cat">{question.category}</span>
-              <span className="pill pill-cat">{question.basePoints} pts</span>
             </div>
-
             <p className="prompt">{question.prompt}</p>
-            <div className="choices">
-              {question.choices.map((choice, index) => (
-                <button
-                  key={choice}
-                  className={`choice ${selected === index ? "selected" : ""}`}
-                  onClick={() => setSelected(index)}
-                >
-                  {choice}
-                </button>
-              ))}
-            </div>
-            <div className="stack">
-              <button className="btn btn-primary" disabled={selected === null || busy} onClick={() => void submit(selected)}>
-                Lock answer
-              </button>
-            </div>
+            <form onSubmit={onSubmitTyped}>
+              <label className="small muted" htmlFor="typed-answer">Type your answer</label>
+              <input
+                id="typed-answer"
+                ref={inputRef}
+                className={`typed-input ${shake ? "shake" : ""}`}
+                value={typed}
+                maxLength={120}
+                autoComplete="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                placeholder="Type a legal term"
+                onChange={(event) => setTyped(event.target.value)}
+              />
+              {miss && <p className="kennel-miss" role="status">{miss}</p>}
+              <div className="stack">
+                <button className="btn btn-primary" type="submit" disabled={!typed.trim() || busy}>Submit answer</button>
+                <button className="btn btn-ghost" type="button" disabled={busy} onClick={() => void submit({ skip: true })}>Skip</button>
+              </div>
+            </form>
           </section>
         )}
 
         {view === "feedback" && feedback && (
           <section className="feedback-card">
             <div className="kicker">
-              {feedback.collarEmoji} {feedback.collarName} · {feedback.jurisdictionLabel} ·{" "}
-              {feedback.correct ? "Correct" : feedback.timedOut ? "Time" : "Not quite"} · +{feedback.points} pts
+              {feedback.matched ? `${feedback.tierLabel} · +${feedback.points} pts` : feedback.skipped ? "Skipped · 0 pts" : "Time"}
             </div>
+            {feedback.matched && <h2 style={{ marginTop: 8 }}>{feedback.term}</h2>}
             <div className="mascot-row" style={{ marginTop: 12 }}>
               <img className="sheppie-crop" src="/images/sheppie.jpg" alt="Sheppie" />
               <div>
                 <h2>Sheppie&apos;s note</h2>
-                <p className="lede">{feedback.explanation}</p>
-                <span className="cite">{feedback.citation}</span>
+                <p className="lede">{feedback.explanation || feedback.message}</p>
               </div>
             </div>
             <div className="mascot-row" style={{ marginTop: 14 }}>
               <img className="duke-crop" src="/images/duke.jpg" alt="Duke" />
-              <div className="duke-line">{dukeLine(feedback, feedback.completed)}</div>
+              <div className="duke-line">{dukeLine(feedback)}</div>
             </div>
-            {(feedback.multiplier > 1 || feedback.timeBonus > 0) && (
-              <p className="small muted" style={{ marginTop: 10 }}>
-                {feedback.multiplier > 1 ? `Streak multiplier ×${feedback.multiplier.toFixed(1)}. ` : ""}
-                {feedback.timeBonus > 0 ? `Run time bonus +${feedback.timeBonus} pts!` : ""}
-              </p>
+            {feedback.rarestExamples && feedback.rarestExamples.length > 0 && (
+              <div className="notice">
+                <b>Best in Show examples</b>
+                <ul className="example-list">
+                  {feedback.rarestExamples.map((example) => (
+                    <li key={example.term}>{example.term} · {example.tierLabel} · {example.points} pts</li>
+                  ))}
+                </ul>
+              </div>
             )}
             <div className="stack">
               <button className="btn btn-primary" onClick={() => void continueAfterFeedback()}>
-                {feedback.completed ? "See results" : "Next question"}
+                {feedback.completed ? "See results" : "Next prompt"}
               </button>
             </div>
           </section>
@@ -644,46 +636,37 @@ export function GameApp() {
             <div className="kicker" style={{ marginTop: 14 }}>
               Day {today?.dayNumber} complete {summary.timedOutRun ? "· Clock expired" : ""}
             </div>
-            <h1>{summary.correctCount}/9 · {summary.score} points</h1>
+            <h1>{summary.score} rarity points</h1>
             <p className="lede">
-              {summary.rank ? `#${summary.rank} of ${summary.field} on today's board. ` : "Your score is on the board. "}
-              Time: {formatElapsed(summary.elapsedMs)}
-              {summary.timeBonus > 0 ? ` (+${summary.timeBonus} time bonus)` : ""} · Streak {summary.streak} · {summary.rankName}.
+              Collar rank: {summary.collar.emoji} {summary.collar.name}. {summary.answeredCount}/9 prompts answered.
+              {summary.rank ? ` #${summary.rank} of ${summary.field} on today's board.` : ""} Time {formatElapsed(summary.elapsedMs)}.
             </p>
-
             <div className="collar-result-banner">
-              <div className="kicker">Best Collar Earned</div>
-              {summary.bestCollar ? (
+              <div className="kicker">Rarest Find</div>
+              {summary.rarestFind?.term ? (
                 <>
-                  <h2>
-                    {summary.bestCollar.emoji} {summary.bestCollar.name}
-                  </h2>
-                  <p>{summary.bestCollar.subtitle}</p>
+                  <h2>{summary.rarestFind.term}</h2>
+                  <p>{summary.rarestFind.tierLabel} · {summary.rarestFind.points} pts</p>
                 </>
               ) : (
                 <>
-                  <h2>🐾 Still a Puppy</h2>
-                  <p>No collars earned today. Review Sheppie&apos;s notes and come back tomorrow.</p>
+                  <h2>🐾 No rare find yet</h2>
+                  <p>No matched answers this run.</p>
                 </>
               )}
             </div>
-
-            <div className="result-grid-9">
-              {COLLAR_TIERS.map((tier, index) => {
-                const ok = summary.results[index] === true;
-                return (
-                  <div className={`collar-cell ${ok ? "ok" : "miss"}`} key={tier.level}>
-                    <span>{tier.emoji} {tier.name}</span>
-                    <span>{ok ? "🟩" : "🟥"}</span>
-                  </div>
-                );
-              })}
+            <div className="rarity-grid" aria-label="Rarity grid">
+              {summary.results.map((cell) => (
+                <div className="rarity-cell" key={cell.index} title={cell.tierLabel ?? "No match"}>
+                  <span>{tierMark(cell)}</span>
+                  <span className="small">{cell.points}</span>
+                </div>
+              ))}
             </div>
-
             <div className="notice">Next run unlocks at midnight Central. Countdown: {countdown}</div>
             <pre className="notice" style={{ whiteSpace: "pre-wrap", fontFamily: "inherit" }}>{shareCard()}</pre>
             <div className="stack">
-              <button className="btn btn-primary" onClick={() => void copyShare()}>{copied ? "Copied!" : "Copy shareable score card"}</button>
+              <button className="btn btn-primary" onClick={() => void copyShare()}>{copied ? "Copied" : "Copy shareable score card"}</button>
               <button className="btn btn-secondary" onClick={() => void openReview()}>Review today&apos;s answers</button>
               <button className="btn btn-ghost" onClick={() => void openBoard("today")}>Live leaderboard</button>
               <button className="btn btn-ghost" onClick={() => setView("home")}>Back to the kennel</button>
@@ -696,18 +679,14 @@ export function GameApp() {
             <h2>Review today&apos;s answers</h2>
             {review.map((item) => (
               <article key={item.index} style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
-                <div className="meta-pills" style={{ marginTop: 0 }}>
-                  <span className="pill pill-cat">{item.collarEmoji} {item.collarName}</span>
-                  <span className={jurisdictionClass(item.jurisdiction)}>{item.jurisdictionLabel}</span>
-                  <span className="pill pill-cat">
-                    {item.correct ? "Correct" : item.timedOut ? "Timed out" : "Missed"} · {item.points} pts
-                  </span>
-                </div>
+                <div className="small muted">Prompt {item.index + 1} · {item.jurisdictionLabel} · {item.points} pts{item.tierLabel ? ` · ${item.tierLabel}` : ""}</div>
                 <p className="prompt" style={{ fontSize: "1rem" }}>{item.prompt}</p>
-                <p className="small">Your answer: {item.selectedIndex === null ? "No answer" : item.choices[item.selectedIndex]}</p>
-                <p className="small">Correct: {item.choices[item.correctIndex]}</p>
-                <p className="lede">{item.explanation}</p>
-                <span className="cite">{item.citation}</span>
+                <p className="small">Your answer: {item.typed ?? (item.skipped ? "Skipped" : item.timedOut ? "Time ran out" : "No answer")}</p>
+                <p className="small">Matched: {item.matched ?? "—"}</p>
+                {item.explanation && <p className="lede">{item.explanation}</p>}
+                {item.rarestExamples.length > 0 && (
+                  <p className="small muted">Best in Show examples: {item.rarestExamples.map((example) => example.term).join(", ")}</p>
+                )}
               </article>
             ))}
             <div className="stack">
@@ -719,7 +698,7 @@ export function GameApp() {
         {view === "board" && (
           <section className="panel">
             <h2>{boardKind === "today" ? "Today's leaderboard" : "All-time XP"}</h2>
-            <p className="lede">Sample classmates keep the board lively on day one. Your real score ranks with everyone who finished.</p>
+            <p className="lede">Sample classmates keep the board lively. Your rarity score ranks with everyone who finished.</p>
             <div className="stack">
               <button className="btn btn-ghost" onClick={() => void openBoard("today", school)}>Today</button>
               <button className="btn btn-ghost" onClick={() => void openBoard("all", school)}>All-time XP</button>
@@ -751,7 +730,7 @@ export function GameApp() {
 
         {error && <p className="error">{error}</p>}
         <p className="disclaimer">
-          Educational study aid for Louisiana Civil Law and Common Law. Not legal advice. Citations reflect the Louisiana Civil Code, Revised Statutes, and standard common-law authorities as checked for this quiz.
+          Educational study aid for Louisiana Civil Law and Common Law. Not legal advice.
         </p>
       </main>
 
@@ -800,7 +779,7 @@ export function GameApp() {
           <div className="modal" role="dialog" aria-labelledby="sponsor-title">
             <h2 id="sponsor-title">Sponsor a Banner</h2>
             <p className="lede">
-              Code &amp; Collar runs a persistent bottom banner for Louisiana law firms. Sample placements show the format. A real banner includes the firm name, a short recruiting or practice line, and a call to action, seen by students on every screen of the daily run.
+              Code &amp; Collar runs a persistent bottom banner for Louisiana law firms. Sample placements show the format.
             </p>
             {inquiryDone ? (
               <div className="notice">Inquiry saved. The Code &amp; Collar team can review it from the sponsor leads.</div>

@@ -666,3 +666,60 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
   border-color: rgba(122, 31, 43, 0.28);
   background: #fbf4f2;
 }
+
+
+.typed-input {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 14px;
+  font-size: 1.05rem;
+  background: #fffdf8;
+  color: var(--ink);
+}
+
+.typed-input:focus {
+  outline: 2px solid var(--gold);
+  border-color: var(--gold);
+}
+
+.typed-input.shake {
+  animation: kennel-shake 0.4s ease;
+  border-color: var(--burgundy);
+}
+
+@keyframes kennel-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.kennel-miss {
+  margin: 10px 0 0;
+  color: var(--burgundy);
+  font-weight: 700;
+}
+
+.example-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+.rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.rarity-cell {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 8px 2px;
+  border-radius: 12px;
+  background: var(--parchment);
+  border: 1px solid var(--line);
+  font-size: 1rem;
+}
