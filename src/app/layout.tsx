@@ -15,8 +15,9 @@ const sans = Source_Sans_3({
 });
 
 export const metadata: Metadata = {
-  title: "Code & Collar",
-  description: "A daily Louisiana Civil Law quiz for law students, with Sheppie and Duke.",
+  title: "Code & Collar · Mixed Jurisdiction Daily",
+  description:
+    "A daily Louisiana Civil Law & Common Law depth-dive quiz for law students, with Sheppie and Duke.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

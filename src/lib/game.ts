@@ -1,9 +1,27 @@
 import { QUESTION_BY_ID } from "@/data/questions";
 import { sql } from "@/lib/db";
-import { choiceOrder, dailyQuestionIds, gradeChoice, publicQuestion, type PublicQuestion } from "@/lib/daily";
+import {
+  choiceOrder,
+  dailyQuestionIds,
+  gradeChoice,
+  publicQuestion,
+  type PublicQuestion,
+} from "@/lib/daily";
 import { newId, type PlayerRow } from "@/lib/auth";
+import {
+  JURISDICTION_LABEL,
+  maxDepthFromResults,
+  tierForDepth,
+  type DepthTier,
+} from "@/lib/depths";
 import { rankForXp } from "@/lib/ranks";
-import { BENCH_SECONDS, scoreAnswer, xpForCompletedRun } from "@/lib/scoring";
+import {
+  computeRunTimeBonus,
+  RUN_DURATION_MS,
+  RUN_DURATION_SECONDS,
+  scoreAnswer,
+  xpForCompletedRun,
+} from "@/lib/scoring";
 import { ctDate, dayNumber, msUntilNextMidnightCT, previousCtDate } from "@/lib/time";
 
 export type AnswerRecord = {
@@ -41,7 +59,7 @@ function parseJson<T>(value: string, fallback: T): T {
   }
 }
 
-function startedAtMs(value: string | Date | null): number {
+function toMs(value: string | Date | null): number {
   if (!value) return Date.now();
   return new Date(value).getTime();
 }
@@ -52,16 +70,87 @@ export function todayMeta() {
     date,
     dayNumber: dayNumber(date),
     msUntilReset: msUntilNextMidnightCT(),
+    runDurationSeconds: RUN_DURATION_SECONDS,
   };
 }
 
 async function getRun(playerId: string, date: string): Promise<RunRow | null> {
-  const rows = await sql<RunRow>("select * from daily_runs where player_id = $1 and play_date = $2", [playerId, date]);
+  const rows = await sql<RunRow>(
+    "select * from daily_runs where player_id = $1 and play_date = $2",
+    [playerId, date],
+  );
   return rows[0] ?? null;
 }
 
 function ordersFor(date: string, ids: string[]): number[][] {
   return ids.map((id) => choiceOrder(date, id));
+}
+
+function runRemainingMs(run: RunRow): number {
+  const elapsed = Date.now() - toMs(run.started_at);
+  return Math.max(0, RUN_DURATION_MS - elapsed);
+}
+
+async function finalizePlayerCompletion(
+  player: PlayerRow,
+  date: string,
+  finalScore: number,
+): Promise<{ playerAfter: PlayerRow; xpGained: number; streakAfter: number; previousRank: string }> {
+  const previousRank = rankForXp(player.xp).name;
+  const yesterday = previousCtDate(date);
+  const streakAfter = player.last_completed_date === yesterday ? player.streak + 1 : 1;
+  const xpGained = xpForCompletedRun(finalScore, streakAfter);
+  const rows = await sql<PlayerRow>(
+    `update players
+        set xp = xp + $1,
+            streak = $2,
+            last_completed_date = $3
+      where id = $4
+      returning *`,
+    [xpGained, streakAfter, date, player.id],
+  );
+  return {
+    playerAfter: rows[0] ?? player,
+    xpGained,
+    streakAfter,
+    previousRank,
+  };
+}
+
+async function autoExpireIfNeeded(player: PlayerRow, run: RunRow): Promise<{ player: PlayerRow; run: RunRow }> {
+  if (run.status !== "in_progress") return { player, run };
+  const elapsed = Date.now() - toMs(run.started_at);
+  if (elapsed <= RUN_DURATION_MS + 1500) return { player, run };
+
+  const answers = parseJson<AnswerRecord[]>(run.answers, []);
+  const filled: AnswerRecord[] = [...answers];
+  for (let i = filled.length; i < 9; i += 1) {
+    filled.push({
+      index: i,
+      choice: null,
+      correct: false,
+      points: 0,
+      speedBonus: 0,
+      timedOut: true,
+    });
+  }
+  const updated = await sql<RunRow>(
+    `update daily_runs
+        set current_index = 9,
+            run_streak = 0,
+            answers = $1,
+            status = 'completed',
+            completed_at = now()
+      where id = $2 and status = 'in_progress'
+      returning *`,
+    [JSON.stringify(filled), run.id],
+  );
+  if (!updated[0]) {
+    const fresh = await getRun(player.id, run.play_date);
+    return { player, run: fresh ?? run };
+  }
+  const { playerAfter } = await finalizePlayerCompletion(player, run.play_date, updated[0].score);
+  return { player: playerAfter, run: updated[0] };
 }
 
 export async function startOrResume(player: PlayerRow) {
@@ -84,7 +173,8 @@ export async function startOrResume(player: PlayerRow) {
     run = await getRun(player.id, date);
   }
   if (!run) return { error: "Could not start today's run.", status: 500 as const };
-  return { run: await snapshot(player, run) };
+  const checked = await autoExpireIfNeeded(player, run);
+  return { run: await snapshot(checked.player, checked.run) };
 }
 
 export async function snapshot(player: PlayerRow, run: RunRow) {
@@ -96,21 +186,30 @@ export async function snapshot(player: PlayerRow, run: RunRow) {
     date: meta.date,
     dayNumber: meta.dayNumber,
     msUntilReset: meta.msUntilReset,
+    runDurationMs: RUN_DURATION_MS,
     status: run.status,
     score: run.score,
     correctCount: run.correct_count,
     runStreak: run.run_streak,
     bestRunStreak: run.best_run_streak,
     answered: answers.length,
-    results: answers.map((answer) => ({ index: answer.index, correct: answer.correct })),
+    results: answers.map((answer) => ({
+      index: answer.index,
+      correct: answer.correct,
+      timedOut: answer.timedOut,
+    })),
   };
   if (run.status === "completed") {
-    return { ...base, question: null, remainingMs: null, summary: await completedSummary(player, run) };
+    return {
+      ...base,
+      question: null,
+      remainingMs: 0,
+      summary: await completedSummary(player, run),
+    };
   }
   const index = run.current_index;
   const question = publicQuestion(run.play_date, ids[index], index, orders[index]);
-  const elapsed = Date.now() - startedAtMs(run.question_started_at);
-  const remainingMs = question.timed ? Math.max(0, BENCH_SECONDS * 1000 - elapsed) : null;
+  const remainingMs = runRemainingMs(run);
   return { ...base, question, remainingMs, summary: null };
 }
 
@@ -131,36 +230,98 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
   const question = QUESTION_BY_ID.get(ids[index]);
   if (!question) return { error: "Question missing.", status: 500 as const };
 
-  const elapsed = Date.now() - startedAtMs(run.question_started_at);
-  const bench = question.round === "bench";
-  const expired = bench && elapsed > BENCH_SECONDS * 1000 + 1500;
+  const elapsed = Date.now() - toMs(run.started_at);
+  const expired = elapsed > RUN_DURATION_MS + 1500;
   const missedClock = timedOut || expired;
   const validChoice = typeof choice === "number" && Number.isInteger(choice) && choice >= 0 && choice <= 3;
   if (!missedClock && !validChoice) return { error: "Choose an answer.", status: 400 as const };
 
-  const correct = !missedClock && validChoice ? gradeChoice(question, orders[index], choice) : false;
+  const remainingMs = Math.max(0, RUN_DURATION_MS - elapsed);
+
+  // If the full-run clock expired, conclude the entire run cleanly right away
+  if (missedClock) {
+    const nextAnswers: AnswerRecord[] = [...answers];
+    for (let i = index; i < 9; i += 1) {
+      nextAnswers.push({
+        index: i,
+        choice: null,
+        correct: false,
+        points: 0,
+        speedBonus: 0,
+        timedOut: true,
+      });
+    }
+    const updated = await sql<RunRow>(
+      `update daily_runs
+          set current_index = 9,
+              run_streak = 0,
+              answers = $1,
+              status = 'completed',
+              completed_at = now()
+        where id = $2 and current_index = $3 and status = 'in_progress'
+        returning *`,
+      [JSON.stringify(nextAnswers), run.id, index],
+    );
+    if (!updated[0]) return { error: "This question was already answered.", status: 409 as const };
+
+    const { playerAfter, xpGained, streakAfter, previousRank } = await finalizePlayerCompletion(
+      player,
+      date,
+      updated[0].score,
+    );
+    const fresh = await snapshot(playerAfter, updated[0]);
+    const tier = tierForDepth(question.depth);
+    return {
+      feedback: {
+        correct: false,
+        timedOut: true,
+        runTimedOut: true,
+        correctIndex: orders[index].indexOf(question.answer),
+        citation: question.citation,
+        explanation: question.explanation,
+        depth: question.depth,
+        depthName: tier.name,
+        depthEmoji: tier.emoji,
+        jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
+        points: 0,
+        timeBonus: 0,
+        multiplier: 1,
+        runStreak: 0,
+        score: updated[0].score,
+        completed: true,
+        xpGained,
+        streak: streakAfter,
+        rank: rankForXp(playerAfter.xp).name,
+        previousRank,
+        leveledUp: rankForXp(playerAfter.xp).name !== previousRank,
+      },
+      state: fresh,
+    };
+  }
+
+  const correct = gradeChoice(question, orders[index], choice as number);
   const nextStreak = correct ? run.run_streak + 1 : 0;
-  const remainingMs = bench ? Math.max(0, BENCH_SECONDS * 1000 - elapsed) : 0;
   const scored = scoreAnswer({
-    round: question.round,
+    depth: question.depth,
     correct,
     streakAfterAnswer: nextStreak,
-    remainingMs,
   });
+
+  const nextIndex = index + 1;
+  const completed = nextIndex >= 9;
+  const nextCorrect = run.correct_count + (correct ? 1 : 0);
+  const timeBonus = completed ? computeRunTimeBonus(remainingMs, nextCorrect) : 0;
 
   const record: AnswerRecord = {
     index,
-    choice: validChoice ? choice : null,
+    choice,
     correct,
     points: scored.points,
-    speedBonus: scored.speedBonus,
-    timedOut: missedClock,
+    speedBonus: timeBonus,
+    timedOut: false,
   };
   const nextAnswers = [...answers, record];
-  const nextIndex = index + 1;
-  const completed = nextIndex >= 9;
-  const nextScore = run.score + scored.points;
-  const nextCorrect = run.correct_count + (correct ? 1 : 0);
+  const nextScore = run.score + scored.points + timeBonus;
   const best = Math.max(run.best_run_streak, nextStreak);
 
   const updated = await sql<RunRow>(
@@ -194,33 +355,31 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
   let playerAfter = player;
   let xpGained = 0;
   let streakAfter = player.streak;
-  const previousRank = rankForXp(player.xp).name;
+  let previousRank: string = rankForXp(player.xp).name;
   if (completed) {
-    const yesterday = previousCtDate(date);
-    streakAfter = player.last_completed_date === yesterday ? player.streak + 1 : 1;
-    xpGained = xpForCompletedRun(nextScore, streakAfter);
-    const rows = await sql<PlayerRow>(
-      `update players
-          set xp = xp + $1,
-              streak = $2,
-              last_completed_date = $3
-        where id = $4
-        returning *`,
-      [xpGained, streakAfter, date, player.id],
-    );
-    playerAfter = rows[0] ?? player;
+    const fin = await finalizePlayerCompletion(player, date, nextScore);
+    playerAfter = fin.playerAfter;
+    xpGained = fin.xpGained;
+    streakAfter = fin.streakAfter;
+    previousRank = fin.previousRank;
   }
 
   const fresh = await snapshot(playerAfter, updated[0]);
+  const tier = tierForDepth(question.depth);
   return {
     feedback: {
       correct,
-      timedOut: missedClock,
+      timedOut: false,
+      runTimedOut: false,
       correctIndex: orders[index].indexOf(question.answer),
       citation: question.citation,
       explanation: question.explanation,
+      depth: question.depth,
+      depthName: tier.name,
+      depthEmoji: tier.emoji,
+      jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
       points: scored.points,
-      speedBonus: scored.speedBonus,
+      timeBonus,
       multiplier: scored.multiplier,
       runStreak: nextStreak,
       score: nextScore,
@@ -238,7 +397,9 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
 export async function reviewToday(player: PlayerRow) {
   const date = ctDate();
   const run = await getRun(player.id, date);
-  if (!run || run.status !== "completed") return { error: "Finish today's run to review answers.", status: 403 as const };
+  if (!run || run.status !== "completed") {
+    return { error: "Finish today's run to review answers.", status: 403 as const };
+  }
   const ids = parseJson<string[]>(run.question_ids, []);
   const orders = parseJson<number[][]>(run.choice_orders, []);
   const answers = parseJson<AnswerRecord[]>(run.answers, []);
@@ -247,11 +408,20 @@ export async function reviewToday(player: PlayerRow) {
     dayNumber: dayNumber(date),
     items: ids.map((id, index) => {
       const question = QUESTION_BY_ID.get(id)!;
+      const tier = tierForDepth(question.depth);
       const order = orders[index];
       const answer = answers[index];
       return {
         index,
-        round: question.round,
+        depth: question.depth,
+        depthName: tier.name,
+        depthMeters: tier.meters,
+        depthEmoji: tier.emoji,
+        rarityLabel: tier.rarityLabel,
+        rarityPercent: tier.rarityPercent,
+        jurisdiction: question.jurisdiction,
+        jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
+        category: question.category,
         prompt: question.prompt,
         choices: order.map((choiceIndex) => question.choices[choiceIndex]),
         selectedIndex: answer?.choice ?? null,
@@ -269,6 +439,16 @@ export async function reviewToday(player: PlayerRow) {
 async function completedSummary(player: PlayerRow, run: RunRow) {
   const board = await todayLeaderboard(null);
   const rank = board.entries.findIndex((entry) => entry.playerId === player.id) + 1;
+  const answers = parseJson<AnswerRecord[]>(run.answers, []);
+  const maxDepth: DepthTier | null = maxDepthFromResults(answers);
+  const timedOutRun = answers.some((a) => a.timedOut);
+  const rawElapsed = run.completed_at
+    ? Math.max(0, toMs(run.completed_at) - toMs(run.started_at))
+    : RUN_DURATION_MS;
+  const elapsedMs = timedOutRun ? RUN_DURATION_MS : Math.min(RUN_DURATION_MS, rawElapsed);
+  const timeRemainingMs = Math.max(0, RUN_DURATION_MS - elapsedMs);
+  const timeBonus = answers.reduce((sum, a) => sum + (a.speedBonus ?? 0), 0);
+
   return {
     score: run.score,
     correctCount: run.correct_count,
@@ -278,7 +458,22 @@ async function completedSummary(player: PlayerRow, run: RunRow) {
     streak: player.streak,
     xp: player.xp,
     rankName: rankForXp(player.xp).name,
-    results: parseJson<AnswerRecord[]>(run.answers, []).map((answer) => answer.correct),
+    results: answers.map((answer) => answer.correct),
+    timedOutRun,
+    elapsedMs,
+    timeRemainingMs,
+    timeBonus,
+    maxDepth: maxDepth
+      ? {
+          level: maxDepth.level,
+          name: maxDepth.name,
+          subtitle: maxDepth.subtitle,
+          meters: maxDepth.meters,
+          rarityLabel: maxDepth.rarityLabel,
+          rarityPercent: maxDepth.rarityPercent,
+          emoji: maxDepth.emoji,
+        }
+      : null,
   };
 }
 
@@ -286,16 +481,23 @@ export async function todayState(player: PlayerRow | null) {
   const meta = todayMeta();
   if (!player) return { ...meta, player: null, run: null };
   const run = await getRun(player.id, meta.date);
+  let activePlayer = player;
+  let activeRun = run;
+  if (run) {
+    const checked = await autoExpireIfNeeded(player, run);
+    activePlayer = checked.player;
+    activeRun = checked.run;
+  }
   return {
     ...meta,
     player: {
-      displayName: player.display_name,
-      school: player.school,
-      xp: player.xp,
-      streak: player.streak,
-      rank: rankForXp(player.xp),
+      displayName: activePlayer.display_name,
+      school: activePlayer.school,
+      xp: activePlayer.xp,
+      streak: activePlayer.streak,
+      rank: rankForXp(activePlayer.xp),
     },
-    run: run ? await snapshot(player, run) : null,
+    run: activeRun ? await snapshot(activePlayer, activeRun) : null,
   };
 }
 
@@ -316,7 +518,7 @@ function sampleTodayScore(date: string, playerId: string): { score: number; corr
   let hash = 0;
   const key = `${date}:${playerId}`;
   for (let i = 0; i < key.length; i += 1) hash = (hash * 33 + key.charCodeAt(i)) >>> 0;
-  return { score: 620 + (hash % 780), correctCount: 4 + (hash % 6) };
+  return { score: 780 + (hash % 1120), correctCount: 4 + (hash % 6) };
 }
 
 export async function todayLeaderboard(viewerId: string | null, school?: string | null) {
