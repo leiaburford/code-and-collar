@@ -152,7 +152,71 @@ function better(a: AcceptedAnswer, b: AcceptedAnswer, aSpecific: number, bSpecif
   return aSpecific > bSpecific;
 }
 
+
+const CITATION_PREFIXES = new Set([
+  "la", "louisiana", "cc", "ccp", "rs", "art", "article", "code", "civil",
+  "procedure", "revised", "statute", "statutes", "frcp", "fre", "ucc",
+  "rule", "of", "the", "section", "sec",
+]);
+
+export function isCodeArticlePrompt(prompt: Prompt): boolean {
+  return /code article/i.test(prompt.prompt);
+}
+
+export function citationKey(value: string): string | null {
+  let text = value.normalize("NFKD").toLowerCase().replace(/§/g, " ");
+  text = text.replace(/\./g, (dot, offset: number, source: string) => {
+    const prev = source[offset - 1] ?? "";
+    const next = source[offset + 1] ?? "";
+    return /\d/.test(prev) && /\d/.test(next) ? "." : " ";
+  });
+  text = text.replace(/[^a-z0-9:().\-]+/g, " ").trim();
+  const raw = text.split(/\s+/).filter(Boolean);
+  const tokens: string[] = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    if (raw[i] === "c" && raw[i + 1] === "c" && raw[i + 2] === "p") {
+      tokens.push("ccp");
+      i += 2;
+      continue;
+    }
+    if (raw[i] === "c" && raw[i + 1] === "c") {
+      tokens.push("cc");
+      i += 1;
+      continue;
+    }
+    if (raw[i] === "r" && raw[i + 1] === "s") {
+      tokens.push("rs");
+      i += 1;
+      continue;
+    }
+    tokens.push(raw[i]);
+  }
+  const rest = tokens.filter((token) => !CITATION_PREFIXES.has(token));
+  if (rest.length !== 1) return null;
+  let key = rest[0];
+  const letterOnly = key.match(/^(\d+)([a-z])$/);
+  if (letterOnly) key = letterOnly[1] + "(" + letterOnly[2] + ")";
+  const letterDigit = key.match(/^(\d+)([a-z])(\d+)$/);
+  if (letterDigit) key = letterDigit[1] + "(" + letterDigit[2] + ")(" + letterDigit[3] + ")";
+  const citation = /^\d+(?:\.\d+)?(?::\d+(?:\.\d+)?)?(?:\([a-z0-9]+\))*$/;
+  const ucc = /^\d+-\d+(?:\.\d+)?$/;
+  if (!citation.test(key) && !ucc.test(key)) return null;
+  return key;
+}
+
+function citationMatch(prompt: Prompt, typed: string): AcceptedAnswer | null {
+  const key = citationKey(typed);
+  if (!key) return null;
+  const hits = prompt.answers.filter((answer) =>
+    [answer.term, ...answer.aliases].some((label) => citationKey(label) === key),
+  );
+  if (hits.length === 0) return null;
+  return hits.sort((a, b) => RARITY_RANK[b.tier] - RARITY_RANK[a.tier] || b.points - a.points)[0];
+}
+
 export function matchAnswer(prompt: Prompt, typed: string): AcceptedAnswer | null {
+  if (isCodeArticlePrompt(prompt)) return citationMatch(prompt, typed);
+  if (citationKey(typed)) return citationMatch(prompt, typed);
   const inputTokens = tokensOf(typed);
   if (inputTokens.length === 0) return null;
   const inputCore = meaningful(inputTokens);

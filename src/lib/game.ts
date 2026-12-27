@@ -86,18 +86,40 @@ function questionExpired(run: RunRow): boolean {
   return elapsed > QUESTION_DURATION_MS + QUESTION_GRACE_MS;
 }
 
-function rarestExamples(promptId: string): { term: string; tier: RarityTier; tierLabel: string; points: number }[] {
+type LearningExample = {
+  term: string;
+  tier: RarityTier;
+  tierLabel: string;
+  points: number;
+  explanation: string;
+};
+
+function pickExamples(promptId: string, tiers: RarityTier[], limit: number): LearningExample[] {
   const prompt = PROMPT_BY_ID.get(promptId);
   if (!prompt) return [];
-  return [...prompt.answers]
-    .sort((a, b) => RARITY_RANK[b.tier] - RARITY_RANK[a.tier] || b.points - a.points)
-    .slice(0, 3)
+  return prompt.answers
+    .filter((answer) => tiers.includes(answer.tier))
+    .sort((a, b) => b.points - a.points || a.term.localeCompare(b.term))
+    .slice(0, limit)
     .map((answer) => ({
       term: answer.term,
       tier: answer.tier,
       tierLabel: RARITY_LABEL[answer.tier],
       points: answer.points,
+      explanation: answer.explanation,
     }));
+}
+
+function rarestExamples(promptId: string): LearningExample[] {
+  return pickExamples(promptId, ["ultra", "rare"], 3);
+}
+
+function exampleGroups(promptId: string) {
+  return {
+    good: pickExamples(promptId, ["common"], 3),
+    better: pickExamples(promptId, ["uncommon", "rare"], 4),
+    best: pickExamples(promptId, ["ultra"], 3),
+  };
 }
 
 async function finalizePlayerCompletion(
@@ -329,6 +351,7 @@ export async function submitAnswer(player: PlayerRow, input: SubmitInput) {
         score: timed.run.score,
         completed,
         rarestExamples: rarestExamples(prompt.id),
+        exampleGroups: exampleGroups(prompt.id),
       },
       state: await snapshot(timed.player, timed.run),
     };
@@ -349,6 +372,7 @@ export async function submitAnswer(player: PlayerRow, input: SubmitInput) {
       skipped: true,
       message: "Skipped. No points on that prompt.",
       rarestExamples: rarestExamples(prompt.id),
+        exampleGroups: exampleGroups(prompt.id),
     });
   }
 
@@ -385,6 +409,7 @@ export async function submitAnswer(player: PlayerRow, input: SubmitInput) {
     jurisdictionLabel: JURISDICTION_LABEL[prompt.jurisdiction],
     message: `${hit.term} · ${RARITY_LABEL[hit.tier]} · +${hit.points}`,
     rarestExamples: rarestExamples(prompt.id),
+        exampleGroups: exampleGroups(prompt.id),
   });
 }
 
@@ -481,6 +506,7 @@ export async function reviewToday(player: PlayerRow) {
         timedOut: answer?.timedOut ?? false,
         explanation: answer?.explanation ?? null,
         rarestExamples: prompt ? rarestExamples(id) : [],
+        exampleGroups: prompt ? exampleGroups(id) : { good: [], better: [], best: [] },
       };
     }),
   };

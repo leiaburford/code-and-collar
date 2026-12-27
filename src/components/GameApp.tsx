@@ -73,7 +73,8 @@ type TodayPayload = {
   run: RunState | null;
 };
 
-type Example = { term: string; tier: RarityTier; tierLabel: string; points: number };
+type Example = { term: string; tier: RarityTier; tierLabel: string; points: number; explanation?: string };
+type ExampleGroups = { good: Example[]; better: Example[]; best: Example[] };
 
 type Feedback = {
   matched: boolean;
@@ -88,6 +89,7 @@ type Feedback = {
   score: number;
   completed: boolean;
   rarestExamples?: Example[];
+  exampleGroups?: ExampleGroups;
   collar?: Collar;
 };
 
@@ -103,6 +105,7 @@ type ReviewItem = {
   timedOut: boolean;
   explanation: string | null;
   rarestExamples: Example[];
+  exampleGroups?: ExampleGroups;
 };
 
 type BoardEntry = {
@@ -161,6 +164,73 @@ function tierMark(cell: ResultCell): string {
   if (cell.tier === "rare") return "🦴";
   if (cell.tier === "uncommon") return "🐾";
   return "🐕";
+}
+
+
+const GROWTH_STAGES = [
+  "Puppies",
+  "Tiny Puppies",
+  "Curious Pups",
+  "Playful Pups",
+  "Growing Pups",
+  "Lanky Teens",
+  "Young Hounds",
+  "Full-Grown Dogs",
+  "Top Dogs",
+  "Best in Show",
+];
+
+function GrowthCompanion({ correct, celebrate }: { correct: number; celebrate?: boolean }) {
+  const stage = Math.max(0, Math.min(9, correct));
+  const scale = 0.42 + stage * 0.064;
+  return (
+    <div className={`growth-card ${celebrate ? "growth-bounce" : ""}`} aria-label={`Sheppie and Duke growth: ${GROWTH_STAGES[stage]}`}>
+      <div className="growth-frame">
+        <img
+          src="/images/sheppie-duke.jpg"
+          alt="Sheppie and Duke"
+          style={{ width: `${Math.round(scale * 100)}%` }}
+        />
+      </div>
+      <div className="growth-copy">
+        <b>{GROWTH_STAGES[stage]} ({stage}/9)</b>
+        <span className="small muted">Sheppie &amp; Duke grow with every correct answer.</span>
+        <div className="growth-track" aria-hidden="true">
+          {GROWTH_STAGES.map((label, index) => (
+            <span key={label} className={index <= stage ? "on" : ""} title={label} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ExampleDropdown({ groups }: { groups?: ExampleGroups }) {
+  if (!groups) return null;
+  const sections: { key: keyof ExampleGroups; label: string; hint: string }[] = [
+    { key: "good", label: "Good", hint: "Textbook · 15–25 pts" },
+    { key: "better", label: "Better", hint: "Sharp and Rare · 40–95 pts" },
+    { key: "best", label: "Best", hint: "Best in Show · 105–125 pts" },
+  ];
+  if (sections.every((section) => (groups[section.key] ?? []).length === 0)) return null;
+  return (
+    <details className="example-dropdown">
+      <summary>See Good / Better / Best examples</summary>
+      {sections.map((section) => (
+        <div key={section.key} className="example-group">
+          <b>{section.label}</b> <span className="small muted">{section.hint}</span>
+          <ul className="example-list">
+            {(groups[section.key] ?? []).map((example) => (
+              <li key={example.term}>
+                <b>{example.term}</b> · {example.points} pts
+                {example.explanation ? <div className="small">{example.explanation}</div> : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  );
 }
 
 function dukeLine(feedback: Feedback | null): string {
@@ -572,6 +642,10 @@ export function GameApp() {
           </div>
         )}
 
+        {(view === "play" || view === "feedback") && (
+          <GrowthCompanion correct={run?.correctCount ?? 0} celebrate={view === "feedback" && Boolean(feedback?.matched)} />
+        )}
+
         {view === "play" && question && (
           <section className="question-card">
             <div className="round-label">
@@ -622,16 +696,7 @@ export function GameApp() {
               <img className="duke-crop" src="/images/duke.jpg" alt="Duke" />
               <div className="duke-line">{dukeLine(feedback)}</div>
             </div>
-            {feedback.rarestExamples && feedback.rarestExamples.length > 0 && (
-              <div className="notice">
-                <b>Best in Show examples</b>
-                <ul className="example-list">
-                  {feedback.rarestExamples.map((example) => (
-                    <li key={example.term}>{example.term} · {example.tierLabel} · {example.points} pts</li>
-                  ))}
-                </ul>
-              </div>
-            )}
+            <ExampleDropdown groups={feedback.exampleGroups} />
             <div className="stack">
               <button className="btn btn-primary" onClick={() => void continueAfterFeedback()}>
                 {feedback.completed ? "See results" : "Next prompt"}
@@ -642,7 +707,7 @@ export function GameApp() {
 
         {view === "results" && summary && (
           <section className="result-card" style={{ padding: 16, marginTop: 16 }}>
-            <img src="/images/sheppie-duke.jpg" alt="Sheppie and Duke" style={{ width: "100%", borderRadius: 16 }} />
+            <GrowthCompanion correct={summary.correctCount} />
             <div className="kicker" style={{ marginTop: 14 }}>
               Day {today?.dayNumber} complete {summary.timedOutRun ? "· Clock expired" : ""}
             </div>
@@ -694,9 +759,7 @@ export function GameApp() {
                 <p className="small">Your answer: {item.typed ?? (item.skipped ? "Skipped" : item.timedOut ? "Time ran out" : "No answer")}</p>
                 <p className="small">Matched: {item.matched ?? "—"}</p>
                 {item.explanation && <p className="lede">{item.explanation}</p>}
-                {item.rarestExamples.length > 0 && (
-                  <p className="small muted">Best in Show examples: {item.rarestExamples.map((example) => example.term).join(", ")}</p>
-                )}
+                <ExampleDropdown groups={item.exampleGroups} />
               </article>
             ))}
             <div className="stack">

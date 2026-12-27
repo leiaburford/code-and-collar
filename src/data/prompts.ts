@@ -39,7 +39,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "abuse of ownership"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 667 is limitations on use of property."
       ],
       [
@@ -69,7 +69,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "injunction for inconvenience"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 669 is regulation of inconvenience."
       ],
       [
@@ -102,7 +102,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "enclosure"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 684 is enclosure of an estate."
       ],
       [
@@ -117,7 +117,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fence maintenance"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 685 is maintenance of a common fence."
       ],
       [
@@ -149,7 +149,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "passage"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 689 is enclosed estate right of passage."
       ],
       [
@@ -164,7 +164,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "shortest route"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 690 is location of the passage."
       ],
       [
@@ -179,7 +179,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "width of passage"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 691 is extent of the passage."
       ],
       [
@@ -194,7 +194,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "indemnity for passage"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 692 is passage for enclosed estate indemnity."
       ],
       [
@@ -257,7 +257,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "bounds"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 786 is boundary markers."
       ],
       [
@@ -288,7 +288,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "contribution for enclosure"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 688 is enclosure contribution."
       ]
     ]
@@ -307,7 +307,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "payment of the debt"
         ],
         "common",
-        18,
+        20,
         "Performance of the obligation is the ordinary mode of extinction."
       ],
       [
@@ -317,7 +317,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "novations"
         ],
         "common",
-        22,
+        20,
         "Novation extinguishes an existing obligation by substituting a new one."
       ],
       [
@@ -330,7 +330,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "offset"
         ],
         "uncommon",
-        48,
+        50,
         "Compensation extinguishes reciprocal debts that are liquidated and presently due, up to the lesser amount."
       ],
       [
@@ -340,7 +340,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "merger"
         ],
         "uncommon",
-        52,
+        50,
         "Confusion extinguishes an obligation when the qualities of obligee and obligor unite in the same person."
       ],
       [
@@ -352,7 +352,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "release"
         ],
         "uncommon",
-        46,
+        45,
         "Remission of debt is the obligee's voluntary relinquishment of the right to performance."
       ],
       [
@@ -375,7 +375,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "datio in solutum"
         ],
         "rare",
-        86,
+        85,
         "Giving in payment extinguishes a debt when the obligee accepts a thing other than what was owed."
       ],
       [
@@ -386,7 +386,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sol"
         ],
         "rare",
-        78,
+        80,
         "Liberative prescription extinguishes the right to enforce an obligation after the legal period of inaction."
       ],
       [
@@ -405,7 +405,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "novation by substitution of obligor"
         ],
         "ultra",
-        112,
+        110,
         "Subjective novation substitutes a new obligor and requires the obligee's clear intent to discharge the original obligor."
       ],
       [
@@ -423,7 +423,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "perfect delegation"
         ],
         "ultra",
-        108,
+        110,
         "A perfect delegation discharges the original obligor when the obligee accepts the new obligor in his place."
       ],
       [
@@ -433,7 +433,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "end of term"
         ],
         "common",
-        24,
+        25,
         "An obligation subject to a resolutory term ends when the term expires."
       ],
       [
@@ -444,7 +444,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "settlement agreement"
         ],
         "uncommon",
-        44,
+        45,
         "A compromise is a contract that settles a dispute and can extinguish the contested obligation."
       ],
       [
@@ -453,7 +453,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dissolution of contract"
         ],
         "rare",
-        84,
+        85,
         "Dissolution for nonperformance puts an end to the contract and the obligations it created."
       ],
       [
@@ -462,7 +462,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        118,
+        120,
         "When the same performance is owed on two causes and one is satisfied, the other may be extinguished by that performance."
       ]
     ]
@@ -491,7 +491,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "spousal usufruct"
         ],
         "common",
-        24,
+        25,
         "The surviving spouse may receive a usufruct over the decedent's share of community property."
       ],
       [
@@ -524,7 +524,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "holographic"
         ],
         "uncommon",
-        42,
+        40,
         "An olographic testament must be entirely written, dated, and signed in the testator's handwriting."
       ],
       [
@@ -533,7 +533,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "notarial will"
         ],
         "uncommon",
-        44,
+        45,
         "A notarial testament is executed before a notary and two witnesses, with the statutory attestation clause."
       ],
       [
@@ -551,7 +551,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "disposable portion of estate"
         ],
         "rare",
-        78,
+        80,
         "The disposable portion is what remains after the legitime and may be left freely."
       ],
       [
@@ -569,7 +569,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        88,
+        90,
         "A vulgar substitution names another legatee if the first cannot or will not take."
       ],
       [
@@ -578,7 +578,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "right of return"
         ],
         "ultra",
-        118,
+        120,
         "The droit de retour lets a donor stipulate that donated property returns if the donee predeceases the donor."
       ],
       [
@@ -588,7 +588,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "representation of heirs"
         ],
         "ultra",
-        108,
+        110,
         "Representation lets descendants of a predeceased heir take the share that heir would have taken."
       ],
       [
@@ -597,7 +597,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fidei commissum"
         ],
         "ultra",
-        122,
+        120,
         "A fideicommissum is a charge to preserve and render property, generally a prohibited substitution in Louisiana."
       ],
       [
@@ -607,7 +607,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "intestate"
         ],
         "common",
-        18,
+        20,
         "Intestate succession distributes the estate by law when there is no valid testament."
       ],
       [
@@ -616,7 +616,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "accepting a succession"
         ],
         "uncommon",
-        48,
+        50,
         "A successor may accept a succession expressly or tacitly, or renounce it."
       ],
       [
@@ -628,7 +628,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "renouncing"
         ],
         "rare",
-        82,
+        80,
         "A successor may renounce, and the renounced rights generally devolve as if the successor had predeceased."
       ]
     ]
@@ -650,7 +650,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "marriage requirements"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 86 is marriage."
       ],
       [
@@ -665,7 +665,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "marriage contract"
         ],
         "uncommon",
-        44,
+        45,
         "La. C.C. Art. 87 is contract of marriage."
       ],
       [
@@ -695,7 +695,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "relative nullity of marriage"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 95 is relatively null marriage."
       ],
       [
@@ -712,7 +712,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "assistance"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 98 is mutual duties of married persons."
       ],
       [
@@ -727,7 +727,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "matrimonial regimes"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 2325 is matrimonial regime."
       ],
       [
@@ -742,7 +742,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "legal matrimonial regime"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 2326 is legal regime."
       ],
       [
@@ -757,7 +757,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "contractual matrimonial regime"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 2327 is contractual regime."
       ],
       [
@@ -805,7 +805,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "separation of property"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 2334 is separate property regime."
       ],
       [
@@ -836,7 +836,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acquets and gains"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 2338 is community property."
       ],
       [
@@ -852,7 +852,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "separate property fruits"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 2339 is fruits of separate property."
       ],
       [
@@ -882,7 +882,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "separate"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 2341 is separate property."
       ],
       [
@@ -897,7 +897,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "community termination"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 2356 is termination of the community."
       ],
       [
@@ -936,7 +936,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "every act of man that causes damage"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 2315 is liability for acts causing damage."
       ],
       [
@@ -951,7 +951,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "survival"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 2315.1 is survival action."
       ],
       [
@@ -966,7 +966,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wrongful death action"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 2315.2 is wrongful death."
       ],
       [
@@ -998,7 +998,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "things in custody"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 2317 is acts of others and of things in custody."
       ],
       [
@@ -1030,7 +1030,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acts of minors"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 2318 is liability for acts of a minor."
       ],
       [
@@ -1063,7 +1063,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "strict liability for dogs"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 2321 is damage caused by animals."
       ],
       [
@@ -1079,7 +1079,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "building owner liability"
         ],
         "uncommon",
-        54,
+        55,
         "La. C.C. Art. 2322 is damage caused by ruin of a building."
       ],
       [
@@ -1094,7 +1094,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "comparative negligence"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 2323 is comparative fault."
       ],
       [
@@ -1110,7 +1110,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "joint tortfeasors"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 2324 is solidary liability of joint tortfeasors."
       ],
       [
@@ -1139,7 +1139,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "reduction of recovery"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 2324.2 is reduction of recovery."
       ],
       [
@@ -1154,7 +1154,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "exemplary damages"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 2315.3 is exemplary damages for child pornography."
       ],
       [
@@ -1170,7 +1170,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "intoxicated driver"
         ],
         "rare",
-        86,
+        85,
         "La. C.C. Art. 2315.4 is exemplary damages for intoxicated driver."
       ],
       [
@@ -1186,7 +1186,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "actio de in rem verso"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 2298 is enrichment without cause."
       ]
     ]
@@ -1204,7 +1204,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "servitude"
         ],
         "common",
-        18,
+        20,
         "A predial servitude is a charge on a servient estate for the benefit of a dominant estate."
       ],
       [
@@ -1213,7 +1213,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "personal servitudes"
         ],
         "common",
-        22,
+        20,
         "Personal servitudes include usufruct, habitation, and rights of use."
       ],
       [
@@ -1222,7 +1222,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "apparent servitudes"
         ],
         "uncommon",
-        46,
+        45,
         "An apparent servitude is perceivable by exterior signs or works."
       ],
       [
@@ -1242,7 +1242,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "passage"
         ],
         "uncommon",
-        44,
+        45,
         "A right of passage lets the dominant estate cross the servient estate."
       ],
       [
@@ -1251,7 +1251,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "destination du pere de famille"
         ],
         "rare",
-        86,
+        85,
         "An apparent servitude may arise by destination of the owner when one owner establishes a use between two estates."
       ],
       [
@@ -1262,7 +1262,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "landlocked"
         ],
         "rare",
-        82,
+        80,
         "The owner of an enclosed estate may claim a passage over neighboring land, generally for indemnity."
       ],
       [
@@ -1273,7 +1273,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "drainage"
         ],
         "rare",
-        88,
+        90,
         "A lower estate must receive waters that flow naturally from a higher estate."
       ],
       [
@@ -1291,7 +1291,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        108,
+        110,
         "A conventional servitude is established by juridical act, usually title."
       ],
       [
@@ -1302,7 +1302,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "non-use"
         ],
         "uncommon",
-        52,
+        50,
         "A predial servitude is extinguished by nonuse for ten years."
       ],
       [
@@ -1311,7 +1311,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "servient"
         ],
         "rare",
-        78,
+        80,
         "The servient estate is the estate burdened by the servitude."
       ],
       [
@@ -1320,7 +1320,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dominant"
         ],
         "rare",
-        78,
+        80,
         "The dominant estate is the estate that benefits from a predial servitude."
       ],
       [
@@ -1338,7 +1338,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "affirmative servitudes"
         ],
         "ultra",
-        112,
+        110,
         "An affirmative servitude gives the dominant owner the right to do something on the servient estate."
       ],
       [
@@ -1371,7 +1371,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wills"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 1570 is testaments."
       ],
       [
@@ -1388,7 +1388,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "olographic"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 1574 is olographic testament."
       ],
       [
@@ -1419,7 +1419,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "witnesses and notary"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 1577 is notarial testament requirements."
       ],
       [
@@ -1434,7 +1434,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "testator who cannot read"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 1578 is notarial testament for a person who cannot read."
       ],
       [
@@ -1449,7 +1449,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "deaf testator"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 1579 is notarial testament for a deaf person."
       ],
       [
@@ -1464,7 +1464,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "testator who cannot sign"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 1580 is notarial testament for a person who cannot sign."
       ],
       [
@@ -1495,7 +1495,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "revocation by destruction"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 1608 is revocation by destruction or new testament."
       ],
       [
@@ -1511,7 +1511,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "forced heir"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 1493 is forced heirs."
       ],
       [
@@ -1526,7 +1526,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "legitime"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 1494 is forced portion."
       ],
       [
@@ -1542,7 +1542,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "one half"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 1495 is forced portion amount."
       ],
       [
@@ -1603,7 +1603,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "interpretation of testaments"
         ],
         "rare",
-        86,
+        85,
         "La. C.C. Art. 1611 is intent of the testator."
       ],
       [
@@ -1619,7 +1619,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "legacies"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 1584 is kinds of legacies."
       ]
     ]
@@ -1642,7 +1642,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "buying and selling"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 2439 is sale."
       ],
       [
@@ -1657,7 +1657,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ownership transfers"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 2456 is transfer of ownership by sale."
       ],
       [
@@ -1673,7 +1673,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "delivery and warranty"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 2475 is obligations of the seller."
       ],
       [
@@ -1688,7 +1688,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "eviction warranty"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 2500 is warranty against eviction."
       ],
       [
@@ -1705,7 +1705,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "redhibitory action"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 2520 is redhibition."
       ],
       [
@@ -1720,7 +1720,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "apparent defect"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 2521 is defects the buyer knew of."
       ],
       [
@@ -1750,7 +1750,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "redhibition prescription"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 2530 is prescription of redhibition."
       ],
       [
@@ -1796,7 +1796,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "waiver of warranty"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 2548 is waiver of redhibition."
       ],
       [
@@ -1812,7 +1812,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lesion beyond moiety"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 2589 is lesion beyond moiety."
       ],
       [
@@ -1826,7 +1826,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lesion action prescription"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 2591 is lesion action prescription."
       ],
       [
@@ -1841,7 +1841,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "price"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 2464 is price of a sale."
       ],
       [
@@ -1856,7 +1856,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "delivery of the thing"
         ],
         "uncommon",
-        44,
+        45,
         "La. C.C. Art. 2477 is delivery."
       ],
       [
@@ -1908,7 +1908,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acquisitive"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 3446 is acquisitive prescription."
       ],
       [
@@ -1925,7 +1925,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sol"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 3447 is liberative prescription."
       ],
       [
@@ -1955,7 +1955,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "peremptive period"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 3458 is peremption."
       ],
       [
@@ -1970,7 +1970,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "interruption"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 3462 is interruption of prescription."
       ],
       [
@@ -2014,7 +2014,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acquisitive prescription requirements"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 3473 is acquisitive prescription requirements."
       ],
       [
@@ -2045,7 +2045,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "thirty year acquisitive"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 3486 is thirty-year acquisitive prescription."
       ],
       [
@@ -2061,7 +2061,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "tort prescription"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 3492 is delictual prescription."
       ],
       [
@@ -2075,7 +2075,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "damage to immovable property prescription"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 3493 is damage to immovable property prescription."
       ],
       [
@@ -2090,7 +2090,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "three year"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 3494 is three-year prescription."
       ],
       [
@@ -2106,7 +2106,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "personal action"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 3499 is ten-year personal action."
       ],
       [
@@ -2121,7 +2121,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "renunciation of prescription"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 3450 is prescription may be renounced."
       ],
       [
@@ -2136,7 +2136,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acknowledgment"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 3464 is interruption by acknowledgment."
       ]
     ]
@@ -2173,7 +2173,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "common"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 449 is common things."
       ],
       [
@@ -2188,7 +2188,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "public"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 450 is public things."
       ],
       [
@@ -2219,7 +2219,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "tracts of land"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 462 is immovables."
       ],
       [
@@ -2235,7 +2235,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "component part"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 463 is component parts of an immovable."
       ],
       [
@@ -2250,7 +2250,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "building components"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 466 is component parts of a building."
       ],
       [
@@ -2266,7 +2266,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "corporeal"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 471 is corporeal movables."
       ],
       [
@@ -2296,7 +2296,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "movables by anticipation"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 475 is movables by anticipation."
       ],
       [
@@ -2325,7 +2325,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ownership"
         ],
         "common",
-        18,
+        20,
         "La. C.C. Art. 477 is ownership."
       ],
       [
@@ -2339,7 +2339,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "private ownership"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 478 is private ownership."
       ],
       [
@@ -2354,7 +2354,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fruit"
         ],
         "uncommon",
-        44,
+        45,
         "La. C.C. Art. 551 is fruits."
       ],
       [
@@ -2369,7 +2369,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "product"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 488 is products."
       ],
       [
@@ -2397,7 +2397,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "things incorporated into an immovable"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 465 is things incorporated into an immovable."
       ]
     ]
@@ -2414,7 +2414,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mutual mistake"
         ],
         "common",
-        18,
+        20,
         "Error can vitiate consent when it concerns a cause without which the obligation would not have been undertaken."
       ],
       [
@@ -2436,7 +2436,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "duress defense"
         ],
         "common",
-        22,
+        20,
         "Duress vitiates consent when a threat causes a reasonable fear of unjust and considerable injury."
       ],
       [
@@ -2445,7 +2445,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "relatively null"
         ],
         "uncommon",
-        48,
+        50,
         "A contract with a vice of consent is relatively null and may be rescinded by the protected party."
       ],
       [
@@ -2464,7 +2464,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "absence of cause"
         ],
         "uncommon",
-        46,
+        45,
         "An obligation cannot exist without a lawful cause."
       ],
       [
@@ -2473,7 +2473,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "error in cause"
         ],
         "rare",
-        82,
+        80,
         "Error vitiates consent when it bears on the cause and the other party knew or should have known."
       ],
       [
@@ -2483,7 +2483,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "suppression of the truth"
         ],
         "rare",
-        86,
+        85,
         "Fraud may consist of silence or inaction when there is a duty to speak."
       ],
       [
@@ -2502,7 +2502,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sham"
         ],
         "ultra",
-        112,
+        110,
         "A simulation is a contract that does not express the parties' true intent."
       ],
       [
@@ -2511,7 +2511,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        116,
+        115,
         "An absolute simulation is a sham that the parties intend to have no effects."
       ],
       [
@@ -2520,7 +2520,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        114,
+        115,
         "A relative simulation disguises a different true transaction, often shown by a counterletter."
       ],
       [
@@ -2529,7 +2529,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "incapacity of a party"
         ],
         "uncommon",
-        52,
+        50,
         "Lack of capacity can make an obligation relatively null."
       ],
       [
@@ -2539,7 +2539,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "confirming a null contract"
         ],
         "rare",
-        84,
+        85,
         "A relatively null contract may be confirmed by the party entitled to rescind."
       ],
       [
@@ -2558,7 +2558,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "null contract"
         ],
         "common",
-        24,
+        25,
         "Nullity is the consequence when a contract lacks a requirement of formation."
       ]
     ]
@@ -2581,7 +2581,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "leases"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 2668 is lease."
       ],
       [
@@ -2595,7 +2595,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lease of things"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 2669 is lease of things."
       ],
       [
@@ -2610,7 +2610,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lease term"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 2671 is term of a lease."
       ],
       [
@@ -2641,7 +2641,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lessor obligations"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 2682 is obligations of the lessor."
       ],
       [
@@ -2657,7 +2657,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lessee obligations"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 2683 is obligations of the lessee."
       ],
       [
@@ -2671,7 +2671,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "use of the thing by the lessee"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 2686 is use of the thing by the lessee."
       ],
       [
@@ -2687,7 +2687,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "vices or defects"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 2691 is lessor's warranty against vices or defects."
       ],
       [
@@ -2730,7 +2730,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "damage caused by a vice"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 2700 is damage caused by a vice."
       ],
       [
@@ -2746,7 +2746,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "subletting"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 2711 is sublease."
       ],
       [
@@ -2761,7 +2761,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "assignment"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 2713 is assignment of lease."
       ],
       [
@@ -2776,7 +2776,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "return the leased thing"
         ],
         "uncommon",
-        54,
+        55,
         "La. C.C. Art. 2719 is return of the thing."
       ],
       [
@@ -2790,7 +2790,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "condition of the thing returned"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 2720 is condition of the thing returned."
       ],
       [
@@ -2805,7 +2805,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "notice to terminate lease"
         ],
         "rare",
-        86,
+        85,
         "La. C.C. Art. 2728 is notice of termination."
       ],
       [
@@ -2835,7 +2835,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "batteries"
         ],
         "common",
-        18,
+        20,
         "Battery is intentional harmful or offensive contact."
       ],
       [
@@ -2844,7 +2844,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "assaults"
         ],
         "common",
-        18,
+        20,
         "Assault is intentionally causing reasonable apprehension of imminent harmful or offensive contact."
       ],
       [
@@ -2853,7 +2853,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "false arrest"
         ],
         "common",
-        22,
+        20,
         "False imprisonment is intentional confinement of another within fixed boundaries."
       ],
       [
@@ -2862,7 +2862,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "trespass"
         ],
         "uncommon",
-        44,
+        45,
         "Trespass to land is an intentional physical invasion of another's real property."
       ],
       [
@@ -2881,7 +2881,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        46,
+        45,
         "Conversion is intentional interference with personal property serious enough to require paying full value."
       ],
       [
@@ -2892,7 +2892,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "intentional infliction"
         ],
         "uncommon",
-        52,
+        50,
         "IIED requires extreme and outrageous conduct that intentionally or recklessly causes severe emotional distress."
       ],
       [
@@ -2901,7 +2901,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        82,
+        80,
         "Malicious prosecution is the wrongful institution of criminal proceedings without probable cause and with malice."
       ],
       [
@@ -2910,7 +2910,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        86,
+        85,
         "Abuse of process is the misuse of legal process for an ulterior purpose."
       ],
       [
@@ -2929,7 +2929,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        118,
+        120,
         "Prima facie tort is the intentional infliction of harm without justification, recognized only in some jurisdictions."
       ],
       [
@@ -2947,7 +2947,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "common",
-        24,
+        25,
         "Transferred intent can supply intent when the defendant meant one intentional tort but accomplished another."
       ],
       [
@@ -2956,7 +2956,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "defense of consent"
         ],
         "uncommon",
-        48,
+        50,
         "Consent is a defense to intentional torts when the plaintiff agreed to the invasion."
       ],
       [
@@ -2965,7 +2965,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "shopkeeper privilege"
         ],
         "rare",
-        84,
+        85,
         "A shopkeeper may detain a suspected shoplifter for a reasonable time in a reasonable manner."
       ],
       [
@@ -2997,7 +2997,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ucc statute of frauds"
         ],
         "common",
-        16,
+        15,
         "UCC 2-201 is statute of frauds."
       ],
       [
@@ -3012,7 +3012,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "parol"
         ],
         "common",
-        18,
+        20,
         "UCC 2-202 is parol evidence rule."
       ],
       [
@@ -3041,7 +3041,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "firm offer rule"
         ],
         "uncommon",
-        46,
+        45,
         "UCC 2-205 is firm offer."
       ],
       [
@@ -3055,7 +3055,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acceptance"
         ],
         "uncommon",
-        44,
+        45,
         "UCC 2-206 is offer and acceptance."
       ],
       [
@@ -3070,7 +3070,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "additional terms"
         ],
         "common",
-        18,
+        20,
         "UCC 2-207 is battle of the forms."
       ],
       [
@@ -3084,7 +3084,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "modification"
         ],
         "uncommon",
-        48,
+        50,
         "UCC 2-209 is modification."
       ],
       [
@@ -3112,7 +3112,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "open price"
         ],
         "rare",
-        78,
+        80,
         "UCC 2-305 is open price term."
       ],
       [
@@ -3141,7 +3141,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "express warranty"
         ],
         "uncommon",
-        46,
+        45,
         "UCC 2-313 is express warranty."
       ],
       [
@@ -3155,7 +3155,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "merchantability"
         ],
         "common",
-        22,
+        20,
         "UCC 2-314 is implied warranty of merchantability."
       ],
       [
@@ -3169,7 +3169,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fitness for a particular purpose"
         ],
         "uncommon",
-        48,
+        50,
         "UCC 2-315 is implied warranty of fitness."
       ],
       [
@@ -3183,7 +3183,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "warranty disclaimer"
         ],
         "rare",
-        82,
+        80,
         "UCC 2-316 is disclaimer of warranties."
       ],
       [
@@ -3197,7 +3197,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "seller cure"
         ],
         "rare",
-        84,
+        85,
         "UCC 2-508 is cure."
       ],
       [
@@ -3211,7 +3211,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "perfect tender rule"
         ],
         "uncommon",
-        52,
+        50,
         "UCC 2-601 is perfect tender."
       ],
       [
@@ -3225,7 +3225,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "revocation of acceptance"
         ],
         "rare",
-        86,
+        85,
         "UCC 2-608 is revocation of acceptance."
       ],
       [
@@ -3240,7 +3240,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "right to adequate assurance"
         ],
         "ultra",
-        108,
+        110,
         "UCC 2-609 is adequate assurance."
       ],
       [
@@ -3269,7 +3269,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "buyer's cover"
         ],
         "ultra",
-        112,
+        110,
         "UCC 2-712 is cover."
       ]
     ]
@@ -3286,7 +3286,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "pennoyer v neff"
         ],
         "common",
-        16,
+        15,
         "Pennoyer tied personal jurisdiction to territorial power."
       ],
       [
@@ -3297,7 +3297,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "int'l shoe"
         ],
         "common",
-        18,
+        20,
         "International Shoe requires minimum contacts."
       ],
       [
@@ -3308,7 +3308,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wwvw"
         ],
         "common",
-        22,
+        20,
         "World-Wide Volkswagen requires purposeful availment for jurisdiction."
       ],
       [
@@ -3318,7 +3318,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "burger king v rudzewicz"
         ],
         "uncommon",
-        46,
+        45,
         "Burger King applies minimum contacts to a franchise contract."
       ],
       [
@@ -3338,7 +3338,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "daimler v bauman"
         ],
         "uncommon",
-        48,
+        50,
         "Daimler limits general jurisdiction to where a corporation is at home."
       ],
       [
@@ -3348,7 +3348,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "goodyear dunlop"
         ],
         "uncommon",
-        52,
+        50,
         "Goodyear limits general jurisdiction over foreign subsidiaries."
       ],
       [
@@ -3359,7 +3359,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "bms"
         ],
         "rare",
-        78,
+        80,
         "Bristol-Myers limits specific jurisdiction when claims do not arise in the forum."
       ],
       [
@@ -3369,7 +3369,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ford v montana"
         ],
         "rare",
-        82,
+        80,
         "Ford holds specific jurisdiction can exist when the claim relates to forum contacts."
       ],
       [
@@ -3400,7 +3400,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "helicopteros nacionales"
         ],
         "rare",
-        84,
+        85,
         "Helicopteros distinguishes general and specific jurisdiction."
       ],
       [
@@ -3430,7 +3430,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mcgee v international life"
         ],
         "rare",
-        86,
+        85,
         "McGee found jurisdiction based on a single insurance contract."
       ],
       [
@@ -3440,7 +3440,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "carnival cruise lines"
         ],
         "ultra",
-        108,
+        110,
         "Carnival Cruise enforces a forum-selection clause."
       ],
       [
@@ -3461,7 +3461,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "forum non conveniens"
         ],
         "ultra",
-        112,
+        110,
         "Piper Aircraft addresses forum non conveniens."
       ]
     ]
@@ -3482,7 +3482,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "present sense impression"
         ],
         "common",
-        16,
+        15,
         "FRE 803(1) is present sense impression."
       ],
       [
@@ -3496,7 +3496,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "excited utterance"
         ],
         "common",
-        16,
+        15,
         "FRE 803(2) is excited utterance."
       ],
       [
@@ -3525,7 +3525,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "medical diagnosis"
         ],
         "uncommon",
-        46,
+        45,
         "FRE 803(4) is statement for medical diagnosis."
       ],
       [
@@ -3555,7 +3555,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "business record"
         ],
         "common",
-        18,
+        20,
         "FRE 803(6) is business records."
       ],
       [
@@ -3569,7 +3569,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "public records"
         ],
         "uncommon",
-        48,
+        50,
         "FRE 803(8) is public records."
       ],
       [
@@ -3598,7 +3598,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "former testimony"
         ],
         "uncommon",
-        52,
+        50,
         "FRE 804(b)(1) is former testimony."
       ],
       [
@@ -3613,7 +3613,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dying dec"
         ],
         "uncommon",
-        46,
+        45,
         "FRE 804(b)(2) is dying declaration."
       ],
       [
@@ -3642,7 +3642,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "residual hearsay"
         ],
         "rare",
-        82,
+        80,
         "FRE 807 is residual exception."
       ],
       [
@@ -3658,7 +3658,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "opposing party statement"
         ],
         "common",
-        22,
+        20,
         "FRE 801(d)(2) is opposing party's statement."
       ],
       [
@@ -3673,7 +3673,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "prior consistent statement"
         ],
         "rare",
-        78,
+        80,
         "FRE 801(d)(1) is declarant-witness prior statement."
       ],
       [
@@ -3687,7 +3687,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ancient documents"
         ],
         "ultra",
-        108,
+        110,
         "FRE 803(16) is ancient documents."
       ],
       [
@@ -3715,7 +3715,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "previous conviction"
         ],
         "ultra",
-        112,
+        110,
         "FRE 803(22) is judgment of a previous conviction."
       ]
     ]
@@ -3732,7 +3732,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mental state"
         ],
         "common",
-        18,
+        20,
         "Mens rea is the culpable mental state required for many crimes."
       ],
       [
@@ -3742,7 +3742,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "intentionally"
         ],
         "common",
-        18,
+        20,
         "Purpose or intent is the highest common mental state."
       ],
       [
@@ -3752,7 +3752,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "selfdefense"
         ],
         "common",
-        22,
+        20,
         "Self-defense justifies force reasonably believed necessary against an imminent unlawful attack."
       ],
       [
@@ -3761,7 +3761,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "knowledge"
         ],
         "uncommon",
-        44,
+        45,
         "Knowingly means awareness that conduct or a result is practically certain."
       ],
       [
@@ -3770,7 +3770,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "recklessness"
         ],
         "uncommon",
-        46,
+        45,
         "Recklessness is conscious disregard of a substantial and unjustifiable risk."
       ],
       [
@@ -3779,7 +3779,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "criminal negligence"
         ],
         "uncommon",
-        48,
+        50,
         "Criminal negligence is failure to perceive a substantial and unjustifiable risk."
       ],
       [
@@ -3789,7 +3789,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "felony-murder rule"
         ],
         "uncommon",
-        52,
+        50,
         "Felony murder treats a killing during certain felonies as murder."
       ],
       [
@@ -3798,7 +3798,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "heat of passion"
         ],
         "rare",
-        82,
+        80,
         "Voluntary manslaughter is an intentional killing mitigated by adequate provocation."
       ],
       [
@@ -3820,7 +3820,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "m naghten"
         ],
         "rare",
-        86,
+        85,
         "Insanity excuses a defendant who, because of mental disease, could not understand the act or that it was wrong."
       ],
       [
@@ -3832,7 +3832,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "m naghten"
         ],
         "ultra",
-        112,
+        110,
         "The M'Naghten rule asks whether the defendant knew the nature of the act or that it was wrong."
       ],
       [
@@ -3868,7 +3868,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "choice of evils"
         ],
         "rare",
-        84,
+        85,
         "Necessity may justify a crime committed to avoid a greater harm."
       ],
       [
@@ -3877,7 +3877,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        108,
+        110,
         "Transferred intent can apply when the defendant intended to harm one person but harmed another."
       ]
     ]
@@ -3902,7 +3902,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12 b 1"
         ],
         "common",
-        16,
+        15,
         "Rule 12(b)(1) is lack of subject-matter jurisdiction."
       ],
       [
@@ -3920,7 +3920,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12 b 2"
         ],
         "common",
-        18,
+        20,
         "Rule 12(b)(2) is lack of personal jurisdiction."
       ],
       [
@@ -3955,7 +3955,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12 b 4"
         ],
         "uncommon",
-        48,
+        50,
         "Rule 12(b)(4) is insufficient process."
       ],
       [
@@ -3973,7 +3973,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12 b 5"
         ],
         "uncommon",
-        46,
+        45,
         "Rule 12(b)(5) is insufficient service of process."
       ],
       [
@@ -3991,7 +3991,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12 b 6"
         ],
         "common",
-        16,
+        15,
         "Rule 12(b)(6) is failure to state a claim."
       ],
       [
@@ -4027,7 +4027,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "motion to dismiss"
         ],
         "common",
-        22,
+        20,
         "Rule 12(b) is defenses that may be raised by motion."
       ],
       [
@@ -4043,7 +4043,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12c"
         ],
         "uncommon",
-        52,
+        50,
         "Rule 12(c) is judgment on the pleadings."
       ],
       [
@@ -4059,7 +4059,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12e"
         ],
         "rare",
-        78,
+        80,
         "Rule 12(e) is more definite statement."
       ],
       [
@@ -4093,7 +4093,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12g"
         ],
         "rare",
-        84,
+        85,
         "Rule 12(g) is joining motions."
       ],
       [
@@ -4109,7 +4109,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12h1"
         ],
         "rare",
-        82,
+        80,
         "Rule 12(h)(1) is waiver of certain defenses."
       ],
       [
@@ -4124,7 +4124,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12h2"
         ],
         "ultra",
-        108,
+        110,
         "Rule 12(h)(2) is failure to state a claim preserved."
       ],
       [
@@ -4156,7 +4156,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12a"
         ],
         "ultra",
-        112,
+        110,
         "Rule 12(a) is time to serve a responsive pleading."
       ]
     ]
@@ -4173,7 +4173,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "marbury v madison"
         ],
         "common",
-        16,
+        15,
         "Marbury established judicial review."
       ],
       [
@@ -4183,7 +4183,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mcculloch v maryland"
         ],
         "common",
-        18,
+        20,
         "McCulloch confirmed implied powers and supremacy."
       ],
       [
@@ -4193,7 +4193,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "gibbons v ogden"
         ],
         "common",
-        22,
+        20,
         "Gibbons gave Congress broad commerce power."
       ],
       [
@@ -4204,7 +4204,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "brown v board of education"
         ],
         "common",
-        16,
+        15,
         "Brown held segregated public schools unconstitutional."
       ],
       [
@@ -4214,7 +4214,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "plessy v ferguson"
         ],
         "uncommon",
-        44,
+        45,
         "Plessy upheld separate but equal before Brown."
       ],
       [
@@ -4224,7 +4224,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lochner v new york"
         ],
         "uncommon",
-        48,
+        50,
         "Lochner struck down a maximum-hours law under liberty of contract."
       ],
       [
@@ -4234,7 +4234,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wickard v filburn"
         ],
         "uncommon",
-        46,
+        45,
         "Wickard upheld commerce power over homegrown wheat."
       ],
       [
@@ -4256,7 +4256,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "united states v lopez"
         ],
         "uncommon",
-        48,
+        50,
         "Lopez limited the commerce power over guns near schools."
       ],
       [
@@ -4267,7 +4267,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sullivan"
         ],
         "uncommon",
-        52,
+        50,
         "Sullivan requires actual malice for public-official defamation."
       ],
       [
@@ -4277,7 +4277,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "brandenburg v ohio"
         ],
         "rare",
-        78,
+        80,
         "Brandenburg protects advocacy unless it incites imminent lawless action."
       ],
       [
@@ -4307,7 +4307,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "obergefell v hodges"
         ],
         "uncommon",
-        46,
+        45,
         "Obergefell recognized a right to same-sex marriage."
       ],
       [
@@ -4328,7 +4328,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "footnote 4"
         ],
         "rare",
-        84,
+        85,
         "Carolene Products footnote four shaped tiers of scrutiny."
       ],
       [
@@ -4338,7 +4338,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "korematsu v united states"
         ],
         "rare",
-        86,
+        85,
         "Korematsu upheld wartime internment and was later repudiated."
       ],
       [
@@ -4348,7 +4348,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dred scott v sandford"
         ],
         "ultra",
-        108,
+        110,
         "Dred Scott denied citizenship to enslaved people."
       ],
       [
@@ -4368,7 +4368,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "heart of atlanta motel"
         ],
         "ultra",
-        112,
+        110,
         "Heart of Atlanta upheld the Civil Rights Act under the commerce power."
       ]
     ]
@@ -4385,7 +4385,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "term of years"
         ],
         "common",
-        18,
+        20,
         "A tenancy for years lasts for a fixed period and ends without notice."
       ],
       [
@@ -4404,7 +4404,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "common",
-        22,
+        20,
         "A tenancy at will lasts as long as both landlord and tenant desire."
       ],
       [
@@ -4423,7 +4423,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "holding over"
         ],
         "uncommon",
-        46,
+        45,
         "A holdover tenant remains after the lease ends, and the landlord may evict or elect a new tenancy."
       ],
       [
@@ -4432,7 +4432,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "assignment of lease"
         ],
         "uncommon",
-        44,
+        45,
         "An assignment transfers the tenant's entire remaining leasehold."
       ],
       [
@@ -4441,7 +4441,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sublet"
         ],
         "uncommon",
-        48,
+        50,
         "A sublease transfers less than the tenant's entire remaining term."
       ],
       [
@@ -4451,7 +4451,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "habitability"
         ],
         "rare",
-        84,
+        85,
         "The implied warranty of habitability requires residential premises fit for human habitation."
       ],
       [
@@ -4460,7 +4460,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "constructive evictions"
         ],
         "rare",
-        86,
+        85,
         "Constructive eviction occurs when the landlord's conduct makes the premises unusable and the tenant leaves."
       ],
       [
@@ -4478,7 +4478,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rule in dumpor's case"
         ],
         "ultra",
-        122,
+        120,
         "Dumpor's Case held that consent to one assignment destroyed a covenant against assignment."
       ],
       [
@@ -4496,7 +4496,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "leasehold"
         ],
         "common",
-        18,
+        20,
         "A lease creates a leasehold estate in the tenant."
       ],
       [
@@ -4505,7 +4505,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        52,
+        50,
         "Surrender ends a lease when the tenant gives up the premises and the landlord accepts."
       ],
       [
@@ -4514,7 +4514,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "duty to mitigate"
         ],
         "rare",
-        82,
+        80,
         "Many states require a landlord to mitigate damages after a tenant abandons."
       ],
       [
@@ -4523,7 +4523,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        108,
+        110,
         "Privity of contract remains between the original landlord and tenant after an assignment, for contractual promises."
       ]
     ]
@@ -4540,7 +4540,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hadley v baxendale"
         ],
         "common",
-        16,
+        15,
         "Hadley limits damages to foreseeable losses."
       ],
       [
@@ -4551,7 +4551,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hairy hand"
         ],
         "common",
-        18,
+        20,
         "Hawkins is the hairy hand case on expectation damages."
       ],
       [
@@ -4572,7 +4572,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "smoke ball"
         ],
         "common",
-        22,
+        20,
         "Carlill treats an advertisement as an offer."
       ],
       [
@@ -4582,7 +4582,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hamer v sidway"
         ],
         "common",
-        18,
+        20,
         "Hamer treats forbearance as consideration."
       ],
       [
@@ -4593,7 +4593,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "raffles v wichelhaus"
         ],
         "uncommon",
-        46,
+        45,
         "Raffles is the Peerless mutual misunderstanding case."
       ],
       [
@@ -4625,7 +4625,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lucy lady duff gordon"
         ],
         "uncommon",
-        48,
+        50,
         "Wood implies a best-efforts duty in an exclusive agency."
       ],
       [
@@ -4636,7 +4636,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "reading pipe"
         ],
         "uncommon",
-        52,
+        50,
         "Jacob & Youngs applies substantial performance."
       ],
       [
@@ -4646,7 +4646,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "peevyhouse v garland"
         ],
         "rare",
-        78,
+        80,
         "Peevyhouse limits damages to diminished value."
       ],
       [
@@ -4666,7 +4666,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "red owl"
         ],
         "rare",
-        82,
+        80,
         "Red Owl applies promissory estoppel to precontract reliance."
       ],
       [
@@ -4676,7 +4676,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "great minneapolis surplus"
         ],
         "rare",
-        84,
+        85,
         "Lefkowitz treats a clear advertisement as an offer."
       ],
       [
@@ -4697,7 +4697,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "domenico"
         ],
         "rare",
-        86,
+        85,
         "Alaska Packers applies the preexisting duty rule."
       ],
       [
@@ -4707,7 +4707,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "kirksey v kirksey"
         ],
         "ultra",
-        108,
+        110,
         "Kirksey treats a promise to a sister-in-law as a gift, not a contract."
       ],
       [
@@ -4727,7 +4727,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "webb"
         ],
         "ultra",
-        112,
+        110,
         "Webb enforces a promise made after a material benefit."
       ]
     ]
@@ -4744,7 +4744,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "tic"
         ],
         "common",
-        18,
+        20,
         "Tenants in common own undivided shares and have no right of survivorship."
       ],
       [
@@ -4774,7 +4774,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "partition in kind"
         ],
         "uncommon",
-        46,
+        45,
         "Partition divides co-owned property in kind or by sale."
       ],
       [
@@ -4783,7 +4783,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        52,
+        50,
         "Ouster is one co-owner's wrongful exclusion of another from possession."
       ],
       [
@@ -4794,7 +4794,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "unities"
         ],
         "rare",
-        86,
+        85,
         "Joint tenancy traditionally requires the unities of time, title, interest, and possession."
       ],
       [
@@ -4812,7 +4812,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rents and profits"
         ],
         "rare",
-        84,
+        85,
         "A co-owner in possession may have to account for rents received from third parties."
       ],
       [
@@ -4830,7 +4830,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "strawman conveyance"
         ],
         "ultra",
-        118,
+        120,
         "A straw man was historically used to sever a joint tenancy by breaking the unity of title."
       ],
       [
@@ -4839,7 +4839,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "undivided share"
         ],
         "common",
-        22,
+        20,
         "Each co-owner holds an undivided interest in the whole."
       ],
       [
@@ -4849,7 +4849,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "voluntary waste"
         ],
         "uncommon",
-        48,
+        50,
         "A co-owner may be liable for waste that damages the property."
       ],
       [
@@ -4876,7 +4876,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        44,
+        45,
         "Partition in kind physically divides the land among co-owners."
       ],
       [
@@ -4885,7 +4885,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "partition sale"
         ],
         "rare",
-        82,
+        80,
         "If division in kind is impractical, a court may order partition by sale."
       ]
     ]
@@ -4902,7 +4902,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "palsgraf v long island railroad"
         ],
         "common",
-        16,
+        15,
         "Palsgraf is the classic duty and foreseeability case."
       ],
       [
@@ -4912,7 +4912,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "macpherson v buick"
         ],
         "common",
-        18,
+        20,
         "MacPherson removed privity as a bar to manufacturer negligence."
       ],
       [
@@ -4932,7 +4932,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "garratt v dailey"
         ],
         "common",
-        22,
+        20,
         "Garratt defines intent as substantial certainty."
       ],
       [
@@ -4942,7 +4942,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "summers v tice"
         ],
         "uncommon",
-        46,
+        45,
         "Summers shifts the burden when two hunters act negligently."
       ],
       [
@@ -4953,7 +4953,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "barrel of flour"
         ],
         "uncommon",
-        48,
+        50,
         "Byrne v. Boadle is a classic res ipsa loquitur case."
       ],
       [
@@ -4974,7 +4974,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "vaughan v menlove"
         ],
         "uncommon",
-        52,
+        50,
         "Vaughan applies an objective reasonable-person standard."
       ],
       [
@@ -4984,7 +4984,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "overseas tankship v morts dock"
         ],
         "rare",
-        78,
+        80,
         "Wagon Mound limits liability to foreseeable kinds of harm."
       ],
       [
@@ -5014,7 +5014,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "greenman v yuba"
         ],
         "rare",
-        82,
+        80,
         "Greenman adopts strict products liability."
       ],
       [
@@ -5034,7 +5034,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dillon v legg"
         ],
         "rare",
-        84,
+        85,
         "Dillon allows bystander emotional-distress recovery."
       ],
       [
@@ -5045,7 +5045,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "spring gun"
         ],
         "uncommon",
-        48,
+        50,
         "Katko limits deadly force to protect property."
       ],
       [
@@ -5055,7 +5055,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "vincent v lake erie"
         ],
         "rare",
-        86,
+        85,
         "Vincent requires compensation for private necessity."
       ],
       [
@@ -5065,7 +5065,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ploof v putnam"
         ],
         "ultra",
-        108,
+        110,
         "Ploof excuses trespass done out of necessity."
       ],
       [
@@ -5085,7 +5085,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ybarra v spangard"
         ],
         "ultra",
-        112,
+        110,
         "Ybarra applies res ipsa when the plaintiff was unconscious during surgery."
       ]
     ]
@@ -5108,7 +5108,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "disclosures"
         ],
         "common",
-        16,
+        15,
         "Rule 26 is duty to disclose and discovery scope."
       ],
       [
@@ -5125,7 +5125,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "26a"
         ],
         "common",
-        18,
+        20,
         "Rule 26(a) is required disclosures."
       ],
       [
@@ -5157,7 +5157,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "26c"
         ],
         "uncommon",
-        46,
+        45,
         "Rule 26(c) is protective order."
       ],
       [
@@ -5203,7 +5203,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "persons before whom depositions may be taken"
         ],
         "rare",
-        82,
+        80,
         "Rule 28 is persons before whom depositions may be taken."
       ],
       [
@@ -5218,7 +5218,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "discovery stipulation"
         ],
         "rare",
-        78,
+        80,
         "Rule 29 is stipulations about discovery."
       ],
       [
@@ -5234,7 +5234,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "oral deposition"
         ],
         "common",
-        18,
+        20,
         "Rule 30 is deposition by oral examination."
       ],
       [
@@ -5249,7 +5249,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "written deposition"
         ],
         "uncommon",
-        52,
+        50,
         "Rule 31 is deposition by written questions."
       ],
       [
@@ -5264,7 +5264,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "use of depositions"
         ],
         "uncommon",
-        54,
+        55,
         "Rule 32 is using depositions in court."
       ],
       [
@@ -5280,7 +5280,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rogs"
         ],
         "common",
-        16,
+        15,
         "Rule 33 is interrogatories."
       ],
       [
@@ -5297,7 +5297,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rfp"
         ],
         "common",
-        18,
+        20,
         "Rule 34 is producing documents and things."
       ],
       [
@@ -5313,7 +5313,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "medical examination"
         ],
         "uncommon",
-        48,
+        50,
         "Rule 35 is physical and mental examinations."
       ],
       [
@@ -5329,7 +5329,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rfa"
         ],
         "uncommon",
-        46,
+        45,
         "Rule 36 is requests for admission."
       ],
       [
@@ -5361,7 +5361,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "subpoena duces tecum"
         ],
         "rare",
-        84,
+        85,
         "Rule 45 is subpoena."
       ],
       [
@@ -5376,7 +5376,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "proportionality"
         ],
         "ultra",
-        108,
+        110,
         "Rule 26(b)(1) is proportional discovery."
       ],
       [
@@ -5406,7 +5406,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "discovery signature"
         ],
         "ultra",
-        112,
+        110,
         "Rule 26(g) is discovery signature."
       ]
     ]
@@ -5423,7 +5423,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "miranda v arizona"
         ],
         "common",
-        16,
+        15,
         "Miranda requires warnings before custodial interrogation."
       ],
       [
@@ -5433,7 +5433,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "gideon v wainwright"
         ],
         "common",
-        18,
+        20,
         "Gideon guarantees counsel for indigent felony defendants."
       ],
       [
@@ -5454,7 +5454,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "terry stop"
         ],
         "common",
-        18,
+        20,
         "Terry allows a stop and frisk on reasonable suspicion."
       ],
       [
@@ -5464,7 +5464,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "katz v united states"
         ],
         "uncommon",
-        46,
+        45,
         "Katz protects reasonable expectations of privacy."
       ],
       [
@@ -5485,7 +5485,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "brady material"
         ],
         "uncommon",
-        48,
+        50,
         "Brady requires disclosure of favorable material evidence."
       ],
       [
@@ -5495,7 +5495,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "strickland v washington"
         ],
         "uncommon",
-        52,
+        50,
         "Strickland sets the ineffective-assistance test."
       ],
       [
@@ -5516,7 +5516,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "tennessee v garner"
         ],
         "rare",
-        78,
+        80,
         "Garner limits deadly force against a fleeing suspect."
       ],
       [
@@ -5536,7 +5536,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "apprendi v new jersey"
         ],
         "rare",
-        82,
+        80,
         "Apprendi requires a jury to find facts that raise the statutory maximum."
       ],
       [
@@ -5556,7 +5556,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "duncan v louisiana"
         ],
         "uncommon",
-        48,
+        50,
         "Duncan incorporates the jury-trial right against the states."
       ],
       [
@@ -5567,7 +5567,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "scottsboro"
         ],
         "rare",
-        84,
+        85,
         "Powell required counsel in a capital case."
       ],
       [
@@ -5577,7 +5577,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "arizona v gant"
         ],
         "rare",
-        86,
+        85,
         "Gant limits vehicle searches incident to arrest."
       ],
       [
@@ -5587,7 +5587,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "riley v california"
         ],
         "ultra",
-        108,
+        110,
         "Riley requires a warrant to search a cell phone incident to arrest."
       ],
       [
@@ -5609,7 +5609,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "people v goetz"
         ],
         "ultra",
-        112,
+        110,
         "Goetz addresses the reasonable-person standard for self-defense."
       ]
     ]
@@ -5639,7 +5639,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "torts"
         ],
         "common",
-        18,
+        20,
         "A delict is the civilian counterpart of a common-law tort."
       ],
       [
@@ -5649,7 +5649,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "life estate"
         ],
         "common",
-        22,
+        20,
         "A usufruct resembles a life estate: use and enjoyment for a limited time, with ownership or remainder in another."
       ],
       [
@@ -5671,7 +5671,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "prescription"
         ],
         "uncommon",
-        48,
+        50,
         "Liberative prescription corresponds to a statute of limitations."
       ],
       [
@@ -5681,7 +5681,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "easement"
         ],
         "uncommon",
-        46,
+        45,
         "A predial servitude corresponds to an easement appurtenant."
       ],
       [
@@ -5691,7 +5691,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "elective share"
         ],
         "uncommon",
-        52,
+        50,
         "Forced heirship protects qualifying descendants, while common-law states more often protect a spouse by elective share."
       ],
       [
@@ -5712,7 +5712,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "third-party beneficiary"
         ],
         "rare",
-        84,
+        85,
         "A stipulation pour autrui is the civilian third-party beneficiary contract."
       ],
       [
@@ -5722,7 +5722,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "setoff"
         ],
         "rare",
-        82,
+        80,
         "Civilian compensation is the counterpart of common-law setoff."
       ],
       [
@@ -5732,7 +5732,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "officious intermeddler"
         ],
         "ultra",
-        118,
+        120,
         "Louisiana reimburses a negotiorum gestor, while common law often denies recovery to an officious intermeddler."
       ],
       [
@@ -5752,7 +5752,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "precedent"
         ],
         "ultra",
-        112,
+        110,
         "Louisiana follows jurisprudence constante; common-law courts follow stare decisis."
       ],
       [
@@ -5761,7 +5761,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "obligation"
         ],
         "common",
-        24,
+        25,
         "Louisiana organizes private duties as obligations, of which contracts are one source."
       ],
       [
@@ -5771,7 +5771,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "merger"
         ],
         "uncommon",
-        54,
+        55,
         "Confusion extinguishes an obligation when creditor and debtor become the same person, similar to merger."
       ],
       [
@@ -5781,7 +5781,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "accord and satisfaction"
         ],
         "rare",
-        88,
+        90,
         "Giving in payment resembles accord and satisfaction by accepting something different in discharge."
       ]
     ]
@@ -5801,7 +5801,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "search and seizure"
         ],
         "common",
-        16,
+        15,
         "The Fourth Amendment governs searches and seizures."
       ],
       [
@@ -5813,7 +5813,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fifth"
         ],
         "common",
-        16,
+        15,
         "The Fifth Amendment covers self-incrimination, double jeopardy, and due process."
       ],
       [
@@ -5825,7 +5825,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sixth"
         ],
         "common",
-        18,
+        20,
         "The Sixth Amendment covers counsel, jury, confrontation, and speedy trial."
       ],
       [
@@ -5849,7 +5849,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fourteenth"
         ],
         "common",
-        22,
+        20,
         "The Fourteenth Amendment applies due process to the states."
       ],
       [
@@ -5860,7 +5860,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "right to remain silent"
         ],
         "uncommon",
-        46,
+        45,
         "The Self-Incrimination Clause is part of the Fifth Amendment."
       ],
       [
@@ -5870,7 +5870,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "double jeopardy clause"
         ],
         "uncommon",
-        48,
+        50,
         "The Double Jeopardy Clause bars a second prosecution for the same offense."
       ],
       [
@@ -5891,7 +5891,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "counsel clause"
         ],
         "uncommon",
-        46,
+        45,
         "The Sixth Amendment guarantees assistance of counsel."
       ],
       [
@@ -5901,7 +5901,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "speedy trial clause"
         ],
         "uncommon",
-        52,
+        50,
         "The Sixth Amendment guarantees a speedy trial."
       ],
       [
@@ -5911,7 +5911,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "compulsory process clause"
         ],
         "rare",
-        78,
+        80,
         "The Sixth Amendment guarantees compulsory process for witnesses."
       ],
       [
@@ -5941,7 +5941,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "grand jury clause"
         ],
         "rare",
-        82,
+        80,
         "The Fifth Amendment requires a grand jury for infamous crimes."
       ],
       [
@@ -5951,7 +5951,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "warrant requirement"
         ],
         "rare",
-        84,
+        85,
         "The Fourth Amendment requires warrants to be supported by probable cause."
       ],
       [
@@ -5961,7 +5961,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "due process clause"
         ],
         "uncommon",
-        44,
+        45,
         "Due process appears in the Fifth and Fourteenth Amendments."
       ],
       [
@@ -5971,7 +5971,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "public trial clause"
         ],
         "ultra",
-        108,
+        110,
         "The Sixth Amendment guarantees a public trial."
       ],
       [
@@ -5990,7 +5990,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "miranda warnings"
         ],
         "ultra",
-        112,
+        110,
         "Miranda warnings implement the privilege against self-incrimination."
       ]
     ]
@@ -6007,7 +6007,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "declinatory exceptions"
         ],
         "common",
-        16,
+        15,
         "A declinatory exception declines the court's jurisdiction."
       ],
       [
@@ -6017,7 +6017,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dilatory exceptions"
         ],
         "common",
-        18,
+        20,
         "A dilatory exception delays the proceeding."
       ],
       [
@@ -6036,7 +6036,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "insufficiency of citation"
         ],
         "uncommon",
-        46,
+        45,
         "Insufficiency of citation is a declinatory exception."
       ],
       [
@@ -6046,7 +6046,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "insufficient service"
         ],
         "uncommon",
-        48,
+        50,
         "Insufficiency of service is a declinatory exception."
       ],
       [
@@ -6065,7 +6065,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "venue"
         ],
         "common",
-        22,
+        20,
         "Improper venue is a declinatory exception."
       ],
       [
@@ -6075,7 +6075,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lack of personal jurisdiction"
         ],
         "common",
-        18,
+        20,
         "Lack of personal jurisdiction is a declinatory exception."
       ],
       [
@@ -6085,7 +6085,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lack of subject matter jurisdiction"
         ],
         "common",
-        16,
+        15,
         "Lack of subject matter jurisdiction is a declinatory exception."
       ],
       [
@@ -6095,7 +6095,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "premature"
         ],
         "uncommon",
-        52,
+        50,
         "Prematurity is a dilatory exception."
       ],
       [
@@ -6105,7 +6105,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "want of amicable demand"
         ],
         "rare",
-        78,
+        80,
         "Want of amicable demand is a dilatory exception."
       ],
       [
@@ -6136,7 +6136,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lack of procedural capacity"
         ],
         "rare",
-        82,
+        80,
         "Lack of procedural capacity is a dilatory exception."
       ],
       [
@@ -6155,7 +6155,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "peremption"
         ],
         "uncommon",
-        54,
+        55,
         "Peremption is a peremptory exception."
       ],
       [
@@ -6165,7 +6165,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "claim preclusion"
         ],
         "uncommon",
-        46,
+        45,
         "Res judicata is a peremptory exception."
       ],
       [
@@ -6174,7 +6174,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "no cause of action"
         ],
         "uncommon",
-        44,
+        45,
         "No cause of action is a peremptory exception."
       ],
       [
@@ -6183,7 +6183,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "no right of action"
         ],
         "rare",
-        84,
+        85,
         "No right of action is a peremptory exception."
       ],
       [
@@ -6193,7 +6193,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "discharge in bankruptcy"
         ],
         "ultra",
-        108,
+        110,
         "Discharge in bankruptcy is a peremptory exception."
       ],
       [
@@ -6218,7 +6218,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "declinatory exceptions article"
         ],
         "rare",
-        86,
+        85,
         "La. C.C.P. Art. 925 is declinatory exceptions."
       ],
       [
@@ -6233,7 +6233,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dilatory exceptions article"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C.P. Art. 926 is dilatory exceptions."
       ],
       [
@@ -6264,7 +6264,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "possessory"
         ],
         "common",
-        18,
+        20,
         "Possession is the detention or enjoyment of a thing."
       ],
       [
@@ -6273,7 +6273,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "title"
         ],
         "common",
-        18,
+        20,
         "Ownership is the right to use, enjoy, and dispose of a thing."
       ],
       [
@@ -6282,7 +6282,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "acquisitive prescription"
         ],
         "uncommon",
-        46,
+        45,
         "Adverse possession acquires title by open, hostile possession for the statutory period."
       ],
       [
@@ -6291,7 +6291,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "adverse possession"
         ],
         "uncommon",
-        48,
+        50,
         "Acquisitive prescription is Louisiana's mode of acquiring ownership by possession."
       ],
       [
@@ -6309,7 +6309,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        82,
+        80,
         "Just title is required, with good faith, for ten-year acquisitive prescription of an immovable."
       ],
       [
@@ -6318,7 +6318,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "public records"
         ],
         "rare",
-        86,
+        85,
         "In Louisiana, an unrecorded instrument affecting an immovable is ineffective against third persons."
       ],
       [
@@ -6338,7 +6338,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "accretion"
         ],
         "ultra",
-        112,
+        110,
         "Alluvion is gradual deposit along a river, which belongs to the riparian owner."
       ],
       [
@@ -6356,7 +6356,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "common",
-        22,
+        20,
         "Delivery can transfer possession and, for some movables, ownership."
       ],
       [
@@ -6365,7 +6365,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "precarious possessor"
         ],
         "uncommon",
-        52,
+        50,
         "A precarious possessor possesses for another, such as a lessee, and does not possess as owner."
       ],
       [
@@ -6374,7 +6374,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        84,
+        85,
         "Civil possession continues by intent after corporeal possession has begun."
       ],
       [
@@ -6392,7 +6392,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        44,
+        45,
         "Occupancy can acquire a corporeal movable that belongs to no one."
       ],
       [
@@ -6401,7 +6401,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lost property"
         ],
         "rare",
-        88,
+        90,
         "A finder of lost property may acquire rights, subject to the true owner's claim."
       ]
     ]
@@ -6417,7 +6417,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "common",
-        18,
+        20,
         "Divorce dissolves a marriage."
       ],
       [
@@ -6426,7 +6426,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "child custody"
         ],
         "common",
-        18,
+        20,
         "Custody determines who cares for a child and makes decisions."
       ],
       [
@@ -6435,7 +6435,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "nullity of marriage"
         ],
         "uncommon",
-        48,
+        50,
         "Annulment declares that a marriage was null."
       ],
       [
@@ -6444,7 +6444,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "living separate and apart"
         ],
         "uncommon",
-        46,
+        45,
         "Louisiana no-fault divorce requires spouses to live separate and apart for a statutory period."
       ],
       [
@@ -6454,7 +6454,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "support of children"
         ],
         "uncommon",
-        44,
+        45,
         "Child support is the obligation to provide for a child's needs."
       ],
       [
@@ -6472,7 +6472,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        86,
+        85,
         "A covenant marriage requires premarital counseling and limits divorce grounds."
       ],
       [
@@ -6481,7 +6481,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "putative spouse"
         ],
         "rare",
-        88,
+        90,
         "A putative marriage produces civil effects for a spouse who contracted it in good faith."
       ],
       [
@@ -6491,7 +6491,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "maternity"
         ],
         "rare",
-        82,
+        80,
         "Filiation is the legal relationship between parent and child."
       ],
       [
@@ -6510,7 +6510,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "ultra",
-        118,
+        120,
         "The marital portion supports a surviving spouse in necessitous circumstances."
       ],
       [
@@ -6528,7 +6528,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        52,
+        50,
         "Spouses may choose a separation-of-property regime."
       ],
       [
@@ -6556,7 +6556,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "tutor"
         ],
         "uncommon",
-        54,
+        55,
         "Tutorship is the Louisiana regime for managing a minor's person and property."
       ]
     ]
@@ -6577,7 +6577,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "gratuitous contracts"
         ],
         "uncommon",
-        48,
+        50,
         "La. C.C. Art. 1467 is gratuitous contracts."
       ],
       [
@@ -6594,7 +6594,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "donation"
         ],
         "common",
-        16,
+        15,
         "La. C.C. Art. 1468 is donation inter vivos."
       ],
       [
@@ -6639,7 +6639,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "capacity to receive a donation"
         ],
         "rare",
-        78,
+        80,
         "La. C.C. Art. 1471 is capacity to receive a donation."
       ],
       [
@@ -6654,7 +6654,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "onerous"
         ],
         "uncommon",
-        52,
+        50,
         "La. C.C. Art. 1526 is onerous donation."
       ],
       [
@@ -6685,7 +6685,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "donation form"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 1541 is form of donation inter vivos."
       ],
       [
@@ -6701,7 +6701,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "gift of a corporeal movable"
         ],
         "uncommon",
-        46,
+        45,
         "La. C.C. Art. 1543 is manual gift."
       ],
       [
@@ -6715,7 +6715,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "donation of incorporeal movables"
         ],
         "rare",
-        82,
+        80,
         "La. C.C. Art. 1544 is donation of incorporeal movables."
       ],
       [
@@ -6745,7 +6745,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "revocation of donation"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 1559 is causes for revocation."
       ],
       [
@@ -6760,7 +6760,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "nonfulfillment"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 1568 is dissolution for nonfulfillment of conditions."
       ],
       [
@@ -6789,7 +6789,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "reduction"
         ],
         "rare",
-        86,
+        85,
         "La. C.C. Art. 1508 is reduction of donations."
       ],
       [
@@ -6803,7 +6803,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "capacity at the time of donation"
         ],
         "ultra",
-        112,
+        110,
         "La. C.C. Art. 1477 is capacity at the time of donation."
       ]
     ]
@@ -6820,7 +6820,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "relevant"
         ],
         "common",
-        18,
+        20,
         "Relevant evidence tends to make a fact of consequence more or less probable."
       ],
       [
@@ -6829,7 +6829,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hearsay rule"
         ],
         "common",
-        18,
+        20,
         "Hearsay is an out-of-court statement offered to prove the truth of the matter asserted."
       ],
       [
@@ -6839,7 +6839,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "best evidence"
         ],
         "uncommon",
-        48,
+        50,
         "The best evidence rule generally requires the original when proving the content of a writing."
       ],
       [
@@ -6848,7 +6848,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "uncommon",
-        46,
+        45,
         "Authentication requires evidence sufficient to support a finding that an item is what it claims to be."
       ],
       [
@@ -6869,7 +6869,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
 
         ],
         "rare",
-        82,
+        80,
         "Judicial notice lets a court accept an adjudicative fact that is not subject to reasonable dispute."
       ],
       [
@@ -6878,7 +6878,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "character"
         ],
         "rare",
-        84,
+        85,
         "Character evidence is generally inadmissible to prove conduct in conformity with character."
       ],
       [
@@ -6905,7 +6905,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "completeness"
         ],
         "ultra",
-        112,
+        110,
         "The rule of completeness lets an adverse party introduce the rest of a writing or statement."
       ],
       [
@@ -6923,7 +6923,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "preponderance"
         ],
         "uncommon",
-        44,
+        45,
         "Preponderance of the evidence is the usual civil standard."
       ],
       [
@@ -6932,7 +6932,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "reasonable doubt"
         ],
         "uncommon",
-        52,
+        50,
         "Beyond a reasonable doubt is the criminal standard of proof."
       ],
       [
@@ -6941,7 +6941,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "clear and convincing"
         ],
         "rare",
-        86,
+        85,
         "Clear and convincing evidence is a heightened civil standard used for some issues."
       ],
       [
@@ -6950,7 +6950,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rebuttable presumption"
         ],
         "ultra",
-        108,
+        110,
         "A presumption requires a finding unless sufficient contrary evidence is introduced."
       ],
       [
@@ -6976,7 +6976,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "holland v buckley"
         ],
         "common",
-        18,
+        20,
         "Holland v. Buckley is a leading Louisiana dog-bite case."
       ],
       [
@@ -6996,7 +6996,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "turner v bucher"
         ],
         "uncommon",
-        46,
+        45,
         "Turner addresses parental liability for a child."
       ],
       [
@@ -7016,7 +7016,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "pitre v opelousas"
         ],
         "uncommon",
-        48,
+        50,
         "Pitre addresses duty and wrongful-birth claims."
       ],
       [
@@ -7026,7 +7026,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "sistler v liberty mutual"
         ],
         "uncommon",
-        52,
+        50,
         "Sistler addresses the standard of care for an elderly pedestrian."
       ],
       [
@@ -7036,7 +7036,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "stobart v state"
         ],
         "common",
-        22,
+        20,
         "Stobart states the manifest-error standard of review."
       ],
       [
@@ -7046,7 +7046,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "gonzales v xerox"
         ],
         "rare",
-        78,
+        80,
         "Gonzales addresses workers' compensation and tort immunity."
       ],
       [
@@ -7076,7 +7076,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "entrevia v hood"
         ],
         "rare",
-        82,
+        80,
         "Entrevia addresses liability for ruin."
       ],
       [
@@ -7096,7 +7096,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "meador v toyota"
         ],
         "rare",
-        84,
+        85,
         "Meador addresses products liability."
       ],
       [
@@ -7106,7 +7106,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "baumgartner v state farm"
         ],
         "rare",
-        86,
+        85,
         "Baumgartner addresses pedestrian comparative negligence."
       ],
       [
@@ -7117,7 +7117,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "murray v ramada inns"
         ],
         "uncommon",
-        48,
+        50,
         "Murray replaces assumption of risk with comparative fault."
       ],
       [
@@ -7127,7 +7127,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "arceneaux v domingue"
         ],
         "ultra",
-        108,
+        110,
         "Arceneaux explains appellate review of facts."
       ],
       [
@@ -7147,7 +7147,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "succession of lauga"
         ],
         "ultra",
-        112,
+        110,
         "Succession of Lauga is a known Louisiana successions case."
       ]
     ]
@@ -7171,7 +7171,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "motion to dismiss"
         ],
         "common",
-        16,
+        15,
         "Rule 12(b)(6) is failure to state a claim."
       ],
       [
@@ -7187,7 +7187,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12c"
         ],
         "uncommon",
-        46,
+        45,
         "Rule 12(c) is judgment on the pleadings."
       ],
       [
@@ -7204,7 +7204,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "msj"
         ],
         "common",
-        16,
+        15,
         "Rule 56 is summary judgment."
       ],
       [
@@ -7236,7 +7236,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "41a"
         ],
         "uncommon",
-        48,
+        50,
         "Rule 41(a) is voluntary dismissal."
       ],
       [
@@ -7268,7 +7268,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "default judgment"
         ],
         "common",
-        22,
+        20,
         "Rule 55 is default judgment."
       ],
       [
@@ -7283,7 +7283,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "entry of default"
         ],
         "uncommon",
-        52,
+        50,
         "Rule 55(a) is entry of default."
       ],
       [
@@ -7299,7 +7299,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12b1"
         ],
         "uncommon",
-        46,
+        45,
         "Rule 12(b)(1) is lack of subject-matter jurisdiction."
       ],
       [
@@ -7314,7 +7314,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "offer of judgment"
         ],
         "rare",
-        78,
+        80,
         "Rule 68 is offer of judgment."
       ],
       [
@@ -7361,7 +7361,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "12b"
         ],
         "common",
-        18,
+        20,
         "Rule 12(b) is motion to dismiss."
       ],
       [
@@ -7376,7 +7376,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "discovery dismissal"
         ],
         "rare",
-        84,
+        85,
         "Rule 37(b) is dismissal as a discovery sanction."
       ],
       [
@@ -7391,7 +7391,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "pretrial order"
         ],
         "ultra",
-        108,
+        110,
         "Rule 16 is pretrial conference."
       ],
       [
@@ -7420,7 +7420,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "costs of a previously dismissed action"
         ],
         "ultra",
-        112,
+        110,
         "Rule 41(d) is costs of a previously dismissed action."
       ]
     ]
@@ -7438,7 +7438,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "fox case"
         ],
         "common",
-        16,
+        15,
         "Pierson v. Post is the fox case on first possession."
       ],
       [
@@ -7460,7 +7460,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "chimney sweep"
         ],
         "uncommon",
-        46,
+        45,
         "Armory holds a finder has rights against all but the true owner."
       ],
       [
@@ -7480,7 +7480,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "kelo v new london"
         ],
         "common",
-        18,
+        20,
         "Kelo treats economic development as a public use."
       ],
       [
@@ -7490,7 +7490,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "penn central v new york"
         ],
         "common",
-        22,
+        20,
         "Penn Central sets the regulatory-takings balancing test."
       ],
       [
@@ -7500,7 +7500,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lucas v south carolina"
         ],
         "uncommon",
-        48,
+        50,
         "Lucas finds a taking when regulation wipes out all economic use."
       ],
       [
@@ -7511,7 +7511,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "penn coal"
         ],
         "uncommon",
-        52,
+        50,
         "Pennsylvania Coal says regulation can go too far and become a taking."
       ],
       [
@@ -7521,7 +7521,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "village of euclid"
         ],
         "uncommon",
-        46,
+        45,
         "Euclid upholds zoning."
       ],
       [
@@ -7541,7 +7541,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "state v shack"
         ],
         "rare",
-        78,
+        80,
         "State v. Shack limits a farmer's right to exclude visitors aiding workers."
       ],
       [
@@ -7561,7 +7561,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hannah v peel"
         ],
         "rare",
-        82,
+        80,
         "Hannah awards a found brooch to the finder."
       ],
       [
@@ -7571,7 +7571,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "white"
         ],
         "rare",
-        84,
+        85,
         "White v. Brown construes an ambiguous devise as a fee simple."
       ],
       [
@@ -7592,7 +7592,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "spur v del webb"
         ],
         "rare",
-        86,
+        85,
         "Spur uses a compensated injunction for a nuisance."
       ],
       [
@@ -7602,7 +7602,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "nollan v california coastal"
         ],
         "ultra",
-        108,
+        110,
         "Nollan requires an essential nexus for an exaction."
       ],
       [
@@ -7622,7 +7622,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "cedar point nursery"
         ],
         "ultra",
-        112,
+        110,
         "Cedar Point treats a right of access as a per se taking."
       ]
     ]
@@ -7639,7 +7639,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "miranda v arizona"
         ],
         "common",
-        16,
+        15,
         "Miranda requires warnings before custodial interrogation."
       ],
       [
@@ -7650,7 +7650,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "exclusionary rule"
         ],
         "common",
-        18,
+        20,
         "Mapp applies the exclusionary rule to the states."
       ],
       [
@@ -7661,7 +7661,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "terry v ohio"
         ],
         "common",
-        18,
+        20,
         "Terry allows a stop and frisk on reasonable suspicion."
       ],
       [
@@ -7681,7 +7681,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "katz v united states"
         ],
         "uncommon",
-        46,
+        45,
         "Katz protects reasonable expectations of privacy."
       ],
       [
@@ -7701,7 +7701,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "weeks v united states"
         ],
         "uncommon",
-        48,
+        50,
         "Weeks created the federal exclusionary rule."
       ],
       [
@@ -7711,7 +7711,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wolf v colorado"
         ],
         "rare",
-        78,
+        80,
         "Wolf applied the Fourth Amendment to the states before Mapp."
       ],
       [
@@ -7721,7 +7721,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "illinois v gates"
         ],
         "uncommon",
-        52,
+        50,
         "Gates uses totality of the circumstances for probable cause."
       ],
       [
@@ -7751,7 +7751,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "arizona v gant"
         ],
         "rare",
-        82,
+        80,
         "Gant limits vehicle searches incident to arrest."
       ],
       [
@@ -7761,7 +7761,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "riley v california"
         ],
         "rare",
-        84,
+        85,
         "Riley requires a warrant for a cell-phone search incident to arrest."
       ],
       [
@@ -7771,7 +7771,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "king"
         ],
         "ultra",
-        108,
+        110,
         "King upholds DNA swabs after arrest."
       ],
       [
@@ -7782,7 +7782,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "berghuis v thompkins"
         ],
         "rare",
-        86,
+        85,
         "Berghuis requires a suspect to invoke Miranda clearly."
       ],
       [
@@ -7802,7 +7802,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "spinelli v united states"
         ],
         "ultra",
-        112,
+        110,
         "Spinelli is the older two-pronged informant test."
       ],
       [
@@ -7832,7 +7832,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "palsgraf railroad"
         ],
         "common",
-        18,
+        20,
         "Palsgraf is the classic 1L case on foreseeability and the duty owed to an unforeseeable plaintiff."
       ],
       [
@@ -7843,7 +7843,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hadley baxendale"
         ],
         "common",
-        18,
+        20,
         "Hadley v. Baxendale limits contract damages to losses that were foreseeable when the contract was made."
       ],
       [
@@ -7867,7 +7867,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "marbury madison"
         ],
         "common",
-        16,
+        15,
         "Marbury v. Madison established judicial review."
       ],
       [
@@ -7878,7 +7878,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "pennoyer neff"
         ],
         "common",
-        22,
+        20,
         "Pennoyer v. Neff tied personal jurisdiction to territorial power over the defendant."
       ],
       [
@@ -7891,7 +7891,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "international shoe co v washington"
         ],
         "common",
-        18,
+        20,
         "International Shoe requires minimum contacts for personal jurisdiction."
       ],
       [
@@ -7904,7 +7904,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "erie v tompkins"
         ],
         "common",
-        18,
+        20,
         "Erie requires federal courts sitting in diversity to apply state substantive law."
       ],
       [
@@ -7927,7 +7927,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lucy zehmer"
         ],
         "uncommon",
-        42,
+        40,
         "Lucy v. Zehmer applies the objective theory of assent to a contract written on a napkin."
       ],
       [
@@ -7940,7 +7940,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "smoke ball case"
         ],
         "uncommon",
-        48,
+        50,
         "Carlill v. Carbolic Smoke Ball Co. treats an advertisement as an offer for a unilateral contract."
       ],
       [
@@ -7963,7 +7963,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "vosburg putney"
         ],
         "uncommon",
-        52,
+        50,
         "Vosburg v. Putney applies the eggshell plaintiff rule after a schoolyard kick."
       ],
       [
@@ -7989,7 +7989,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "what is chicken"
         ],
         "rare",
-        82,
+        80,
         "Frigaliment is the chicken case on interpreting a disputed contract term."
       ],
       [
@@ -8012,7 +8012,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "summers tice"
         ],
         "uncommon",
-        52,
+        50,
         "Summers v. Tice shifts the burden when two defendants acted negligently and the plaintiff cannot tell which one caused the harm."
       ],
       [
@@ -8024,7 +8024,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mcpherson"
         ],
         "uncommon",
-        48,
+        50,
         "MacPherson v. Buick removed privity as a bar to a negligence claim against a manufacturer."
       ],
       [
@@ -8035,7 +8035,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "hamer sidway"
         ],
         "common",
-        22,
+        20,
         "Hamer v. Sidway treats forbearance from a legal right as consideration."
       ],
       [
@@ -8057,7 +8057,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "penn central transportation co v new york city"
         ],
         "rare",
-        78,
+        80,
         "Penn Central sets the balancing test for regulatory takings."
       ],
       [
@@ -8080,7 +8080,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "miranda warnings"
         ],
         "common",
-        16,
+        15,
         "Miranda v. Arizona requires warnings before custodial interrogation."
       ],
       [
@@ -8112,7 +8112,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "brown board"
         ],
         "common",
-        16,
+        15,
         "Brown v. Board of Education held that segregated public schools are unconstitutional."
       ],
       [
@@ -8123,7 +8123,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mcculloch maryland"
         ],
         "common",
-        22,
+        20,
         "McCulloch v. Maryland confirmed implied federal powers and federal supremacy."
       ],
       [
@@ -8134,7 +8134,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "gibbons ogden"
         ],
         "uncommon",
-        46,
+        45,
         "Gibbons v. Ogden gave Congress broad power over interstate commerce."
       ],
       [
@@ -8145,7 +8145,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "chevron usa v nrdc"
         ],
         "uncommon",
-        48,
+        50,
         "Chevron set the former two-step test for deference to an agency's reading of a statute."
       ],
       [
@@ -8156,7 +8156,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "loper bright enterprises v raimondo"
         ],
         "rare",
-        88,
+        90,
         "Loper Bright overruled Chevron deference."
       ],
       [
@@ -8166,7 +8166,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "ploof v putnam"
         ],
         "ultra",
-        108,
+        110,
         "Ploof excuses trespass committed out of necessity."
       ],
       [
@@ -8185,7 +8185,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "martin v herzog"
         ],
         "ultra",
-        112,
+        110,
         "Martin treats an unexcused statutory violation as negligence."
       ],
       [
@@ -8195,7 +8195,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "henningsen v bloomfield"
         ],
         "rare",
-        86,
+        85,
         "Henningsen rejects a warranty disclaimer in a standard auto sale."
       ]
     ]
@@ -8213,7 +8213,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "postal rule"
         ],
         "common",
-        18,
+        20,
         "The mailbox rule treats an acceptance as effective when it is dispatched."
       ],
       [
@@ -8232,7 +8232,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "parol"
         ],
         "common",
-        18,
+        20,
         "The parol evidence rule limits outside evidence that contradicts a final written agreement."
       ],
       [
@@ -8242,7 +8242,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "writing requirement"
         ],
         "common",
-        16,
+        15,
         "The statute of frauds requires certain contracts to be in writing."
       ],
       [
@@ -8255,7 +8255,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "2 207"
         ],
         "uncommon",
-        48,
+        50,
         "UCC 2-207, the battle of the forms, decides which terms control when writings conflict."
       ],
       [
@@ -8266,7 +8266,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "pre existing duty"
         ],
         "uncommon",
-        46,
+        45,
         "The preexisting duty rule says doing what one is already bound to do is not new consideration."
       ],
       [
@@ -8298,7 +8298,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "duty to mitigate"
         ],
         "common",
-        22,
+        20,
         "Mitigation requires the injured party to take reasonable steps to limit losses."
       ],
       [
@@ -8309,7 +8309,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "consequential damages rule"
         ],
         "uncommon",
-        52,
+        50,
         "Hadley foreseeability limits damages to losses contemplated when the contract was made."
       ],
       [
@@ -8353,7 +8353,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "unilateral"
         ],
         "common",
-        22,
+        20,
         "A unilateral contract is accepted by performance rather than by a promise."
       ],
       [
@@ -8362,7 +8362,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "option"
         ],
         "uncommon",
-        42,
+        40,
         "An option contract keeps an offer open for a stated time."
       ],
       [
@@ -8371,7 +8371,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "substantial performance doctrine"
         ],
         "common",
-        22,
+        20,
         "Substantial performance lets a party recover despite a minor breach."
       ],
       [
@@ -8380,7 +8380,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "frustration"
         ],
         "uncommon",
-        48,
+        50,
         "Frustration of purpose excuses performance when the contract's main purpose is destroyed."
       ],
       [
@@ -8400,7 +8400,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "unconscionable contract"
         ],
         "uncommon",
-        46,
+        45,
         "Unconscionability lets a court refuse to enforce an unfair contract or term."
       ],
       [
@@ -8420,7 +8420,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "lesion beyond moiety rule"
         ],
         "rare",
-        78,
+        80,
         "Lesion beyond moiety lets a seller rescind a sale of an immovable for less than half its value."
       ],
       [
@@ -8430,7 +8430,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "louisiana cause"
         ],
         "common",
-        24,
+        25,
         "Cause is the Louisiana counterpart of consideration."
       ],
       [
@@ -8440,7 +8440,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "knock out rule"
         ],
         "ultra",
-        108,
+        110,
         "The knockout rule drops conflicting terms in a battle of the forms."
       ],
       [
@@ -8460,7 +8460,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "illusory"
         ],
         "ultra",
-        112,
+        110,
         "An illusory promise does not bind the promisor and is not consideration."
       ],
       [
@@ -8470,7 +8470,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "mutuality of obligation"
         ],
         "rare",
-        86,
+        85,
         "Mutuality of obligation means both parties are bound."
       ]
     ]
@@ -8495,7 +8495,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "liability for animals"
         ],
         "common",
-        18,
+        20,
         "Civil Code article 2321 addresses damage caused by animals, including dogs."
       ],
       [
@@ -8510,7 +8510,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "personal property dogs"
         ],
         "uncommon",
-        48,
+        50,
         "La. R.S. 3:2773 treats dogs as personal property and supports leash rules."
       ],
       [
@@ -8550,7 +8550,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dangerous dog"
         ],
         "rare",
-        82,
+        80,
         "La. R.S. 14:102.13 addresses dangerous dogs."
       ],
       [
@@ -8575,7 +8575,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "dogfight"
         ],
         "rare",
-        86,
+        85,
         "La. R.S. 14:102.5 prohibits dogfighting."
       ],
       [
@@ -8587,7 +8587,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "cc 2315"
         ],
         "common",
-        22,
+        20,
         "Civil Code article 2315 is the general delict article used for damage, including harm involving animals."
       ],
       [
@@ -8600,7 +8600,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "things in custody"
         ],
         "uncommon",
-        46,
+        45,
         "Civil Code article 2317 imposes liability for things in one's custody."
       ],
       [
@@ -8627,7 +8627,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "corporeal movable"
         ],
         "uncommon",
-        52,
+        50,
         "Civil Code article 471 classifies corporeal movables, which include animals."
       ],
       [
@@ -8643,7 +8643,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wild versus domestic animals"
         ],
         "rare",
-        84,
+        85,
         "Civil Code article 3413 distinguishes wild animals from domestic animals."
       ],
       [
@@ -8655,7 +8655,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "rs 3:2731"
         ],
         "ultra",
-        112,
+        110,
         "La. R.S. 3:2731 is a Louisiana statute concerning dogs."
       ],
       [
@@ -8670,7 +8670,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "wild animal occupancy"
         ],
         "rare",
-        84,
+        85,
         "La. C.C. Art. 3412 is occupancy of wild animals."
       ],
       [
@@ -8685,7 +8685,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "escaped wild animal"
         ],
         "ultra",
-        108,
+        110,
         "La. C.C. Art. 3414 is loss of ownership of a wild animal."
       ],
       [
@@ -8700,23 +8700,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "negligence"
         ],
         "common",
-        22,
+        20,
         "La. C.C. Art. 2316 is negligence."
-      ],
-      [
-        "La. C.C. Art. 2320",
-        [
-          "2320",
-          "art 2320",
-          "article 2320",
-          "cc 2320",
-          "la cc 2320",
-          "liability for acts of others",
-          "vicarious liability"
-        ],
-        "uncommon",
-        52,
-        "La. C.C. Art. 2320 is liability for acts of others."
       ]
     ]
   },
@@ -8737,7 +8722,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "compulsory counterclaims"
         ],
         "common",
-        18,
+        20,
         "Rule 13(a) requires a compulsory counterclaim arising out of the same transaction or occurrence."
       ],
       [
@@ -8752,7 +8737,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "crossclaims"
         ],
         "uncommon",
-        46,
+        45,
         "Rule 13(g) allows a crossclaim arising out of the same transaction or occurrence."
       ],
       [
@@ -8782,7 +8767,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "joinder"
         ],
         "common",
-        22,
+        20,
         "Rule 20 allows permissive joinder of claims arising out of the same transaction or occurrence."
       ],
       [
@@ -8796,7 +8781,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "third party complaint"
         ],
         "uncommon",
-        48,
+        50,
         "Rule 14 allows impleader of a third party who may be liable for the same claim."
       ],
       [
@@ -8834,7 +8819,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "common nucleus"
         ],
         "rare",
-        88,
+        90,
         "28 U.S.C. \u00a7 1367 grants supplemental jurisdiction over claims that share a common nucleus of operative fact."
       ],
       [
@@ -8883,7 +8868,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "intervene"
         ],
         "uncommon",
-        52,
+        50,
         "Rule 24 is intervention."
       ],
       [
@@ -8899,7 +8884,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "separate trials"
         ],
         "rare",
-        84,
+        85,
         "Rule 42 is consolidation."
       ],
       [
@@ -8914,7 +8899,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "permissive joinder of parties"
         ],
         "common",
-        22,
+        20,
         "Rule 20(a) is permissive joinder of parties."
       ],
       [
@@ -8930,7 +8915,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "13b"
         ],
         "ultra",
-        108,
+        110,
         "Rule 13(b) is permissive counterclaim."
       ],
       [
@@ -8946,7 +8931,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "impleader"
         ],
         "uncommon",
-        48,
+        50,
         "Rule 14(a) is third-party practice."
       ],
       [
@@ -8978,7 +8963,7 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
           "leave to amend"
         ],
         "ultra",
-        112,
+        110,
         "Rule 15(a) is amending pleadings."
       ]
     ]
