@@ -1,54 +1,62 @@
-import { PROMPT_BY_ID } from "../src/data/prompts";
+import { PROMPT_BY_ID, PROMPTS } from "../src/data/prompts";
 import { matchAnswer } from "../src/lib/match";
+import { dailyPromptIds } from "../src/lib/daily";
 
-type Case = { prompt: string; input: string; expect: string | null; note: string };
-
-const cases: Case[] = [
-  { prompt: "p16", input: "the excited utterance exception", expect: "Excited utterance", note: "natural phrase" },
-  { prompt: "p16", input: "excited utterance", expect: "Excited utterance", note: "partial" },
-  { prompt: "p16", input: "business record", expect: "Business records", note: "singular" },
-  { prompt: "p16", input: "dying dec", expect: "Dying declaration", note: "abbreviation" },
-  { prompt: "p16", input: "excitted utterance", expect: "Excited utterance", note: "typo" },
-  { prompt: "p13", input: "IIED", expect: "Intentional infliction of emotional distress", note: "abbreviation" },
-  { prompt: "p05", input: "NIED", expect: "Negligent infliction of emotional distress", note: "abbreviation" },
-  { prompt: "p14", input: "SOF", expect: "Statute of frauds", note: "abbreviation" },
-  { prompt: "p14", input: "parol", expect: "Parol evidence rule", note: "shorthand" },
-  { prompt: "p09", input: "SOL", expect: "Liberative prescription", note: "abbreviation" },
-  { prompt: "p09", input: "statute of limitations", expect: "Liberative prescription", note: "equivalent" },
-  { prompt: "p08", input: "lesion", expect: "Lesion", note: "partial" },
-  { prompt: "p08", input: "redhibition", expect: "Redhibition", note: "canonical" },
-  { prompt: "p01", input: "usufruct", expect: "Usufruct", note: "canonical" },
-  { prompt: "p01", input: "servitudes", expect: "Predial servitude", note: "plural" },
-  { prompt: "p11", input: "fraud in the inducement of a contract", expect: "Fraud", note: "longer phrase" },
-  { prompt: "p11", input: "fraudulent", expect: "Fraud", note: "stem" },
-  { prompt: "p17", input: "selfdefense", expect: "Self-defense", note: "compact" },
-  { prompt: "p17", input: "self-defense", expect: "Self-defense", note: "hyphen" },
-  { prompt: "p25", input: "buyer beware", expect: "Caveat emptor", note: "plain english" },
-  { prompt: "p25", input: "precedent", expect: "Stare decisis", note: "equivalent" },
-  { prompt: "p26", input: "tort", expect: "Delict and tort", note: "equivalent" },
-  { prompt: "p26", input: "consideration", expect: "Cause and consideration", note: "equivalent" },
-  { prompt: "p29", input: "BFP", expect: "Bona fide purchaser", note: "abbreviation" },
-  { prompt: "p04", input: "alimony", expect: "Interim spousal support", note: "equivalent" },
-  { prompt: "p23", input: "res ipsa", expect: "Res ipsa loquitur", note: "partial" },
-  { prompt: "p16", input: "zzzz nonsense", expect: null, note: "gibberish" },
-  { prompt: "p01", input: "banana pancake", expect: null, note: "gibberish" },
-  { prompt: "p08", input: "contract", expect: null, note: "generic word" },
-  { prompt: "p14", input: "law", expect: null, note: "generic word" },
+const cases: [string, string, string | null, string][] = [
+  ["p16", "the excited utterance exception", "FRE 803(2)", "natural phrase"],
+  ["p16", "excited utterance", "FRE 803(2)", "partial"],
+  ["p16", "business record", "FRE 803(6)", "singular"],
+  ["p16", "dying dec", "FRE 804(b)(2)", "abbreviation"],
+  ["p16", "excitted utterance", "FRE 803(2)", "typo"],
+  ["p14", "SOF", "UCC 2-201", "abbreviation"],
+  ["p14", "parol", "UCC 2-202", "shorthand"],
+  ["p09", "SOL", "La. C.C. Art. 3447", "abbreviation"],
+  ["p09", "statute of limitations", "La. C.C. Art. 3447", "equivalent"],
+  ["p08", "lesion", "La. C.C. Art. 2589", "partial"],
+  ["p08", "redhibition", "La. C.C. Art. 2520", "plain english"],
+  ["p08", "art 2520", "La. C.C. Art. 2520", "article shorthand"],
+  ["p05", "2315", "La. C.C. Art. 2315", "article number"],
+  ["p05", "cc 2323", "La. C.C. Art. 2323", "cc shorthand"],
+  ["p01", "enclosed estate", "La. C.C. Art. 689", "plain english"],
+  ["p37", "Int'l Shoe", "International Shoe Co. v. Washington", "abbreviation"],
+  ["p37", "Hairy Hand", "Hawkins v. McGee", "nickname"],
+  ["p38", "mailbox rule", "Mailbox rule", "canonical"],
+  ["p39", "2321", "La. C.C. Art. 2321", "article number"],
+  ["p39", "strict liability for dogs", "La. C.C. Art. 2321", "plain english"],
+  ["p40", "13a", "Rule 13(a)", "rule shorthand"],
+  ["p40", "compulsory counterclaim", "Rule 13(a)", "plain english"],
+  ["p40", "joinder", "Rule 20", "partial"],
+  ["p18", "12(b)(6)", "Rule 12(b)(6)", "rule number"],
+  ["p23", "Palsgraf", "Palsgraf v. Long Island Railroad", "short case"],
+  ["p24", "rogs", "Rule 33", "abbreviation"],
+  ["p27", "fourth amendment", "Fourth Amendment", "amendment"],
+  ["p28", "no cause of action", "No cause of action", "exception"],
+  ["p33", "Holland v Buckley", "Holland v. Buckley", "louisiana case"],
+  ["p02", "dation en paiement", "Giving in payment", "civil equivalent"],
+  ["p13", "IIED", "Intentional infliction of emotional distress", "abbreviation"],
+  ["p17", "selfdefense", "Self-defense", "compact"],
+  ["p16", "zzzz nonsense", null, "gibberish"],
+  ["p01", "banana pancake", null, "gibberish"],
+  ["p39", "contract", null, "generic"],
+  ["p14", "law", null, "generic"],
 ];
 
 let failed = 0;
-for (const c of cases) {
-  const prompt = PROMPT_BY_ID.get(c.prompt);
-  if (!prompt) {
-    console.log("MISSING PROMPT", c.prompt);
-    failed++;
-    continue;
-  }
-  const hit = matchAnswer(prompt, c.input);
+for (const [id, input, expect, note] of cases) {
+  const prompt = PROMPT_BY_ID.get(id);
+  if (!prompt) { console.log("MISSING", id); failed++; continue; }
+  const hit = matchAnswer(prompt, input);
   const got = hit?.term ?? null;
-  const ok = got === c.expect;
+  const ok = got === expect;
   if (!ok) failed++;
-  console.log(`${ok ? "PASS" : "FAIL"} [${c.note}] ${c.prompt} "${c.input}" => ${got ?? "null"} (expected ${c.expect ?? "null"})${hit ? " · " + hit.tier : ""}`);
+  console.log((ok ? "PASS" : "FAIL") + " [" + note + "] " + id + " " + JSON.stringify(input) + " => " + (got ?? "null") + " (expected " + (expect ?? "null") + ")");
 }
-console.log(failed === 0 ? "ALL PASSED" : `FAILED ${failed}`);
-process.exit(failed === 0 ? 0 : 1);
+const today = dailyPromptIds("2026-12-27");
+for (const id of ["p37", "p38", "p39", "p40"]) {
+  const ok = today.includes(id);
+  if (!ok) failed++;
+  console.log((ok ? "PASS" : "FAIL") + " featured " + id + " " + PROMPT_BY_ID.get(id)?.prompt);
+}
+console.log("bank", PROMPTS.length);
+console.log(failed ? "FAILED " + failed : "ALL PASSED");
+process.exit(failed ? 1 : 0);

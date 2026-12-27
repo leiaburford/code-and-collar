@@ -23,166 +23,288 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p01",
     "jurisdiction": "civil",
-    "prompt": "Name a real right recognized in Louisiana.",
+    "prompt": "Name a Louisiana code article about neighbors or boundaries",
     "answers": [
       [
-        "Ownership",
+        "La. C.C. Art. 667",
         [
-          "full ownership",
-          "dominium"
+          "667",
+          "art 667",
+          "article 667",
+          "cc 667",
+          "la cc 667",
+          "limitations on use of property",
+          "sic utere",
+          "neighbor damage",
+          "abuse of ownership"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 667 is limitations on use of property."
+      ],
+      [
+        "La. C.C. Art. 668",
+        [
+          "668",
+          "art 668",
+          "article 668",
+          "cc 668",
+          "la cc 668",
+          "inconvenience to a neighbor",
+          "neighbor inconvenience"
         ],
         "common",
         20,
-        "Ownership is the core real right, combining usus, fructus, and abusus."
+        "La. C.C. Art. 668 is inconvenience to a neighbor."
       ],
       [
-        "Usufruct",
+        "La. C.C. Art. 669",
         [
-          "usufructuary right"
-        ],
-        "common",
-        22,
-        "Usufruct is a real right of limited duration to use a thing and enjoy its fruits."
-      ],
-      [
-        "Predial servitude",
-        [
-          "servitude",
-          "predial servitudes"
+          "669",
+          "art 669",
+          "article 669",
+          "cc 669",
+          "la cc 669",
+          "regulation of inconvenience",
+          "injunction for inconvenience"
         ],
         "uncommon",
-        45,
-        "A predial servitude charges one estate for the benefit of another estate."
+        46,
+        "La. C.C. Art. 669 is regulation of inconvenience."
       ],
       [
-        "Habitation",
+        "La. C.C. Art. 670",
         [
-          "right of habitation"
+          "670",
+          "art 670",
+          "article 670",
+          "cc 670",
+          "la cc 670",
+          "building that encroaches on a neighbor",
+          "encroaching building",
+          "encroachment"
         ],
         "uncommon",
         50,
-        "Habitation is the nontransferable personal servitude of dwelling in another's house."
+        "La. C.C. Art. 670 is building that encroaches on a neighbor."
       ],
       [
-        "Right of use",
+        "La. C.C. Art. 684",
         [
-          "use"
+          "684",
+          "art 684",
+          "article 684",
+          "cc 684",
+          "la cc 684",
+          "enclosure of an estate",
+          "fence",
+          "common fence",
+          "enclosure"
         ],
         "uncommon",
         48,
-        "A right of use is a personal servitude conferring a specified use of less than full usufruct."
+        "La. C.C. Art. 684 is enclosure of an estate."
       ],
       [
-        "Mortgage",
+        "La. C.C. Art. 685",
         [
-          "conventional mortgage"
+          "685",
+          "art 685",
+          "article 685",
+          "cc 685",
+          "la cc 685",
+          "maintenance of a common fence",
+          "fence maintenance"
         ],
-        "uncommon",
-        42,
-        "A mortgage is a nonpossessory real right that secures an obligation on an immovable."
+        "rare",
+        78,
+        "La. C.C. Art. 685 is maintenance of a common fence."
       ],
       [
-        "Naked ownership",
+        "La. C.C. Art. 686",
         [
-          "naked owner",
-          "abusus"
+          "686",
+          "art 686",
+          "article 686",
+          "cc 686",
+          "la cc 686",
+          "common fence ownership",
+          "fence in common"
         ],
         "rare",
         80,
-        "Naked ownership is ownership burdened by a usufruct, leaving principally the right of disposal."
+        "La. C.C. Art. 686 is common fence ownership."
       ],
       [
-        "Mineral servitude",
+        "La. C.C. Art. 689",
         [
-          "mineral servitudes"
+          "689",
+          "art 689",
+          "article 689",
+          "cc 689",
+          "la cc 689",
+          "enclosed estate right of passage",
+          "enclosed estate",
+          "right of passage",
+          "passage"
         ],
-        "rare",
-        88,
-        "A mineral servitude is the right to explore for and produce minerals from land owned by another."
+        "common",
+        22,
+        "La. C.C. Art. 689 is enclosed estate right of passage."
       ],
       [
-        "Building restriction",
+        "La. C.C. Art. 690",
         [
-          "building restrictions"
+          "690",
+          "art 690",
+          "article 690",
+          "cc 690",
+          "la cc 690",
+          "location of the passage",
+          "shortest route"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 690 is location of the passage."
+      ],
+      [
+        "La. C.C. Art. 691",
+        [
+          "691",
+          "art 691",
+          "article 691",
+          "cc 691",
+          "la cc 691",
+          "extent of the passage",
+          "width of passage"
         ],
         "rare",
         82,
-        "Building restrictions are incorporeal immovables and real rights regulating building standards, uses, and improvements."
+        "La. C.C. Art. 691 is extent of the passage."
       ],
       [
-        "Antichresis",
+        "La. C.C. Art. 692",
         [
-          "antichretic pledge"
-        ],
-        "rare",
-        92,
-        "Antichresis was the pledge of an immovable that let the creditor take its fruits toward the debt."
-      ],
-      [
-        "Superficies",
-        [
-          "right of superficies",
-          "separate ownership of improvements"
-        ],
-        "ultra",
-        115,
-        "Superficies is separate ownership of buildings or plantings on land owned by another."
-      ],
-      [
-        "Usus",
-        [
-          "right of usus"
+          "692",
+          "art 692",
+          "article 692",
+          "cc 692",
+          "la cc 692",
+          "passage for enclosed estate indemnity",
+          "indemnity for passage"
         ],
         "ultra",
         108,
-        "Usus is the real-right element of using a thing without taking its fruits or disposing of it."
+        "La. C.C. Art. 692 is passage for enclosed estate indemnity."
       ],
       [
-        "Emphyteusis",
+        "La. C.C. Art. 694",
         [
-          "emphyteutic lease"
-        ],
-        "ultra",
-        120,
-        "Emphyteusis is a long-term real right to use and improve another's land in the civilian tradition."
-      ],
-      [
-        "Personal servitude",
-        [
-          "personal servitudes"
-        ],
-        "ultra",
-        110,
-        "A personal servitude is a real right of limited duration in favor of a person rather than an estate."
-      ],
-      [
-        "Lease",
-        [],
-        "common",
-        18,
-        "A lease gives a personal right of enjoyment, and Louisiana also treats some leases as creating real rights against third persons when recorded."
-      ],
-      [
-        "Pledge",
-        [
-          "pawn"
+          "694",
+          "art 694",
+          "article 694",
+          "cc 694",
+          "la cc 694",
+          "destination of the owner",
+          "destination du pere de famille"
         ],
         "uncommon",
         55,
-        "A pledge is a real right that secures performance by giving the creditor a right in a movable."
+        "La. C.C. Art. 694 is destination of the owner."
+      ],
+      [
+        "La. C.C. Art. 784",
+        [
+          "784",
+          "art 784",
+          "article 784",
+          "cc 784",
+          "la cc 784",
+          "boundary",
+          "boundaries",
+          "boundary line"
+        ],
+        "common",
+        20,
+        "La. C.C. Art. 784 is boundary."
+      ],
+      [
+        "La. C.C. Art. 785",
+        [
+          "785",
+          "art 785",
+          "article 785",
+          "cc 785",
+          "la cc 785",
+          "fixing the boundary",
+          "boundary action",
+          "fixing boundary"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 785 is fixing the boundary."
+      ],
+      [
+        "La. C.C. Art. 786",
+        [
+          "786",
+          "art 786",
+          "article 786",
+          "cc 786",
+          "la cc 786",
+          "boundary markers",
+          "markers",
+          "bounds"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 786 is boundary markers."
+      ],
+      [
+        "La. C.C. Art. 792",
+        [
+          "792",
+          "art 792",
+          "article 792",
+          "cc 792",
+          "la cc 792",
+          "trees on the boundary",
+          "boundary trees",
+          "tree on the line"
+        ],
+        "ultra",
+        110,
+        "La. C.C. Art. 792 is trees on the boundary."
+      ],
+      [
+        "La. C.C. Art. 688",
+        [
+          "688",
+          "art 688",
+          "article 688",
+          "cc 688",
+          "la cc 688",
+          "enclosure contribution",
+          "contribution for enclosure"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 688 is enclosure contribution."
       ]
     ]
   },
   {
     "id": "p02",
     "jurisdiction": "civil",
-    "prompt": "Name a way an obligation is extinguished in Louisiana.",
+    "prompt": "Name a rule followed in Louisiana obligations",
     "answers": [
       [
         "Performance",
         [
           "payment",
-          "performing"
+          "performing",
+          "performed",
+          "payment of the debt"
         ],
         "common",
         18,
@@ -191,7 +313,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Novation",
         [
-          "novating"
+          "novating",
+          "novations"
         ],
         "common",
         22,
@@ -202,7 +325,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         [
           "setoff",
           "set-off",
-          "legal compensation"
+          "legal compensation",
+          "set off",
+          "offset"
         ],
         "uncommon",
         48,
@@ -211,7 +336,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Confusion",
         [
-          "merger of qualities"
+          "merger of qualities",
+          "merger"
         ],
         "uncommon",
         52,
@@ -221,7 +347,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Remission",
         [
           "remission of debt",
-          "forgiveness"
+          "forgiveness",
+          "forgiveness of debt",
+          "release"
         ],
         "uncommon",
         46,
@@ -231,7 +359,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Impossibility",
         [
           "impossibility of performance",
-          "fortuitous event"
+          "fortuitous event",
+          "impracticability",
+          "force majeure"
         ],
         "uncommon",
         50,
@@ -241,7 +371,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Giving in payment",
         [
           "dation en paiement",
-          "dation"
+          "dation",
+          "datio in solutum"
         ],
         "rare",
         86,
@@ -250,7 +381,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Prescription",
         [
-          "liberative prescription"
+          "liberative prescription",
+          "statute of limitations",
+          "sol"
         ],
         "rare",
         78,
@@ -277,7 +410,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Objective novation",
-        [],
+        [
+
+        ],
         "ultra",
         110,
         "Objective novation extinguishes an obligation by substituting a new performance or a new cause."
@@ -305,7 +440,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Compromise",
         [
           "settlement",
-          "transaction"
+          "transaction",
+          "settlement agreement"
         ],
         "uncommon",
         44,
@@ -322,7 +458,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Concursus of causes",
-        [],
+        [
+
+        ],
         "ultra",
         118,
         "When the same performance is owed on two causes and one is satisfied, the other may be extinguished by that performance."
@@ -332,14 +470,15 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p03",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana successions concept.",
+    "prompt": "Name a rule followed in Louisiana successions",
     "answers": [
       [
         "Forced heirship",
         [
           "forced heir",
           "forced heirs",
-          "legitime"
+          "legitime",
+          "forced heirship doctrine"
         ],
         "common",
         20,
@@ -358,7 +497,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Seisin",
         [
-          "le mort saisit le vif"
+          "le mort saisit le vif",
+          "saisin",
+          "seizin"
         ],
         "uncommon",
         50,
@@ -378,7 +519,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         [
           "olographic will",
           "holographic will",
-          "holographic testament"
+          "holographic testament",
+          "olographic",
+          "holographic"
         ],
         "uncommon",
         42,
@@ -422,7 +565,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Vulgar substitution",
-        [],
+        [
+
+        ],
         "rare",
         88,
         "A vulgar substitution names another legatee if the first cannot or will not take."
@@ -439,7 +584,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Representation",
         [
-          "right of representation"
+          "right of representation",
+          "representation of heirs"
         ],
         "ultra",
         108,
@@ -477,7 +623,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Renunciation",
         [
           "renounce succession",
-          "renunciation of succession"
+          "renunciation of succession",
+          "renounce",
+          "renouncing"
         ],
         "rare",
         82,
@@ -488,326 +636,572 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p04",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana matrimonial-regime concept.",
+    "prompt": "Name a Louisiana code article about marriage or community property",
     "answers": [
       [
-        "Community property",
+        "La. C.C. Art. 86",
         [
-          "community",
-          "legal community"
+          "86",
+          "art 86",
+          "article 86",
+          "cc 86",
+          "la cc 86",
+          "marriage",
+          "marriage requirements"
         ],
         "common",
-        18,
-        "The legal regime is the community of acquets and gains."
+        16,
+        "La. C.C. Art. 86 is marriage."
       ],
       [
-        "Separate property",
+        "La. C.C. Art. 87",
         [
-          "separate"
-        ],
-        "common",
-        20,
-        "Separate property is property owned by one spouse outside the community."
-      ],
-      [
-        "Community of acquets and gains",
-        [
-          "acquets and gains"
+          "87",
+          "art 87",
+          "article 87",
+          "cc 87",
+          "la cc 87",
+          "contract of marriage",
+          "marriage contract"
         ],
         "uncommon",
-        46,
-        "Acquets and gains are the community property acquired during the marriage."
+        44,
+        "La. C.C. Art. 87 is contract of marriage."
       ],
       [
-        "Matrimonial agreement",
+        "La. C.C. Art. 94",
         [
-          "marriage contract",
-          "prenuptial agreement",
-          "prenup"
+          "94",
+          "art 94",
+          "article 94",
+          "cc 94",
+          "la cc 94",
+          "absolutely null marriage",
+          "absolute nullity of marriage"
         ],
         "uncommon",
         50,
-        "Spouses may modify or opt out of the legal regime by matrimonial agreement."
+        "La. C.C. Art. 94 is absolutely null marriage."
       ],
       [
-        "Partition of community",
+        "La. C.C. Art. 95",
         [
-          "community partition"
-        ],
-        "uncommon",
-        48,
-        "After termination, spouses partition community property and settle reimbursement claims."
-      ],
-      [
-        "Reimbursement",
-        [
-          "reimbursement claim"
+          "95",
+          "art 95",
+          "article 95",
+          "cc 95",
+          "la cc 95",
+          "relatively null marriage",
+          "relative nullity of marriage"
         ],
         "rare",
-        80,
-        "A spouse may claim reimbursement when separate funds benefited the community, or the reverse."
+        78,
+        "La. C.C. Art. 95 is relatively null marriage."
       ],
       [
-        "Fruits of separate property",
+        "La. C.C. Art. 98",
         [
-          "fruits"
-        ],
-        "rare",
-        84,
-        "Fruits of separate property are generally community unless reserved as separate by declaration."
-      ],
-      [
-        "Declaration of paraphernality",
-        [
-          "reservation of fruits",
-          "paraphernal"
-        ],
-        "rare",
-        90,
-        "A spouse may reserve fruits of separate property as separate by declaration."
-      ],
-      [
-        "Double declaration",
-        [],
-        "ultra",
-        116,
-        "A declaration reserving fruits as separate must meet the Civil Code's form and filing rules to bind third persons."
-      ],
-      [
-        "Legal regime",
-        [
-          "regime legal"
-        ],
-        "ultra",
-        108,
-        "The legal regime applies automatically unless spouses choose a contractual regime."
-      ],
-      [
-        "Divorce",
-        [
-          "termination of community"
+          "98",
+          "art 98",
+          "article 98",
+          "cc 98",
+          "la cc 98",
+          "mutual duties of married persons",
+          "fidelity",
+          "support",
+          "assistance"
         ],
         "common",
         22,
-        "Divorce terminates the community regime between the spouses."
+        "La. C.C. Art. 98 is mutual duties of married persons."
       ],
       [
-        "Interim spousal support",
+        "La. C.C. Art. 2325",
         [
-          "interim support"
+          "2325",
+          "art 2325",
+          "article 2325",
+          "cc 2325",
+          "la cc 2325",
+          "matrimonial regime",
+          "matrimonial regimes"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 2325 is matrimonial regime."
+      ],
+      [
+        "La. C.C. Art. 2326",
+        [
+          "2326",
+          "art 2326",
+          "article 2326",
+          "cc 2326",
+          "la cc 2326",
+          "legal regime",
+          "legal matrimonial regime"
+        ],
+        "uncommon",
+        46,
+        "La. C.C. Art. 2326 is legal regime."
+      ],
+      [
+        "La. C.C. Art. 2327",
+        [
+          "2327",
+          "art 2327",
+          "article 2327",
+          "cc 2327",
+          "la cc 2327",
+          "contractual regime",
+          "contractual matrimonial regime"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 2327 is contractual regime."
+      ],
+      [
+        "La. C.C. Art. 2328",
+        [
+          "2328",
+          "art 2328",
+          "article 2328",
+          "cc 2328",
+          "la cc 2328",
+          "matrimonial agreement",
+          "prenup",
+          "prenuptial agreement",
+          "marriage contract"
+        ],
+        "common",
+        20,
+        "La. C.C. Art. 2328 is matrimonial agreement."
+      ],
+      [
+        "La. C.C. Art. 2329",
+        [
+          "2329",
+          "art 2329",
+          "article 2329",
+          "cc 2329",
+          "la cc 2329",
+          "matrimonial agreement during marriage",
+          "postnup",
+          "postnuptial"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 2329 is matrimonial agreement during marriage."
+      ],
+      [
+        "La. C.C. Art. 2334",
+        [
+          "2334",
+          "art 2334",
+          "article 2334",
+          "cc 2334",
+          "la cc 2334",
+          "separate property regime",
+          "separation of property"
         ],
         "uncommon",
         52,
-        "Interim periodic support may be awarded while a divorce is pending."
+        "La. C.C. Art. 2334 is separate property regime."
       ],
       [
-        "Final spousal support",
+        "La. C.C. Art. 2336",
         [
-          "final support",
-          "permanent alimony"
+          "2336",
+          "art 2336",
+          "article 2336",
+          "cc 2336",
+          "la cc 2336",
+          "ownership of community property",
+          "each spouse owns half"
         ],
         "uncommon",
-        54,
-        "Final periodic support may be awarded to a spouse free from fault and in need."
+        50,
+        "La. C.C. Art. 2336 is ownership of community property."
       ],
       [
-        "Separation of property",
+        "La. C.C. Art. 2338",
         [
-          "separate property regime",
-          "contractual separation"
+          "2338",
+          "art 2338",
+          "article 2338",
+          "cc 2338",
+          "la cc 2338",
+          "community property",
+          "community",
+          "acquets and gains"
+        ],
+        "common",
+        16,
+        "La. C.C. Art. 2338 is community property."
+      ],
+      [
+        "La. C.C. Art. 2339",
+        [
+          "2339",
+          "art 2339",
+          "article 2339",
+          "cc 2339",
+          "la cc 2339",
+          "fruits of separate property",
+          "fruits",
+          "separate property fruits"
         ],
         "rare",
-        86,
-        "Spouses may adopt a separation-of-property regime by matrimonial agreement."
+        82,
+        "La. C.C. Art. 2339 is fruits of separate property."
       ],
       [
-        "Marital portion",
+        "La. C.C. Art. 2340",
         [
-          "quarta maritalis"
+          "2340",
+          "art 2340",
+          "article 2340",
+          "cc 2340",
+          "la cc 2340",
+          "presumption of community",
+          "community presumption"
+        ],
+        "uncommon",
+        55,
+        "La. C.C. Art. 2340 is presumption of community."
+      ],
+      [
+        "La. C.C. Art. 2341",
+        [
+          "2341",
+          "art 2341",
+          "article 2341",
+          "cc 2341",
+          "la cc 2341",
+          "separate property",
+          "separate"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 2341 is separate property."
+      ],
+      [
+        "La. C.C. Art. 2356",
+        [
+          "2356",
+          "art 2356",
+          "article 2356",
+          "cc 2356",
+          "la cc 2356",
+          "termination of the community",
+          "community termination"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 2356 is termination of the community."
+      ],
+      [
+        "La. C.C. Art. 2369.1",
+        [
+          "2369.1",
+          "art 2369.1",
+          "article 2369.1",
+          "cc 2369.1",
+          "la cc 2369.1",
+          "co-ownership after termination",
+          "post community co ownership"
         ],
         "ultra",
-        120,
-        "The marital portion is a claim by a surviving spouse in necessitous circumstances against a wealthy estate."
-      ],
-      [
-        "Cohabitation agreement",
-        [],
-        "ultra",
-        112,
-        "Unmarried partners may contract about property, but they do not have a community regime."
+        110,
+        "La. C.C. Art. 2369.1 is co-ownership after termination."
       ]
     ]
   },
   {
     "id": "p05",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana delict or a limit on delictual liability.",
+    "prompt": "Name a Louisiana code article about torts or fault",
     "answers": [
       [
-        "Negligence",
+        "La. C.C. Art. 2315",
         [
+          "2315",
+          "art 2315",
+          "article 2315",
+          "cc 2315",
+          "la cc 2315",
+          "liability for acts causing damage",
           "fault",
-          "article 2315"
+          "delict",
+          "every act of man that causes damage"
         ],
         "common",
-        18,
-        "Article 2315 makes every act of fault that causes damage a source of delictual liability."
+        16,
+        "La. C.C. Art. 2315 is liability for acts causing damage."
       ],
       [
-        "Comparative fault",
+        "La. C.C. Art. 2315.1",
         [
-          "comparative negligence"
-        ],
-        "common",
-        22,
-        "Comparative fault reduces recovery by the claimant's share of fault."
-      ],
-      [
-        "Strict liability",
-        [
-          "custodial liability"
-        ],
-        "uncommon",
-        46,
-        "Some articles impose liability based on custody or ownership, now often conditioned on knowledge of a defect."
-      ],
-      [
-        "Dog-owner liability",
-        [
-          "dog bite",
-          "article 2321"
-        ],
-        "uncommon",
-        52,
-        "Article 2321 keeps a stricter rule for dog owners when the damage could have been prevented and was not provoked."
-      ],
-      [
-        "Vicarious liability",
-        [
-          "respondeat superior",
-          "employer's liability"
-        ],
-        "uncommon",
-        44,
-        "Masters and employers answer for damage caused by servants in the exercise of their functions."
-      ],
-      [
-        "51 percent bar",
-        [
-          "51% bar",
-          "modified comparative fault",
-          "51 percent"
-        ],
-        "rare",
-        86,
-        "As amended effective January 1, 2026, a claimant 51 percent or more at fault is barred from recovery."
-      ],
-      [
-        "Ultrahazardous activity",
-        [
-          "pile driving",
-          "blasting"
-        ],
-        "rare",
-        88,
-        "Article 667 limits ultrahazardous strict liability to pile driving and blasting with explosives."
-      ],
-      [
-        "Ruin",
-        [
-          "ruin of a building",
-          "article 2322"
-        ],
-        "rare",
-        80,
-        "The owner of a building answers for damage caused by its ruin when he knew or should have known of the defect."
-      ],
-      [
-        "Abuse of right",
-        [
-          "abus de droit"
-        ],
-        "ultra",
-        118,
-        "Abuse of right can make an otherwise lawful exercise of a right wrongful when used to harm another."
-      ],
-      [
-        "Negligent infliction of emotional distress",
-        [
-          "nied",
-          "bystander emotional distress"
-        ],
-        "ultra",
-        112,
-        "Louisiana allows limited recovery for mental anguish, including certain bystander claims under article 2315.6."
-      ],
-      [
-        "Damages",
-        [
-          "delictual damages"
-        ],
-        "common",
-        20,
-        "Delictual damages repair the injury caused by fault."
-      ],
-      [
-        "Solidary liability",
-        [
-          "solidarity",
-          "joint and several"
-        ],
-        "uncommon",
-        50,
-        "Obligors answer solidarily when the law or their undertaking makes each liable for the whole."
-      ],
-      [
-        "Hand-and-foot rule",
-        [
-          "hand and foot"
-        ],
-        "rare",
-        90,
-        "Older Louisiana doctrine limited a master's liability for certain acts of servants, later absorbed into course-and-scope analysis."
-      ],
-      [
-        "Contra non valentem",
-        [
-          "contra non valentem agere"
-        ],
-        "ultra",
-        120,
-        "Contra non valentem can suspend liberative prescription when the plaintiff was unable to sue."
-      ],
-      [
-        "Duty-risk",
-        [
-          "duty risk",
-          "duty-risk analysis"
+          "2315.1",
+          "art 2315.1",
+          "article 2315.1",
+          "cc 2315.1",
+          "la cc 2315.1",
+          "survival action",
+          "survival"
         ],
         "uncommon",
         48,
-        "Louisiana negligence is often analyzed through duty, scope of duty, cause-in-fact, and damages."
+        "La. C.C. Art. 2315.1 is survival action."
       ],
       [
-        "Immunity",
+        "La. C.C. Art. 2315.2",
         [
-          "statutory immunity"
+          "2315.2",
+          "art 2315.2",
+          "article 2315.2",
+          "cc 2315.2",
+          "la cc 2315.2",
+          "wrongful death",
+          "wrongful death action"
+        ],
+        "uncommon",
+        46,
+        "La. C.C. Art. 2315.2 is wrongful death."
+      ],
+      [
+        "La. C.C. Art. 2316",
+        [
+          "2316",
+          "art 2316",
+          "article 2316",
+          "cc 2316",
+          "la cc 2316",
+          "negligence, imprudence, or want of skill",
+          "negligence",
+          "imprudence"
+        ],
+        "common",
+        20,
+        "La. C.C. Art. 2316 is negligence, imprudence, or want of skill."
+      ],
+      [
+        "La. C.C. Art. 2317",
+        [
+          "2317",
+          "art 2317",
+          "article 2317",
+          "cc 2317",
+          "la cc 2317",
+          "acts of others and of things in custody",
+          "custody",
+          "things in custody"
+        ],
+        "common",
+        22,
+        "La. C.C. Art. 2317 is acts of others and of things in custody."
+      ],
+      [
+        "La. C.C. Art. 2317.1",
+        [
+          "2317.1",
+          "art 2317.1",
+          "article 2317.1",
+          "cc 2317.1",
+          "la cc 2317.1",
+          "damage caused by ruin, vice, or defect",
+          "ruin",
+          "vice or defect"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 2317.1 is damage caused by ruin, vice, or defect."
+      ],
+      [
+        "La. C.C. Art. 2318",
+        [
+          "2318",
+          "art 2318",
+          "article 2318",
+          "cc 2318",
+          "la cc 2318",
+          "liability for acts of a minor",
+          "parental liability",
+          "acts of minors"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 2318 is liability for acts of a minor."
+      ],
+      [
+        "La. C.C. Art. 2320",
+        [
+          "2320",
+          "art 2320",
+          "article 2320",
+          "cc 2320",
+          "la cc 2320",
+          "liability for servants and employees",
+          "respondeat superior",
+          "vicarious liability"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 2320 is liability for servants and employees."
+      ],
+      [
+        "La. C.C. Art. 2321",
+        [
+          "2321",
+          "art 2321",
+          "article 2321",
+          "cc 2321",
+          "la cc 2321",
+          "damage caused by animals",
+          "dog bite",
+          "animal liability",
+          "strict liability for dogs"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 2321 is damage caused by animals."
+      ],
+      [
+        "La. C.C. Art. 2322",
+        [
+          "2322",
+          "art 2322",
+          "article 2322",
+          "cc 2322",
+          "la cc 2322",
+          "damage caused by ruin of a building",
+          "ruin of a building",
+          "building owner liability"
+        ],
+        "uncommon",
+        54,
+        "La. C.C. Art. 2322 is damage caused by ruin of a building."
+      ],
+      [
+        "La. C.C. Art. 2323",
+        [
+          "2323",
+          "art 2323",
+          "article 2323",
+          "cc 2323",
+          "la cc 2323",
+          "comparative fault",
+          "comparative negligence"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 2323 is comparative fault."
+      ],
+      [
+        "La. C.C. Art. 2324",
+        [
+          "2324",
+          "art 2324",
+          "article 2324",
+          "cc 2324",
+          "la cc 2324",
+          "solidary liability of joint tortfeasors",
+          "solidary liability",
+          "joint tortfeasors"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 2324 is solidary liability of joint tortfeasors."
+      ],
+      [
+        "La. C.C. Art. 2324.1",
+        [
+          "2324.1",
+          "art 2324.1",
+          "article 2324.1",
+          "cc 2324.1",
+          "la cc 2324.1",
+          "damages left to the discretion of the court",
+          "discretionary damages"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 2324.1 is damages left to the discretion of the court."
+      ],
+      [
+        "La. C.C. Art. 2324.2",
+        [
+          "2324.2",
+          "art 2324.2",
+          "article 2324.2",
+          "cc 2324.2",
+          "la cc 2324.2",
+          "reduction of recovery"
+        ],
+        "ultra",
+        108,
+        "La. C.C. Art. 2324.2 is reduction of recovery."
+      ],
+      [
+        "La. C.C. Art. 2315.3",
+        [
+          "2315.3",
+          "art 2315.3",
+          "article 2315.3",
+          "cc 2315.3",
+          "la cc 2315.3",
+          "exemplary damages for child pornography",
+          "exemplary damages"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 2315.3 is exemplary damages for child pornography."
+      ],
+      [
+        "La. C.C. Art. 2315.4",
+        [
+          "2315.4",
+          "art 2315.4",
+          "article 2315.4",
+          "cc 2315.4",
+          "la cc 2315.4",
+          "exemplary damages for intoxicated driver",
+          "punitive damages drunk driving",
+          "intoxicated driver"
+        ],
+        "rare",
+        86,
+        "La. C.C. Art. 2315.4 is exemplary damages for intoxicated driver."
+      ],
+      [
+        "La. C.C. Art. 2298",
+        [
+          "2298",
+          "art 2298",
+          "article 2298",
+          "cc 2298",
+          "la cc 2298",
+          "enrichment without cause",
+          "unjust enrichment",
+          "actio de in rem verso"
         ],
         "rare",
         78,
-        "Statutes can immunize certain defendants, such as some recreational landowners, from ordinary negligence claims."
+        "La. C.C. Art. 2298 is enrichment without cause."
       ]
     ]
   },
   {
     "id": "p06",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana servitude or a rule about servitudes.",
+    "prompt": "Name a rule followed in Louisiana property law",
     "answers": [
       [
         "Predial servitude",
         [
-          "predial servitudes"
+          "predial servitudes",
+          "easement",
+          "servitude"
         ],
         "common",
         18,
@@ -864,7 +1258,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Enclosed estate",
         [
           "enclosed estates",
-          "right of passage for enclosed estate"
+          "right of passage for enclosed estate",
+          "landlocked"
         ],
         "rare",
         82,
@@ -892,7 +1287,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Conventional servitude",
-        [],
+        [
+
+        ],
         "ultra",
         108,
         "A conventional servitude is established by juridical act, usually title."
@@ -901,7 +1298,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Nonuse",
         [
           "extinction by nonuse",
-          "prescription of nonuse"
+          "prescription of nonuse",
+          "non-use"
         ],
         "uncommon",
         52,
@@ -945,7 +1343,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Usufruct",
-        [],
+        [
+
+        ],
         "common",
         20,
         "Usufruct is the principal personal servitude, giving use and fruits for a limited time."
@@ -955,633 +1355,1063 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p07",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana testament or a formality for one.",
+    "prompt": "Name a Louisiana code article about wills or forced heirship",
     "answers": [
       [
-        "Olographic testament",
+        "La. C.C. Art. 1570",
         [
-          "olographic will",
-          "holographic will"
+          "1570",
+          "art 1570",
+          "article 1570",
+          "cc 1570",
+          "la cc 1570",
+          "testaments",
+          "testament",
+          "will",
+          "wills"
         ],
         "common",
         18,
-        "An olographic testament is entirely written, dated, and signed in the testator's own hand."
+        "La. C.C. Art. 1570 is testaments."
       ],
       [
-        "Notarial testament",
+        "La. C.C. Art. 1574",
         [
+          "1574",
+          "art 1574",
+          "article 1574",
+          "cc 1574",
+          "la cc 1574",
+          "olographic testament",
+          "olographic will",
+          "holographic will",
+          "olographic"
+        ],
+        "common",
+        16,
+        "La. C.C. Art. 1574 is olographic testament."
+      ],
+      [
+        "La. C.C. Art. 1576",
+        [
+          "1576",
+          "art 1576",
+          "article 1576",
+          "cc 1576",
+          "la cc 1576",
+          "notarial testament",
           "notarial will"
         ],
         "common",
         20,
-        "A notarial testament is signed before a notary and two witnesses."
+        "La. C.C. Art. 1576 is notarial testament."
       ],
       [
-        "Attestation clause",
+        "La. C.C. Art. 1577",
         [
-          "witness attestation"
-        ],
-        "uncommon",
-        48,
-        "The notarial testament must contain an attestation clause signed by the notary and witnesses."
-      ],
-      [
-        "Signature on each page",
-        [
-          "sign each page"
-        ],
-        "uncommon",
-        52,
-        "The testator must sign a notarial testament at the end and on each other separate page."
-      ],
-      [
-        "Testament by a person who cannot read",
-        [
-          "braille testament",
-          "cannot read"
-        ],
-        "rare",
-        88,
-        "Special formalities apply when the testator cannot read, including a reading aloud."
-      ],
-      [
-        "Testament by a deaf person",
-        [
-          "deaf testator"
-        ],
-        "rare",
-        90,
-        "A testator who is deaf must be able to read and follow the special statutory procedure."
-      ],
-      [
-        "Mystic testament",
-        [
-          "sealed testament",
-          "closed testament"
-        ],
-        "ultra",
-        120,
-        "The mystic or sealed testament is a historical form no longer among current Louisiana testament forms."
-      ],
-      [
-        "Nuncupative testament",
-        [
-          "nuncupative will"
-        ],
-        "ultra",
-        118,
-        "Nuncupative testaments were oral or dictated forms in earlier Louisiana law."
-      ],
-      [
-        "Probate",
-        [
-          "probate of testament"
-        ],
-        "common",
-        22,
-        "A testament is probated to establish its validity and carry out the succession."
-      ],
-      [
-        "Revocation",
-        [
-          "revocation of testament"
+          "1577",
+          "art 1577",
+          "article 1577",
+          "cc 1577",
+          "la cc 1577",
+          "notarial testament requirements",
+          "notarial form",
+          "witnesses and notary"
         ],
         "uncommon",
         46,
-        "A testator may revoke a testament, including by a later testament or by destruction."
+        "La. C.C. Art. 1577 is notarial testament requirements."
       ],
       [
-        "Witness",
+        "La. C.C. Art. 1578",
         [
-          "competent witness",
-          "two witnesses"
-        ],
-        "uncommon",
-        44,
-        "A notarial testament requires two competent witnesses."
-      ],
-      [
-        "Date",
-        [
-          "dated",
-          "date of testament"
+          "1578",
+          "art 1578",
+          "article 1578",
+          "cc 1578",
+          "la cc 1578",
+          "notarial testament for a person who cannot read",
+          "testator who cannot read"
         ],
         "rare",
-        80,
-        "An olographic testament must be dated by the testator."
+        82,
+        "La. C.C. Art. 1578 is notarial testament for a person who cannot read."
       ],
       [
-        "Codicil",
-        [],
-        "ultra",
-        110,
-        "A codicil is a later addition or amendment to a testament, executed with testamentary form."
-      ],
-      [
-        "Undue influence",
+        "La. C.C. Art. 1579",
         [
-          "captation"
+          "1579",
+          "art 1579",
+          "article 1579",
+          "cc 1579",
+          "la cc 1579",
+          "notarial testament for a deaf person",
+          "deaf testator"
         ],
         "rare",
         84,
-        "A donation may be challenged when consent was vitiated by undue influence or fraud."
+        "La. C.C. Art. 1579 is notarial testament for a deaf person."
       ],
       [
-        "Legacy",
+        "La. C.C. Art. 1580",
         [
-          "particular legacy",
-          "universal legacy"
-        ],
-        "uncommon",
-        50,
-        "Legacies may be universal, under universal title, or particular."
-      ],
-      [
-        "Testamentary executor",
-        [
-          "executor"
+          "1580",
+          "art 1580",
+          "article 1580",
+          "cc 1580",
+          "la cc 1580",
+          "notarial testament for a person who cannot sign",
+          "testator who cannot sign"
         ],
         "ultra",
         108,
-        "A testator may name an executor to carry out the testament."
+        "La. C.C. Art. 1580 is notarial testament for a person who cannot sign."
+      ],
+      [
+        "La. C.C. Art. 1606",
+        [
+          "1606",
+          "art 1606",
+          "article 1606",
+          "cc 1606",
+          "la cc 1606",
+          "revocation of a testament",
+          "revocation",
+          "revoke a will"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 1606 is revocation of a testament."
+      ],
+      [
+        "La. C.C. Art. 1608",
+        [
+          "1608",
+          "art 1608",
+          "article 1608",
+          "cc 1608",
+          "la cc 1608",
+          "revocation by destruction or new testament",
+          "revocation by destruction"
+        ],
+        "rare",
+        78,
+        "La. C.C. Art. 1608 is revocation by destruction or new testament."
+      ],
+      [
+        "La. C.C. Art. 1493",
+        [
+          "1493",
+          "art 1493",
+          "article 1493",
+          "cc 1493",
+          "la cc 1493",
+          "forced heirs",
+          "forced heirship",
+          "forced heir"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 1493 is forced heirs."
+      ],
+      [
+        "La. C.C. Art. 1494",
+        [
+          "1494",
+          "art 1494",
+          "article 1494",
+          "cc 1494",
+          "la cc 1494",
+          "forced portion",
+          "legitime"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 1494 is forced portion."
+      ],
+      [
+        "La. C.C. Art. 1495",
+        [
+          "1495",
+          "art 1495",
+          "article 1495",
+          "cc 1495",
+          "la cc 1495",
+          "forced portion amount",
+          "one fourth",
+          "one half"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 1495 is forced portion amount."
+      ],
+      [
+        "La. C.C. Art. 1496",
+        [
+          "1496",
+          "art 1496",
+          "article 1496",
+          "cc 1496",
+          "la cc 1496",
+          "disposable portion",
+          "disposable"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 1496 is disposable portion."
+      ],
+      [
+        "La. C.C. Art. 1503",
+        [
+          "1503",
+          "art 1503",
+          "article 1503",
+          "cc 1503",
+          "la cc 1503",
+          "reduction of donations",
+          "reduction",
+          "action in reduction"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 1503 is reduction of donations."
+      ],
+      [
+        "La. C.C. Art. 1505",
+        [
+          "1505",
+          "art 1505",
+          "article 1505",
+          "cc 1505",
+          "la cc 1505",
+          "calculation of the forced portion",
+          "active mass"
+        ],
+        "ultra",
+        110,
+        "La. C.C. Art. 1505 is calculation of the forced portion."
+      ],
+      [
+        "La. C.C. Art. 1611",
+        [
+          "1611",
+          "art 1611",
+          "article 1611",
+          "cc 1611",
+          "la cc 1611",
+          "intent of the testator",
+          "interpretation of testaments"
+        ],
+        "rare",
+        86,
+        "La. C.C. Art. 1611 is intent of the testator."
+      ],
+      [
+        "La. C.C. Art. 1584",
+        [
+          "1584",
+          "art 1584",
+          "article 1584",
+          "cc 1584",
+          "la cc 1584",
+          "kinds of legacies",
+          "legacy",
+          "legacies"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 1584 is kinds of legacies."
       ]
     ]
   },
   {
     "id": "p08",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana sales warranty, defect, or sales remedy.",
+    "prompt": "Name a Louisiana code article about buying or selling a house or car",
     "answers": [
       [
-        "Redhibition",
+        "La. C.C. Art. 2439",
         [
+          "2439",
+          "art 2439",
+          "article 2439",
+          "cc 2439",
+          "la cc 2439",
+          "sale",
+          "contract of sale",
+          "buying and selling"
+        ],
+        "common",
+        16,
+        "La. C.C. Art. 2439 is sale."
+      ],
+      [
+        "La. C.C. Art. 2456",
+        [
+          "2456",
+          "art 2456",
+          "article 2456",
+          "cc 2456",
+          "la cc 2456",
+          "transfer of ownership by sale",
+          "ownership transfers"
+        ],
+        "uncommon",
+        46,
+        "La. C.C. Art. 2456 is transfer of ownership by sale."
+      ],
+      [
+        "La. C.C. Art. 2475",
+        [
+          "2475",
+          "art 2475",
+          "article 2475",
+          "cc 2475",
+          "la cc 2475",
+          "obligations of the seller",
+          "seller obligations",
+          "delivery and warranty"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 2475 is obligations of the seller."
+      ],
+      [
+        "La. C.C. Art. 2500",
+        [
+          "2500",
+          "art 2500",
+          "article 2500",
+          "cc 2500",
+          "la cc 2500",
+          "warranty against eviction",
+          "eviction warranty"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 2500 is warranty against eviction."
+      ],
+      [
+        "La. C.C. Art. 2520",
+        [
+          "2520",
+          "art 2520",
+          "article 2520",
+          "cc 2520",
+          "la cc 2520",
+          "redhibition",
           "redhibitory defect",
+          "hidden defect",
           "redhibitory action"
         ],
         "common",
         18,
-        "Redhibition is the warranty against hidden defects that make the thing useless or so inconvenient that the buyer would not have bought it."
+        "La. C.C. Art. 2520 is redhibition."
       ],
       [
-        "Lesion beyond moiety",
+        "La. C.C. Art. 2521",
         [
-          "lesion",
-          "lesion beyond moiety"
-        ],
-        "common",
-        24,
-        "The seller of a corporeal immovable may rescind when the price is less than half of fair market value."
-      ],
-      [
-        "Warranty against eviction",
-        [
-          "eviction warranty"
-        ],
-        "uncommon",
-        46,
-        "The seller warrants the buyer against eviction and undeclared encumbrances."
-      ],
-      [
-        "Quanti minoris",
-        [
-          "reduction of price",
-          "action quanti minoris"
-        ],
-        "uncommon",
-        55,
-        "Quanti minoris is the action to reduce the price when a defect does not justify full rescission."
-      ],
-      [
-        "Hidden defect",
-        [
-          "vice cache",
-          "latent defect"
-        ],
-        "uncommon",
-        44,
-        "A redhibitory defect is hidden and existed at delivery."
-      ],
-      [
-        "Good-faith seller",
-        [
-          "seller in good faith"
-        ],
-        "rare",
-        80,
-        "A good-faith seller who did not know of the defect is generally bound to repair, or to restore the price if repair is not made."
-      ],
-      [
-        "Bad-faith seller",
-        [
-          "seller in bad faith"
-        ],
-        "rare",
-        84,
-        "A seller who knew of the defect is liable for the price, expenses, and damages."
-      ],
-      [
-        "Fit for ordinary use",
-        [
-          "ordinary use"
+          "2521",
+          "art 2521",
+          "article 2521",
+          "cc 2521",
+          "la cc 2521",
+          "defects the buyer knew of",
+          "apparent defect"
         ],
         "rare",
         78,
-        "A defect that makes the thing unfit for its ordinary use is redhibitory."
+        "La. C.C. Art. 2521 is defects the buyer knew of."
       ],
       [
-        "Waiver of redhibition",
+        "La. C.C. Art. 2524",
         [
-          "waiver of warranty",
-          "as is"
-        ],
-        "ultra",
-        112,
-        "A waiver of redhibition must be clear and unambiguous and is ineffective against a seller who knew of the defect."
-      ],
-      [
-        "Prescription of redhibition",
-        [
-          "redhibition prescription"
-        ],
-        "ultra",
-        115,
-        "Redhibition is subject to special prescriptive periods that differ for good-faith and bad-faith sellers."
-      ],
-      [
-        "Delivery",
-        [
-          "failure to deliver"
-        ],
-        "common",
-        20,
-        "The seller must deliver the thing sold, and failure to deliver is a breach."
-      ],
-      [
-        "Lesion",
-        [
-          "lesion beyond moiety"
+          "2524",
+          "art 2524",
+          "article 2524",
+          "cc 2524",
+          "la cc 2524",
+          "thing fit for ordinary use",
+          "fitness for ordinary use"
         ],
         "uncommon",
         50,
-        "Lesion is a rescission remedy reserved to the seller of a corporeal immovable sold for less than half its value."
+        "La. C.C. Art. 2524 is thing fit for ordinary use."
       ],
       [
-        "Rescission of sale",
+        "La. C.C. Art. 2530",
         [
-          "rescission"
+          "2530",
+          "art 2530",
+          "article 2530",
+          "cc 2530",
+          "la cc 2530",
+          "prescription of redhibition",
+          "redhibition prescription"
         ],
         "rare",
         82,
-        "Rescission undoes the sale and restores the parties toward their prior positions."
+        "La. C.C. Art. 2530 is prescription of redhibition."
       ],
       [
-        "Vices of consent in sale",
+        "La. C.C. Art. 2541",
         [
-          "error in sale"
+          "2541",
+          "art 2541",
+          "article 2541",
+          "cc 2541",
+          "la cc 2541",
+          "quanti minoris",
+          "reduction of price",
+          "quanti minoris action"
+        ],
+        "uncommon",
+        55,
+        "La. C.C. Art. 2541 is quanti minoris."
+      ],
+      [
+        "La. C.C. Art. 2545",
+        [
+          "2545",
+          "art 2545",
+          "article 2545",
+          "cc 2545",
+          "la cc 2545",
+          "bad-faith seller",
+          "seller who knew of the defect"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 2545 is bad-faith seller."
+      ],
+      [
+        "La. C.C. Art. 2548",
+        [
+          "2548",
+          "art 2548",
+          "article 2548",
+          "cc 2548",
+          "la cc 2548",
+          "waiver of redhibition",
+          "waiver of warranty"
+        ],
+        "ultra",
+        108,
+        "La. C.C. Art. 2548 is waiver of redhibition."
+      ],
+      [
+        "La. C.C. Art. 2589",
+        [
+          "2589",
+          "art 2589",
+          "article 2589",
+          "cc 2589",
+          "la cc 2589",
+          "lesion beyond moiety",
+          "lesion",
+          "lesion beyond moiety"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 2589 is lesion beyond moiety."
+      ],
+      [
+        "La. C.C. Art. 2591",
+        [
+          "2591",
+          "art 2591",
+          "article 2591",
+          "cc 2591",
+          "la cc 2591",
+          "lesion action prescription"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 2591 is lesion action prescription."
+      ],
+      [
+        "La. C.C. Art. 2464",
+        [
+          "2464",
+          "art 2464",
+          "article 2464",
+          "cc 2464",
+          "la cc 2464",
+          "price of a sale",
+          "price"
+        ],
+        "common",
+        22,
+        "La. C.C. Art. 2464 is price of a sale."
+      ],
+      [
+        "La. C.C. Art. 2477",
+        [
+          "2477",
+          "art 2477",
+          "article 2477",
+          "cc 2477",
+          "la cc 2477",
+          "delivery",
+          "delivery of the thing"
+        ],
+        "uncommon",
+        44,
+        "La. C.C. Art. 2477 is delivery."
+      ],
+      [
+        "La. C.C. Art. 2531",
+        [
+          "2531",
+          "art 2531",
+          "article 2531",
+          "cc 2531",
+          "la cc 2531",
+          "seller called in warranty",
+          "seller in warranty"
         ],
         "ultra",
         110,
-        "Error, fraud, or duress can vitiate consent to a sale."
-      ],
-      [
-        "Warranty of fitness",
-        [
-          "particular purpose"
-        ],
-        "uncommon",
-        48,
-        "The parties may agree that the thing is fit for a particular purpose declared by the buyer."
-      ],
-      [
-        "Subrogation of buyer",
-        [],
-        "ultra",
-        118,
-        "A buyer may be subrogated to the seller's rights against earlier sellers in the chain for redhibitory defects."
+        "La. C.C. Art. 2531 is seller called in warranty."
       ]
     ]
   },
   {
     "id": "p09",
     "jurisdiction": "civil",
-    "prompt": "Name a kind of prescription or a rule about prescription in Louisiana.",
+    "prompt": "Name a Louisiana code article about deadlines (prescription)",
     "answers": [
       [
-        "Liberative prescription",
+        "La. C.C. Art. 3445",
         [
-          "liberative"
-        ],
-        "common",
-        18,
-        "Liberative prescription bars an action because of inaction for a period of time."
-      ],
-      [
-        "Acquisitive prescription",
-        [
-          "acquisitive"
+          "3445",
+          "art 3445",
+          "article 3445",
+          "cc 3445",
+          "la cc 3445",
+          "kinds of prescription",
+          "prescription"
         ],
         "common",
         20,
-        "Acquisitive prescription acquires ownership or another real right by possession over time."
+        "La. C.C. Art. 3445 is kinds of prescription."
       ],
       [
-        "Ten-year acquisitive prescription",
+        "La. C.C. Art. 3446",
         [
-          "10 year prescription",
-          "ten year acquisitive"
+          "3446",
+          "art 3446",
+          "article 3446",
+          "cc 3446",
+          "la cc 3446",
+          "acquisitive prescription",
+          "acquisitive"
         ],
-        "uncommon",
-        48,
-        "Ten-year acquisitive prescription of an immovable requires possession, good faith, just title, and a thing susceptible of prescription."
+        "common",
+        18,
+        "La. C.C. Art. 3446 is acquisitive prescription."
       ],
       [
-        "Thirty-year acquisitive prescription",
+        "La. C.C. Art. 3447",
         [
-          "30 year prescription",
-          "thirty year acquisitive"
+          "3447",
+          "art 3447",
+          "article 3447",
+          "cc 3447",
+          "la cc 3447",
+          "liberative prescription",
+          "liberative",
+          "statute of limitations",
+          "sol"
+        ],
+        "common",
+        16,
+        "La. C.C. Art. 3447 is liberative prescription."
+      ],
+      [
+        "La. C.C. Art. 3448",
+        [
+          "3448",
+          "art 3448",
+          "article 3448",
+          "cc 3448",
+          "la cc 3448",
+          "prescription of nonuse",
+          "nonuse"
         ],
         "uncommon",
         50,
-        "Thirty-year acquisitive prescription of an immovable does not require good faith or just title."
+        "La. C.C. Art. 3448 is prescription of nonuse."
       ],
       [
-        "Two-year delictual prescription",
+        "La. C.C. Art. 3458",
         [
-          "two year prescription",
-          "article 3493.1",
-          "2 year tort"
-        ],
-        "uncommon",
-        52,
-        "Article 3493.1 sets a two-year liberative prescription for delictual actions, effective July 1, 2024."
-      ],
-      [
-        "Peremption",
-        [
+          "3458",
+          "art 3458",
+          "article 3458",
+          "cc 3458",
+          "la cc 3458",
+          "peremption",
           "peremptive period"
         ],
-        "rare",
-        86,
-        "Peremption extinguishes the right itself and is not subject to interruption or suspension."
+        "uncommon",
+        48,
+        "La. C.C. Art. 3458 is peremption."
       ],
       [
-        "Interruption",
+        "La. C.C. Art. 3462",
         [
-          "interruption of prescription"
-        ],
-        "rare",
-        80,
-        "Prescription may be interrupted by filing suit or by acknowledgment."
-      ],
-      [
-        "Suspension",
-        [
-          "suspension of prescription"
-        ],
-        "rare",
-        82,
-        "Suspension stops the running of prescription for a time, and the period resumes afterward."
-      ],
-      [
-        "Contra non valentem",
-        [
-          "contra non valentem agere nulla currit praescriptio"
-        ],
-        "ultra",
-        120,
-        "Contra non valentem is a jurisprudential suspension when the plaintiff was unable to act."
-      ],
-      [
-        "Just title",
-        [
-          "just title"
-        ],
-        "ultra",
-        108,
-        "Just title is a juridical act sufficient to transfer ownership, required for ten-year acquisitive prescription."
-      ],
-      [
-        "Ten-year personal action",
-        [
-          "10 year personal action",
-          "article 3499"
-        ],
-        "common",
-        22,
-        "Unless otherwise provided, a personal action prescribes in ten years."
-      ],
-      [
-        "Good faith",
-        [
-          "good faith possessor"
+          "3462",
+          "art 3462",
+          "article 3462",
+          "cc 3462",
+          "la cc 3462",
+          "interruption of prescription",
+          "interruption"
         ],
         "uncommon",
         46,
-        "Good faith for acquisitive prescription means a reasonable belief that one owns the thing."
+        "La. C.C. Art. 3462 is interruption of prescription."
       ],
       [
-        "Tacking",
+        "La. C.C. Art. 3467",
         [
-          "tacking of possession"
-        ],
-        "rare",
-        84,
-        "A possessor may tack the possession of a predecessor to complete acquisitive prescription."
-      ],
-      [
-        "Renunciation of prescription",
-        [
-          "renounce prescription"
-        ],
-        "ultra",
-        112,
-        "Liberative prescription may be renounced only after it has accrued; peremption may not be renounced."
-      ],
-      [
-        "Three-year prescription",
-        [
-          "3 year prescription"
+          "3467",
+          "art 3467",
+          "article 3467",
+          "cc 3467",
+          "la cc 3467",
+          "suspension of prescription",
+          "suspension"
         ],
         "uncommon",
-        54,
-        "Some actions, such as certain claims for rent or annuities, prescribe in three years."
+        50,
+        "La. C.C. Art. 3467 is suspension of prescription."
       ],
       [
-        "One-year prescription",
+        "La. C.C. Art. 3468",
         [
-          "1 year prescription"
+          "3468",
+          "art 3468",
+          "article 3468",
+          "cc 3468",
+          "la cc 3468",
+          "contra non valentem",
+          "contra non valentem"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 3468 is contra non valentem."
+      ],
+      [
+        "La. C.C. Art. 3473",
+        [
+          "3473",
+          "art 3473",
+          "article 3473",
+          "cc 3473",
+          "la cc 3473",
+          "acquisitive prescription requirements"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 3473 is acquisitive prescription requirements."
+      ],
+      [
+        "La. C.C. Art. 3475",
+        [
+          "3475",
+          "art 3475",
+          "article 3475",
+          "cc 3475",
+          "la cc 3475",
+          "ten-year acquisitive prescription",
+          "ten year acquisitive",
+          "good faith acquisitive prescription"
+        ],
+        "uncommon",
+        55,
+        "La. C.C. Art. 3475 is ten-year acquisitive prescription."
+      ],
+      [
+        "La. C.C. Art. 3486",
+        [
+          "3486",
+          "art 3486",
+          "article 3486",
+          "cc 3486",
+          "la cc 3486",
+          "thirty-year acquisitive prescription",
+          "thirty year acquisitive"
         ],
         "rare",
         78,
-        "Some actions, including certain revocatory actions, remain subject to a one-year period."
+        "La. C.C. Art. 3486 is thirty-year acquisitive prescription."
+      ],
+      [
+        "La. C.C. Art. 3492",
+        [
+          "3492",
+          "art 3492",
+          "article 3492",
+          "cc 3492",
+          "la cc 3492",
+          "delictual prescription",
+          "one year prescription",
+          "tort prescription"
+        ],
+        "common",
+        22,
+        "La. C.C. Art. 3492 is delictual prescription."
+      ],
+      [
+        "La. C.C. Art. 3493",
+        [
+          "3493",
+          "art 3493",
+          "article 3493",
+          "cc 3493",
+          "la cc 3493",
+          "damage to immovable property prescription"
+        ],
+        "rare",
+        82,
+        "La. C.C. Art. 3493 is damage to immovable property prescription."
+      ],
+      [
+        "La. C.C. Art. 3494",
+        [
+          "3494",
+          "art 3494",
+          "article 3494",
+          "cc 3494",
+          "la cc 3494",
+          "three-year prescription",
+          "three year"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 3494 is three-year prescription."
+      ],
+      [
+        "La. C.C. Art. 3499",
+        [
+          "3499",
+          "art 3499",
+          "article 3499",
+          "cc 3499",
+          "la cc 3499",
+          "ten-year personal action",
+          "ten year prescription",
+          "personal action"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 3499 is ten-year personal action."
+      ],
+      [
+        "La. C.C. Art. 3450",
+        [
+          "3450",
+          "art 3450",
+          "article 3450",
+          "cc 3450",
+          "la cc 3450",
+          "prescription may be renounced",
+          "renunciation of prescription"
+        ],
+        "ultra",
+        108,
+        "La. C.C. Art. 3450 is prescription may be renounced."
+      ],
+      [
+        "La. C.C. Art. 3464",
+        [
+          "3464",
+          "art 3464",
+          "article 3464",
+          "cc 3464",
+          "la cc 3464",
+          "interruption by acknowledgment",
+          "acknowledgment"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 3464 is interruption by acknowledgment."
       ]
     ]
   },
   {
     "id": "p10",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana classification or component of things.",
+    "prompt": "Name a Louisiana code article about things you can own",
     "answers": [
       [
-        "Immovable",
+        "La. C.C. Art. 448",
         [
-          "immovables",
-          "immovable property"
-        ],
-        "common",
-        18,
-        "Immovables include tracts of land and their component parts."
-      ],
-      [
-        "Movable",
-        [
-          "movables",
-          "movable property"
-        ],
-        "common",
-        18,
-        "Movables are things that are not immovables."
-      ],
-      [
-        "Corporeal",
-        [
-          "corporeal things"
-        ],
-        "uncommon",
-        44,
-        "Corporeal things have a body and can be felt or touched."
-      ],
-      [
-        "Incorporeal",
-        [
-          "incorporeal things"
-        ],
-        "uncommon",
-        46,
-        "Incorporeal things are rights, such as servitudes and obligations."
-      ],
-      [
-        "Component part",
-        [
-          "component parts"
-        ],
-        "uncommon",
-        50,
-        "Component parts of an immovable include things permanently attached to the land."
-      ],
-      [
-        "Consumable",
-        [
-          "consumables",
-          "consumable things"
-        ],
-        "rare",
-        80,
-        "Consumable things cannot be used without being expended or alienated."
-      ],
-      [
-        "Nonconsumable",
-        [
-          "nonconsumables"
-        ],
-        "rare",
-        82,
-        "Nonconsumable things may be used without being destroyed."
-      ],
-      [
-        "Common things",
-        [
-          "res communes"
-        ],
-        "rare",
-        86,
-        "Common things, such as air and the high seas, may not be owned by anyone."
-      ],
-      [
-        "Public things",
-        [
-          "public property"
-        ],
-        "ultra",
-        110,
-        "Public things are owned by the state or its political subdivisions in their public capacity."
-      ],
-      [
-        "Private things",
-        [
-          "private things"
-        ],
-        "ultra",
-        108,
-        "Private things are owned by private persons or by the state in its private capacity."
-      ],
-      [
-        "Fruits",
-        [
-          "natural fruits",
-          "civil fruits"
-        ],
-        "uncommon",
-        48,
-        "Fruits are things produced by or derived from another thing without diminution of its substance."
-      ],
-      [
-        "Civil fruits",
-        [
-          "rents",
-          "interest"
-        ],
-        "rare",
-        84,
-        "Civil fruits are revenues such as rents, interest, and certain annuities."
-      ],
-      [
-        "Natural fruits",
-        [
-          "crops"
-        ],
-        "rare",
-        82,
-        "Natural fruits are products of the earth or of animals."
-      ],
-      [
-        "Products",
-        [
-          "product of a thing"
-        ],
-        "ultra",
-        115,
-        "Products diminish the substance of the thing, unlike fruits."
-      ],
-      [
-        "Land",
-        [
-          "tract of land"
+          "448",
+          "art 448",
+          "article 448",
+          "cc 448",
+          "la cc 448",
+          "division of things",
+          "things"
         ],
         "common",
         20,
-        "A tract of land is the basic immovable."
+        "La. C.C. Art. 448 is division of things."
       ],
       [
-        "Building as separate immovable",
+        "La. C.C. Art. 449",
         [
-          "separate immovable"
+          "449",
+          "art 449",
+          "article 449",
+          "cc 449",
+          "la cc 449",
+          "common things",
+          "common"
+        ],
+        "uncommon",
+        46,
+        "La. C.C. Art. 449 is common things."
+      ],
+      [
+        "La. C.C. Art. 450",
+        [
+          "450",
+          "art 450",
+          "article 450",
+          "cc 450",
+          "la cc 450",
+          "public things",
+          "public"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 450 is public things."
+      ],
+      [
+        "La. C.C. Art. 453",
+        [
+          "453",
+          "art 453",
+          "article 453",
+          "cc 453",
+          "la cc 453",
+          "private things",
+          "private"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 453 is private things."
+      ],
+      [
+        "La. C.C. Art. 462",
+        [
+          "462",
+          "art 462",
+          "article 462",
+          "cc 462",
+          "la cc 462",
+          "immovables",
+          "immovable",
+          "tracts of land"
+        ],
+        "common",
+        16,
+        "La. C.C. Art. 462 is immovables."
+      ],
+      [
+        "La. C.C. Art. 463",
+        [
+          "463",
+          "art 463",
+          "article 463",
+          "cc 463",
+          "la cc 463",
+          "component parts of an immovable",
+          "component parts",
+          "component part"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 463 is component parts of an immovable."
+      ],
+      [
+        "La. C.C. Art. 466",
+        [
+          "466",
+          "art 466",
+          "article 466",
+          "cc 466",
+          "la cc 466",
+          "component parts of a building",
+          "building components"
+        ],
+        "rare",
+        78,
+        "La. C.C. Art. 466 is component parts of a building."
+      ],
+      [
+        "La. C.C. Art. 471",
+        [
+          "471",
+          "art 471",
+          "article 471",
+          "cc 471",
+          "la cc 471",
+          "corporeal movables",
+          "corporeal movable",
+          "corporeal"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 471 is corporeal movables."
+      ],
+      [
+        "La. C.C. Art. 473",
+        [
+          "473",
+          "art 473",
+          "article 473",
+          "cc 473",
+          "la cc 473",
+          "incorporeal movables",
+          "incorporeal",
+          "incorporeals"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 473 is incorporeal movables."
+      ],
+      [
+        "La. C.C. Art. 475",
+        [
+          "475",
+          "art 475",
+          "article 475",
+          "cc 475",
+          "la cc 475",
+          "movables by anticipation"
+        ],
+        "rare",
+        82,
+        "La. C.C. Art. 475 is movables by anticipation."
+      ],
+      [
+        "La. C.C. Art. 476",
+        [
+          "476",
+          "art 476",
+          "article 476",
+          "cc 476",
+          "la cc 476",
+          "rights in things"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 476 is rights in things."
+      ],
+      [
+        "La. C.C. Art. 477",
+        [
+          "477",
+          "art 477",
+          "article 477",
+          "cc 477",
+          "la cc 477",
+          "ownership",
+          "ownership"
+        ],
+        "common",
+        18,
+        "La. C.C. Art. 477 is ownership."
+      ],
+      [
+        "La. C.C. Art. 478",
+        [
+          "478",
+          "art 478",
+          "article 478",
+          "cc 478",
+          "la cc 478",
+          "private ownership"
         ],
         "ultra",
-        118,
-        "Buildings may be separate immovables when owned by someone other than the owner of the ground."
+        108,
+        "La. C.C. Art. 478 is private ownership."
+      ],
+      [
+        "La. C.C. Art. 551",
+        [
+          "551",
+          "art 551",
+          "article 551",
+          "cc 551",
+          "la cc 551",
+          "fruits",
+          "fruit"
+        ],
+        "uncommon",
+        44,
+        "La. C.C. Art. 551 is fruits."
+      ],
+      [
+        "La. C.C. Art. 488",
+        [
+          "488",
+          "art 488",
+          "article 488",
+          "cc 488",
+          "la cc 488",
+          "products",
+          "product"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 488 is products."
+      ],
+      [
+        "La. C.C. Art. 461",
+        [
+          "461",
+          "art 461",
+          "article 461",
+          "cc 461",
+          "la cc 461",
+          "corporeals and incorporeals"
+        ],
+        "ultra",
+        110,
+        "La. C.C. Art. 461 is corporeals and incorporeals."
+      ],
+      [
+        "La. C.C. Art. 465",
+        [
+          "465",
+          "art 465",
+          "article 465",
+          "cc 465",
+          "la cc 465",
+          "things incorporated into an immovable"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 465 is things incorporated into an immovable."
       ]
     ]
   },
   {
     "id": "p11",
     "jurisdiction": "civil",
-    "prompt": "Name a vice of consent or a defect in a Louisiana contract.",
+    "prompt": "Name a rule followed in Louisiana contracts",
     "answers": [
       [
         "Error",
         [
-          "mistake"
+          "mistake",
+          "mutual mistake"
         ],
         "common",
         18,
@@ -1590,7 +2420,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Fraud",
         [
-          "fraudulent inducement"
+          "fraudulent inducement",
+          "fraudulent",
+          "fraud in the inducement"
         ],
         "common",
         20,
@@ -1600,7 +2432,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Duress",
         [
           "violence",
-          "threat"
+          "threat",
+          "duress defense"
         ],
         "common",
         22,
@@ -1665,7 +2498,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Simulation",
         [
-          "simulated contract"
+          "simulated contract",
+          "sham"
         ],
         "ultra",
         112,
@@ -1673,14 +2507,18 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Absolute simulation",
-        [],
+        [
+
+        ],
         "ultra",
         116,
         "An absolute simulation is a sham that the parties intend to have no effects."
       ],
       [
         "Relative simulation",
-        [],
+        [
+
+        ],
         "ultra",
         114,
         "A relative simulation disguises a different true transaction, often shown by a counterletter."
@@ -1707,7 +2545,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Counterletter",
         [
-          "contre lettre"
+          "contre lettre",
+          "counter letter"
         ],
         "ultra",
         120,
@@ -1727,160 +2566,283 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p12",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana security device or a rule about security.",
+    "prompt": "Name a Louisiana code article about leases or landlords",
     "answers": [
       [
-        "Mortgage",
+        "La. C.C. Art. 2668",
         [
-          "conventional mortgage"
+          "2668",
+          "art 2668",
+          "article 2668",
+          "cc 2668",
+          "la cc 2668",
+          "lease",
+          "contract of lease",
+          "leases"
         ],
         "common",
-        18,
-        "A mortgage is a nonpossessory right over property that secures an obligation."
+        16,
+        "La. C.C. Art. 2668 is lease."
       ],
       [
-        "Pledge",
+        "La. C.C. Art. 2669",
         [
-          "pawn"
-        ],
-        "common",
-        20,
-        "A pledge secures an obligation with a right in a movable."
-      ],
-      [
-        "Judicial mortgage",
-        [],
-        "uncommon",
-        48,
-        "A judicial mortgage arises from a recorded money judgment."
-      ],
-      [
-        "Legal mortgage",
-        [],
-        "uncommon",
-        50,
-        "A legal mortgage arises by operation of law in favor of certain obligees."
-      ],
-      [
-        "Suretyship",
-        [
-          "surety"
+          "2669",
+          "art 2669",
+          "article 2669",
+          "cc 2669",
+          "la cc 2669",
+          "lease of things"
         ],
         "uncommon",
         46,
-        "Suretyship is an accessory contract by which a person binds himself for another's obligation."
+        "La. C.C. Art. 2669 is lease of things."
       ],
       [
-        "Privilege",
+        "La. C.C. Art. 2671",
         [
-          "privileges"
+          "2671",
+          "art 2671",
+          "article 2671",
+          "cc 2671",
+          "la cc 2671",
+          "term of a lease",
+          "lease term"
         ],
-        "rare",
-        84,
-        "A privilege is a right of preference granted by law to certain creditors."
+        "uncommon",
+        48,
+        "La. C.C. Art. 2671 is term of a lease."
       ],
       [
-        "Pactum de non alienando",
+        "La. C.C. Art. 2674",
         [
-          "non alienando"
+          "2674",
+          "art 2674",
+          "article 2674",
+          "cc 2674",
+          "la cc 2674",
+          "rent",
+          "rent"
         ],
-        "rare",
-        92,
-        "A pactum de non alienando lets the mortgagee proceed against the original mortgagor despite a later sale."
+        "common",
+        20,
+        "La. C.C. Art. 2674 is rent."
       ],
       [
-        "Executory process",
-        [],
-        "rare",
-        86,
-        "Executory process is a Louisiana procedure to seize and sell mortgaged property without ordinary suit."
-      ],
-      [
-        "Antichresis",
-        [],
-        "ultra",
-        118,
-        "Antichresis was the pledge of an immovable under which the creditor took the fruits."
-      ],
-      [
-        "Security interest",
+        "La. C.C. Art. 2682",
         [
-          "ucc security interest",
-          "chapter 9"
-        ],
-        "ultra",
-        110,
-        "Movable collateral is often secured under Louisiana's version of UCC Chapter 9."
-      ],
-      [
-        "Lien",
-        [
-          "liens"
+          "2682",
+          "art 2682",
+          "article 2682",
+          "cc 2682",
+          "la cc 2682",
+          "obligations of the lessor",
+          "landlord duties",
+          "lessor obligations"
         ],
         "common",
         22,
-        "Liens and privileges give creditors priority rights in specific property."
+        "La. C.C. Art. 2682 is obligations of the lessor."
       ],
       [
-        "Collateral mortgage",
-        [],
-        "uncommon",
-        54,
-        "A collateral mortgage secured future or fluctuating obligations through a pledged mortgage note."
-      ],
-      [
-        "Deficiency judgment",
+        "La. C.C. Art. 2683",
         [
-          "deficiency"
-        ],
-        "rare",
-        80,
-        "A deficiency judgment may be sought for the unpaid balance after sale of the security, subject to statutory limits."
-      ],
-      [
-        "Hypothec",
-        [
-          "hypotheca"
-        ],
-        "ultra",
-        120,
-        "A hypothec is the civilian nonpossessory security right that corresponds to the mortgage."
-      ],
-      [
-        "Vendor's privilege",
-        [
-          "vendor privilege"
+          "2683",
+          "art 2683",
+          "article 2683",
+          "cc 2683",
+          "la cc 2683",
+          "obligations of the lessee",
+          "tenant duties",
+          "lessee obligations"
         ],
         "uncommon",
-        52,
-        "A vendor's privilege can secure the unpaid price of a sale."
+        46,
+        "La. C.C. Art. 2683 is obligations of the lessee."
       ],
       [
-        "Pawn",
+        "La. C.C. Art. 2686",
         [
-          "pignus"
+          "2686",
+          "art 2686",
+          "article 2686",
+          "cc 2686",
+          "la cc 2686",
+          "use of the thing by the lessee"
         ],
         "rare",
         78,
-        "Pawn is the possessory pledge of a movable, historically called pignus."
+        "La. C.C. Art. 2686 is use of the thing by the lessee."
+      ],
+      [
+        "La. C.C. Art. 2691",
+        [
+          "2691",
+          "art 2691",
+          "article 2691",
+          "cc 2691",
+          "la cc 2691",
+          "lessor's warranty against vices or defects",
+          "warranty of habitability",
+          "vices or defects"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 2691 is lessor's warranty against vices or defects."
+      ],
+      [
+        "La. C.C. Art. 2692",
+        [
+          "2692",
+          "art 2692",
+          "article 2692",
+          "cc 2692",
+          "la cc 2692",
+          "lessor liability for defects"
+        ],
+        "rare",
+        80,
+        "La. C.C. Art. 2692 is lessor liability for defects."
+      ],
+      [
+        "La. C.C. Art. 2696",
+        [
+          "2696",
+          "art 2696",
+          "article 2696",
+          "cc 2696",
+          "la cc 2696",
+          "lessee's right to repairs",
+          "repairs"
+        ],
+        "uncommon",
+        50,
+        "La. C.C. Art. 2696 is lessee's right to repairs."
+      ],
+      [
+        "La. C.C. Art. 2700",
+        [
+          "2700",
+          "art 2700",
+          "article 2700",
+          "cc 2700",
+          "la cc 2700",
+          "damage caused by a vice"
+        ],
+        "rare",
+        82,
+        "La. C.C. Art. 2700 is damage caused by a vice."
+      ],
+      [
+        "La. C.C. Art. 2711",
+        [
+          "2711",
+          "art 2711",
+          "article 2711",
+          "cc 2711",
+          "la cc 2711",
+          "sublease",
+          "sublease",
+          "subletting"
+        ],
+        "uncommon",
+        48,
+        "La. C.C. Art. 2711 is sublease."
+      ],
+      [
+        "La. C.C. Art. 2713",
+        [
+          "2713",
+          "art 2713",
+          "article 2713",
+          "cc 2713",
+          "la cc 2713",
+          "assignment of lease",
+          "assignment"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 2713 is assignment of lease."
+      ],
+      [
+        "La. C.C. Art. 2719",
+        [
+          "2719",
+          "art 2719",
+          "article 2719",
+          "cc 2719",
+          "la cc 2719",
+          "return of the thing",
+          "return the leased thing"
+        ],
+        "uncommon",
+        54,
+        "La. C.C. Art. 2719 is return of the thing."
+      ],
+      [
+        "La. C.C. Art. 2720",
+        [
+          "2720",
+          "art 2720",
+          "article 2720",
+          "cc 2720",
+          "la cc 2720",
+          "condition of the thing returned"
+        ],
+        "ultra",
+        108,
+        "La. C.C. Art. 2720 is condition of the thing returned."
+      ],
+      [
+        "La. C.C. Art. 2728",
+        [
+          "2728",
+          "art 2728",
+          "article 2728",
+          "cc 2728",
+          "la cc 2728",
+          "notice of termination",
+          "notice to terminate lease"
+        ],
+        "rare",
+        86,
+        "La. C.C. Art. 2728 is notice of termination."
+      ],
+      [
+        "La. C.C. Art. 2729",
+        [
+          "2729",
+          "art 2729",
+          "article 2729",
+          "cc 2729",
+          "la cc 2729",
+          "termination for cause"
+        ],
+        "ultra",
+        110,
+        "La. C.C. Art. 2729 is termination for cause."
       ]
     ]
   },
   {
     "id": "p13",
     "jurisdiction": "common",
-    "prompt": "Name an intentional tort.",
+    "prompt": "Name a rule followed in torts",
     "answers": [
       [
         "Battery",
-        [],
+        [
+          "batteries"
+        ],
         "common",
         18,
         "Battery is intentional harmful or offensive contact."
       ],
       [
         "Assault",
-        [],
+        [
+          "assaults"
+        ],
         "common",
         18,
         "Assault is intentionally causing reasonable apprehension of imminent harmful or offensive contact."
@@ -1906,7 +2868,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Trespass to chattels",
         [
-          "trespass to goods"
+          "trespass to goods",
+          "chattels"
         ],
         "uncommon",
         50,
@@ -1914,7 +2877,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Conversion",
-        [],
+        [
+
+        ],
         "uncommon",
         46,
         "Conversion is intentional interference with personal property serious enough to require paying full value."
@@ -1923,7 +2888,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Intentional infliction of emotional distress",
         [
           "iied",
-          "outrage"
+          "outrage",
+          "intentional infliction"
         ],
         "uncommon",
         52,
@@ -1931,14 +2897,18 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Malicious prosecution",
-        [],
+        [
+
+        ],
         "rare",
         82,
         "Malicious prosecution is the wrongful institution of criminal proceedings without probable cause and with malice."
       ],
       [
         "Abuse of process",
-        [],
+        [
+
+        ],
         "rare",
         86,
         "Abuse of process is the misuse of legal process for an ulterior purpose."
@@ -1955,21 +2925,27 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Prima facie tort",
-        [],
+        [
+
+        ],
         "ultra",
         118,
         "Prima facie tort is the intentional infliction of harm without justification, recognized only in some jurisdictions."
       ],
       [
         "Trespass ab initio",
-        [],
+        [
+
+        ],
         "ultra",
         120,
         "Trespass ab initio treats a later abuse of lawful entry as a trespass from the beginning."
       ],
       [
         "Transferred intent",
-        [],
+        [
+
+        ],
         "common",
         24,
         "Transferred intent can supply intent when the defendant meant one intentional tort but accomplished another."
@@ -2006,463 +2982,754 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p14",
     "jurisdiction": "common",
-    "prompt": "Name a defense to enforcement of a contract.",
+    "prompt": "Name a UCC Article 2 rule",
     "answers": [
       [
-        "Statute of frauds",
+        "UCC 2-201",
         [
-          "statute of frauds"
+          "2-201",
+          "2 201",
+          "2201",
+          "ucc 2-201",
+          "statute of frauds",
+          "statute of frauds",
+          "sof",
+          "ucc statute of frauds"
+        ],
+        "common",
+        16,
+        "UCC 2-201 is statute of frauds."
+      ],
+      [
+        "UCC 2-202",
+        [
+          "2-202",
+          "2 202",
+          "2202",
+          "ucc 2-202",
+          "parol evidence rule",
+          "parol evidence",
+          "parol"
         ],
         "common",
         18,
-        "The Statute of Frauds requires a signed writing for certain contracts, including interests in land."
+        "UCC 2-202 is parol evidence rule."
       ],
       [
-        "Duress",
-        [],
+        "UCC 2-204",
+        [
+          "2-204",
+          "2 204",
+          "2204",
+          "ucc 2-204",
+          "formation in general",
+          "contract formation"
+        ],
         "common",
         20,
-        "Duress makes a contract voidable when improper pressure leaves no reasonable alternative."
+        "UCC 2-204 is formation in general."
       ],
       [
-        "Mistake",
+        "UCC 2-205",
         [
-          "mutual mistake",
-          "unilateral mistake"
-        ],
-        "common",
-        22,
-        "Mistake can make a contract voidable when it goes to a basic assumption and the risk was not allocated."
-      ],
-      [
-        "Unconscionability",
-        [
-          "unconscionable"
-        ],
-        "uncommon",
-        48,
-        "Unconscionability lets a court refuse to enforce a contract with unfair terms and unfair bargaining."
-      ],
-      [
-        "Impossibility",
-        [
-          "impracticability",
-          "impossibility of performance"
+          "2-205",
+          "2 205",
+          "2205",
+          "ucc 2-205",
+          "firm offer",
+          "firm offer",
+          "firm offer rule"
         ],
         "uncommon",
         46,
-        "Impossibility or impracticability can excuse performance when an unforeseen event makes it impossible or extremely burdensome."
+        "UCC 2-205 is firm offer."
       ],
       [
-        "Frustration of purpose",
+        "UCC 2-206",
         [
-          "frustration"
-        ],
-        "uncommon",
-        50,
-        "Frustration of purpose excuses performance when the principal purpose is substantially defeated."
-      ],
-      [
-        "Misrepresentation",
-        [
-          "fraud",
-          "fraudulent misrepresentation"
+          "2-206",
+          "2 206",
+          "2206",
+          "ucc 2-206",
+          "offer and acceptance",
+          "acceptance"
         ],
         "uncommon",
         44,
-        "A material misrepresentation can make a contract voidable."
+        "UCC 2-206 is offer and acceptance."
       ],
       [
-        "Infancy",
+        "UCC 2-207",
         [
-          "minority",
-          "incapacity of a minor"
+          "2-207",
+          "2 207",
+          "2207",
+          "ucc 2-207",
+          "battle of the forms",
+          "battle of the forms",
+          "additional terms"
+        ],
+        "common",
+        18,
+        "UCC 2-207 is battle of the forms."
+      ],
+      [
+        "UCC 2-209",
+        [
+          "2-209",
+          "2 209",
+          "2209",
+          "ucc 2-209",
+          "modification",
+          "modification"
+        ],
+        "uncommon",
+        48,
+        "UCC 2-209 is modification."
+      ],
+      [
+        "UCC 2-302",
+        [
+          "2-302",
+          "2 302",
+          "2302",
+          "ucc 2-302",
+          "unconscionability",
+          "unconscionable"
+        ],
+        "uncommon",
+        50,
+        "UCC 2-302 is unconscionability."
+      ],
+      [
+        "UCC 2-305",
+        [
+          "2-305",
+          "2 305",
+          "2305",
+          "ucc 2-305",
+          "open price term",
+          "open price"
+        ],
+        "rare",
+        78,
+        "UCC 2-305 is open price term."
+      ],
+      [
+        "UCC 2-306",
+        [
+          "2-306",
+          "2 306",
+          "2306",
+          "ucc 2-306",
+          "output and requirements",
+          "output contract",
+          "requirements contract"
         ],
         "rare",
         80,
-        "A minor's contract is generally voidable by the minor."
+        "UCC 2-306 is output and requirements."
       ],
       [
-        "Illegality",
+        "UCC 2-313",
         [
-          "illegal contract",
-          "public policy"
+          "2-313",
+          "2 313",
+          "2313",
+          "ucc 2-313",
+          "express warranty",
+          "express warranty"
+        ],
+        "uncommon",
+        46,
+        "UCC 2-313 is express warranty."
+      ],
+      [
+        "UCC 2-314",
+        [
+          "2-314",
+          "2 314",
+          "2314",
+          "ucc 2-314",
+          "implied warranty of merchantability",
+          "merchantability"
+        ],
+        "common",
+        22,
+        "UCC 2-314 is implied warranty of merchantability."
+      ],
+      [
+        "UCC 2-315",
+        [
+          "2-315",
+          "2 315",
+          "2315",
+          "ucc 2-315",
+          "implied warranty of fitness",
+          "fitness for a particular purpose"
+        ],
+        "uncommon",
+        48,
+        "UCC 2-315 is implied warranty of fitness."
+      ],
+      [
+        "UCC 2-316",
+        [
+          "2-316",
+          "2 316",
+          "2316",
+          "ucc 2-316",
+          "disclaimer of warranties",
+          "warranty disclaimer"
         ],
         "rare",
         82,
-        "A contract that violates law or public policy may be unenforceable."
+        "UCC 2-316 is disclaimer of warranties."
       ],
       [
-        "Undue influence",
-        [],
+        "UCC 2-508",
+        [
+          "2-508",
+          "2 508",
+          "2508",
+          "ucc 2-508",
+          "cure",
+          "seller cure"
+        ],
         "rare",
         84,
-        "Undue influence is unfair persuasion of a party who is under another's domination."
+        "UCC 2-508 is cure."
       ],
       [
-        "Non est factum",
-        [],
-        "ultra",
-        120,
-        "Non est factum is a narrow defense that a signed writing was fundamentally different from what the signer believed."
-      ],
-      [
-        "Laches",
-        [],
-        "ultra",
-        108,
-        "Laches can bar equitable enforcement after unreasonable, prejudicial delay."
-      ],
-      [
-        "Lack of consideration",
+        "UCC 2-601",
         [
-          "no consideration"
-        ],
-        "common",
-        24,
-        "Common-law contracts generally require consideration."
-      ],
-      [
-        "Parol evidence rule",
-        [
-          "parol evidence"
+          "2-601",
+          "2 601",
+          "2601",
+          "ucc 2-601",
+          "perfect tender",
+          "perfect tender rule"
         ],
         "uncommon",
         52,
-        "The parol evidence rule limits extrinsic evidence that contradicts a final written agreement."
+        "UCC 2-601 is perfect tender."
       ],
       [
-        "Accord and satisfaction",
+        "UCC 2-608",
         [
-          "accord"
+          "2-608",
+          "2 608",
+          "2608",
+          "ucc 2-608",
+          "revocation of acceptance",
+          "revocation of acceptance"
         ],
         "rare",
         86,
-        "An accord and satisfaction discharges a disputed obligation by substituted performance."
+        "UCC 2-608 is revocation of acceptance."
       ],
       [
-        "In pari delicto",
-        [],
+        "UCC 2-609",
+        [
+          "2-609",
+          "2 609",
+          "2609",
+          "ucc 2-609",
+          "adequate assurance",
+          "adequate assurance",
+          "right to adequate assurance"
+        ],
         "ultra",
-        116,
-        "In pari delicto leaves equally guilty parties to an illegal bargain where the court finds them."
+        108,
+        "UCC 2-609 is adequate assurance."
+      ],
+      [
+        "UCC 2-615",
+        [
+          "2-615",
+          "2 615",
+          "2615",
+          "ucc 2-615",
+          "impracticability",
+          "commercial impracticability"
+        ],
+        "ultra",
+        110,
+        "UCC 2-615 is impracticability."
+      ],
+      [
+        "UCC 2-712",
+        [
+          "2-712",
+          "2 712",
+          "2712",
+          "ucc 2-712",
+          "cover",
+          "cover",
+          "buyer's cover"
+        ],
+        "ultra",
+        112,
+        "UCC 2-712 is cover."
       ]
     ]
   },
   {
     "id": "p15",
     "jurisdiction": "common",
-    "prompt": "Name a common-law estate or future interest.",
+    "prompt": "Name a famous Civ Pro case about jurisdiction",
     "answers": [
       [
-        "Fee simple absolute",
+        "Pennoyer v. Neff",
         [
-          "fee simple"
+          "pennoyer",
+          "pennoyer v neff"
+        ],
+        "common",
+        16,
+        "Pennoyer tied personal jurisdiction to territorial power."
+      ],
+      [
+        "International Shoe Co. v. Washington",
+        [
+          "international shoe",
+          "intl shoe",
+          "int'l shoe"
         ],
         "common",
         18,
-        "Fee simple absolute is the largest estate, of potentially infinite duration."
+        "International Shoe requires minimum contacts."
       ],
       [
-        "Life estate",
+        "World-Wide Volkswagen Corp. v. Woodson",
         [
-          "life tenancy"
-        ],
-        "common",
-        20,
-        "A life estate lasts for the life of the holder or of another person."
-      ],
-      [
-        "Fee simple determinable",
-        [
-          "determinable fee"
-        ],
-        "uncommon",
-        46,
-        "A fee simple determinable ends automatically when a stated event occurs."
-      ],
-      [
-        "Fee simple subject to condition subsequent",
-        [
-          "condition subsequent"
-        ],
-        "uncommon",
-        52,
-        "This estate may be cut short by the grantor if a stated condition occurs."
-      ],
-      [
-        "Remainder",
-        [
-          "vested remainder",
-          "contingent remainder"
-        ],
-        "uncommon",
-        44,
-        "A remainder is a future interest in a transferee that becomes possessory when the prior estate ends naturally."
-      ],
-      [
-        "Reversion",
-        [
-          "reversionary interest"
-        ],
-        "uncommon",
-        48,
-        "A reversion is the future interest left in the grantor after a lesser estate."
-      ],
-      [
-        "Possibility of reverter",
-        [],
-        "rare",
-        82,
-        "A possibility of reverter follows a fee simple determinable and returns possession automatically."
-      ],
-      [
-        "Right of entry",
-        [
-          "power of termination"
-        ],
-        "rare",
-        84,
-        "A right of entry lets the grantor reclaim a fee simple subject to condition subsequent."
-      ],
-      [
-        "Executory interest",
-        [
-          "shifting executory interest",
-          "springing executory interest"
-        ],
-        "rare",
-        88,
-        "An executory interest cuts short a prior estate in favor of a transferee."
-      ],
-      [
-        "Fee tail",
-        [
-          "estate tail"
-        ],
-        "ultra",
-        118,
-        "The fee tail limited inheritance to lineal descendants and has been abolished in most states."
-      ],
-      [
-        "Rule in Shelley's Case",
-        [
-          "shelley's case"
-        ],
-        "ultra",
-        122,
-        "The Rule in Shelley's Case merged a life estate with a remainder in the tenant's heirs."
-      ],
-      [
-        "Doctrine of Worthier Title",
-        [
-          "worthier title"
-        ],
-        "ultra",
-        120,
-        "Worthier Title treats an inter vivos remainder to the grantor's heirs as a reversion in the grantor."
-      ],
-      [
-        "Joint tenancy",
-        [
-          "joint tenants"
+          "world wide volkswagen",
+          "worldwide volkswagen",
+          "wwvw"
         ],
         "common",
         22,
-        "Joint tenancy includes a right of survivorship."
+        "World-Wide Volkswagen requires purposeful availment for jurisdiction."
       ],
       [
-        "Tenancy in common",
-        [],
+        "Burger King Corp. v. Rudzewicz",
+        [
+          "burger king",
+          "burger king v rudzewicz"
+        ],
         "uncommon",
         46,
-        "Tenancy in common is co-ownership without survivorship."
+        "Burger King applies minimum contacts to a franchise contract."
       ],
       [
-        "Tenancy by the entirety",
+        "Asahi Metal Industry Co. v. Superior Court",
         [
-          "entireties"
+          "asahi",
+          "asahi metal"
+        ],
+        "uncommon",
+        50,
+        "Asahi addresses stream of commerce jurisdiction."
+      ],
+      [
+        "Daimler AG v. Bauman",
+        [
+          "daimler",
+          "daimler v bauman"
+        ],
+        "uncommon",
+        48,
+        "Daimler limits general jurisdiction to where a corporation is at home."
+      ],
+      [
+        "Goodyear Dunlop Tires Operations v. Brown",
+        [
+          "goodyear",
+          "goodyear dunlop"
+        ],
+        "uncommon",
+        52,
+        "Goodyear limits general jurisdiction over foreign subsidiaries."
+      ],
+      [
+        "Bristol-Myers Squibb Co. v. Superior Court",
+        [
+          "bristol myers",
+          "bristol-myers",
+          "bms"
+        ],
+        "rare",
+        78,
+        "Bristol-Myers limits specific jurisdiction when claims do not arise in the forum."
+      ],
+      [
+        "Ford Motor Co. v. Montana Eighth Judicial District",
+        [
+          "ford motor",
+          "ford v montana"
+        ],
+        "rare",
+        82,
+        "Ford holds specific jurisdiction can exist when the claim relates to forum contacts."
+      ],
+      [
+        "Burnham v. Superior Court",
+        [
+          "burnham",
+          "tag jurisdiction"
+        ],
+        "uncommon",
+        55,
+        "Burnham upholds tag jurisdiction based on in-state service."
+      ],
+      [
+        "Shaffer v. Heitner",
+        [
+          "shaffer",
+          "shaffer v heitner",
+          "quasi in rem"
+        ],
+        "rare",
+        80,
+        "Shaffer applies minimum contacts to quasi in rem jurisdiction."
+      ],
+      [
+        "Helicopteros Nacionales de Colombia v. Hall",
+        [
+          "helicopteros",
+          "helicopteros nacionales"
+        ],
+        "rare",
+        84,
+        "Helicopteros distinguishes general and specific jurisdiction."
+      ],
+      [
+        "Mullane v. Central Hanover Bank",
+        [
+          "mullane",
+          "mullane v central hanover"
+        ],
+        "common",
+        20,
+        "Mullane sets the notice standard for due process."
+      ],
+      [
+        "Hanson v. Denckla",
+        [
+          "hanson",
+          "hanson v denckla"
+        ],
+        "uncommon",
+        50,
+        "Hanson requires purposeful availment by the defendant."
+      ],
+      [
+        "McGee v. International Life Insurance Co.",
+        [
+          "mcgee",
+          "mcgee v international life"
         ],
         "rare",
         86,
-        "Tenancy by the entirety is a marital co-ownership with survivorship."
+        "McGee found jurisdiction based on a single insurance contract."
       ],
       [
-        "Destructibility of contingent remainders",
+        "Carnival Cruise Lines v. Shute",
         [
-          "destructibility"
+          "carnival cruise",
+          "carnival cruise lines"
         ],
         "ultra",
-        124,
-        "A contingent remainder that had not vested when the prior freehold ended could be destroyed."
+        108,
+        "Carnival Cruise enforces a forum-selection clause."
+      ],
+      [
+        "Insurance Corp. of Ireland v. Compagnie des Bauxites",
+        [
+          "insurance corp of ireland",
+          "bauxites"
+        ],
+        "ultra",
+        110,
+        "Personal jurisdiction can be waived or sanctioned."
+      ],
+      [
+        "Piper Aircraft Co. v. Reyno",
+        [
+          "piper aircraft",
+          "piper v reyno",
+          "forum non conveniens"
+        ],
+        "ultra",
+        112,
+        "Piper Aircraft addresses forum non conveniens."
       ]
     ]
   },
   {
     "id": "p16",
     "jurisdiction": "common",
-    "prompt": "Name a hearsay exception or exclusion.",
+    "prompt": "Name a FRE rule that lets hearsay in",
     "answers": [
       [
-        "Excited utterance",
+        "FRE 803(1)",
         [
-          "excited utterances",
-          "fre 803(2)"
+          "803(1)",
+          "8031",
+          "rule 803(1)",
+          "fre 803(1)",
+          "present sense impression",
+          "present sense impression"
         ],
         "common",
-        18,
-        "An excited utterance relates to a startling event and is made while under the stress of excitement."
+        16,
+        "FRE 803(1) is present sense impression."
       ],
       [
-        "Present sense impression",
+        "FRE 803(2)",
         [
-          "fre 803(1)"
+          "803(2)",
+          "8032",
+          "rule 803(2)",
+          "fre 803(2)",
+          "excited utterance",
+          "excited utterance"
+        ],
+        "common",
+        16,
+        "FRE 803(2) is excited utterance."
+      ],
+      [
+        "FRE 803(3)",
+        [
+          "803(3)",
+          "8033",
+          "rule 803(3)",
+          "fre 803(3)",
+          "then-existing mental or physical condition",
+          "then existing mental state",
+          "state of mind"
         ],
         "common",
         20,
-        "A present sense impression describes an event while perceiving it or immediately after."
+        "FRE 803(3) is then-existing mental or physical condition."
       ],
       [
-        "Dying declaration",
+        "FRE 803(4)",
         [
-          "dying declarations",
-          "fre 804(b)(2)"
-        ],
-        "uncommon",
-        50,
-        "A dying declaration is a statement about the cause of imminent death, admissible in homicide and civil cases under the Federal Rules."
-      ],
-      [
-        "Business records",
-        [
-          "business record",
-          "records of regularly conducted activity"
+          "803(4)",
+          "8034",
+          "rule 803(4)",
+          "fre 803(4)",
+          "statement for medical diagnosis",
+          "medical diagnosis"
         ],
         "uncommon",
         46,
-        "Records kept in the regular course of business may be admitted under FRE 803(6)."
+        "FRE 803(4) is statement for medical diagnosis."
       ],
       [
-        "Statement against interest",
+        "FRE 803(5)",
         [
-          "declaration against interest"
-        ],
-        "uncommon",
-        52,
-        "A statement against the declarant's interest may be admitted if the declarant is unavailable."
-      ],
-      [
-        "Former testimony",
-        [],
-        "uncommon",
-        48,
-        "Former testimony may be admitted if the declarant is unavailable and there was an opportunity to examine."
-      ],
-      [
-        "Statement for medical diagnosis",
-        [
-          "medical diagnosis",
-          "fre 803(4)"
-        ],
-        "rare",
-        82,
-        "Statements made for medical diagnosis or treatment may be admitted."
-      ],
-      [
-        "Public records",
-        [
-          "public record"
-        ],
-        "rare",
-        80,
-        "Public records and reports may be admitted under FRE 803(8)."
-      ],
-      [
-        "Ancient documents",
-        [
-          "ancient document"
-        ],
-        "rare",
-        86,
-        "A statement in a document prepared before January 1, 1998, may qualify as an ancient document."
-      ],
-      [
-        "Forfeiture by wrongdoing",
-        [
-          "fre 804(b)(6)"
-        ],
-        "ultra",
-        112,
-        "A party who wrongfully causes a declarant's unavailability forfeits the hearsay objection."
-      ],
-      [
-        "Residual exception",
-        [
-          "residual hearsay",
-          "fre 807"
-        ],
-        "ultra",
-        115,
-        "The residual exception admits trustworthy hearsay not covered by a listed exception, with notice."
-      ],
-      [
-        "Admission of a party opponent",
-        [
-          "party admission",
-          "opposing party statement",
-          "party opponent"
-        ],
-        "common",
-        22,
-        "A statement by an opposing party is excluded from the definition of hearsay."
-      ],
-      [
-        "Then-existing mental state",
-        [
-          "state of mind",
-          "then existing state of mind"
+          "803(5)",
+          "8035",
+          "rule 803(5)",
+          "fre 803(5)",
+          "recorded recollection",
+          "recorded recollection",
+          "past recollection recorded"
         ],
         "uncommon",
         50,
-        "A statement of the declarant's then-existing state of mind, emotion, or physical condition is excepted."
+        "FRE 803(5) is recorded recollection."
       ],
       [
-        "Recorded recollection",
+        "FRE 803(6)",
         [
-          "past recollection recorded"
+          "803(6)",
+          "8036",
+          "rule 803(6)",
+          "fre 803(6)",
+          "business records",
+          "business records",
+          "business record"
+        ],
+        "common",
+        18,
+        "FRE 803(6) is business records."
+      ],
+      [
+        "FRE 803(8)",
+        [
+          "803(8)",
+          "8038",
+          "rule 803(8)",
+          "fre 803(8)",
+          "public records",
+          "public records"
+        ],
+        "uncommon",
+        48,
+        "FRE 803(8) is public records."
+      ],
+      [
+        "FRE 803(18)",
+        [
+          "803(18)",
+          "80318",
+          "rule 803(18)",
+          "fre 803(18)",
+          "learned treatise",
+          "learned treatise",
+          "treatise"
         ],
         "rare",
-        84,
-        "A record made when the matter was fresh may be read if the witness cannot recall well enough to testify fully."
+        80,
+        "FRE 803(18) is learned treatise."
       ],
       [
-        "Dying declaration in civil cases",
-        [],
-        "ultra",
-        110,
-        "Unlike the old common-law limit to homicide, FRE 804(b)(2) also admits dying declarations in civil cases."
-      ],
-      [
-        "Statement of personal history",
+        "FRE 804(b)(1)",
         [
-          "family history",
-          "pedigree"
+          "804(b)(1)",
+          "804b1",
+          "rule 804(b)(1)",
+          "fre 804(b)(1)",
+          "former testimony",
+          "former testimony"
+        ],
+        "uncommon",
+        52,
+        "FRE 804(b)(1) is former testimony."
+      ],
+      [
+        "FRE 804(b)(2)",
+        [
+          "804(b)(2)",
+          "804b2",
+          "rule 804(b)(2)",
+          "fre 804(b)(2)",
+          "dying declaration",
+          "dying declaration",
+          "dying dec"
+        ],
+        "uncommon",
+        46,
+        "FRE 804(b)(2) is dying declaration."
+      ],
+      [
+        "FRE 804(b)(3)",
+        [
+          "804(b)(3)",
+          "804b3",
+          "rule 804(b)(3)",
+          "fre 804(b)(3)",
+          "statement against interest",
+          "statement against interest"
+        ],
+        "uncommon",
+        50,
+        "FRE 804(b)(3) is statement against interest."
+      ],
+      [
+        "FRE 807",
+        [
+          "807",
+          "807",
+          "rule 807",
+          "fre 807",
+          "residual exception",
+          "residual exception",
+          "residual hearsay"
+        ],
+        "rare",
+        82,
+        "FRE 807 is residual exception."
+      ],
+      [
+        "FRE 801(d)(2)",
+        [
+          "801(d)(2)",
+          "801d2",
+          "rule 801(d)(2)",
+          "fre 801(d)(2)",
+          "opposing party's statement",
+          "party admission",
+          "admission of a party opponent",
+          "opposing party statement"
+        ],
+        "common",
+        22,
+        "FRE 801(d)(2) is opposing party's statement."
+      ],
+      [
+        "FRE 801(d)(1)",
+        [
+          "801(d)(1)",
+          "801d1",
+          "rule 801(d)(1)",
+          "fre 801(d)(1)",
+          "declarant-witness prior statement",
+          "prior inconsistent statement",
+          "prior consistent statement"
+        ],
+        "rare",
+        78,
+        "FRE 801(d)(1) is declarant-witness prior statement."
+      ],
+      [
+        "FRE 803(16)",
+        [
+          "803(16)",
+          "80316",
+          "rule 803(16)",
+          "fre 803(16)",
+          "ancient documents",
+          "ancient documents"
         ],
         "ultra",
-        118,
-        "Statements of personal or family history may be admitted under FRE 804(b)(4)."
+        108,
+        "FRE 803(16) is ancient documents."
+      ],
+      [
+        "FRE 804(b)(6)",
+        [
+          "804(b)(6)",
+          "804b6",
+          "rule 804(b)(6)",
+          "fre 804(b)(6)",
+          "forfeiture by wrongdoing",
+          "forfeiture by wrongdoing"
+        ],
+        "ultra",
+        110,
+        "FRE 804(b)(6) is forfeiture by wrongdoing."
+      ],
+      [
+        "FRE 803(22)",
+        [
+          "803(22)",
+          "80322",
+          "rule 803(22)",
+          "fre 803(22)",
+          "judgment of a previous conviction",
+          "previous conviction"
+        ],
+        "ultra",
+        112,
+        "FRE 803(22) is judgment of a previous conviction."
       ]
     ]
   },
   {
     "id": "p17",
     "jurisdiction": "common",
-    "prompt": "Name a criminal mental state, homicide category, or defense.",
+    "prompt": "Name a rule followed in criminal law",
     "answers": [
       [
         "Mens rea",
         [
-          "guilty mind"
+          "guilty mind",
+          "mental state"
         ],
         "common",
         18,
@@ -2481,7 +3748,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Self-defense",
         [
-          "self defense"
+          "self defense",
+          "selfdefense"
         ],
         "common",
         22,
@@ -2517,7 +3785,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Felony murder",
         [
-          "felony-murder"
+          "felony-murder",
+          "felony-murder rule"
         ],
         "uncommon",
         52,
@@ -2534,7 +3803,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Involuntary manslaughter",
-        [],
+        [
+
+        ],
         "rare",
         80,
         "Involuntary manslaughter is an unintentional killing caused by criminal negligence or an unlawful act."
@@ -2544,7 +3815,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         [
           "insanity defense",
           "m'naghten",
-          "mcnaghten"
+          "mcnaghten",
+          "mnaghten",
+          "m naghten"
         ],
         "rare",
         86,
@@ -2554,7 +3827,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "M'Naghten rule",
         [
           "mcnaghten rule",
-          "mnaghten"
+          "mnaghten",
+          "mcnaghten",
+          "m naghten"
         ],
         "ultra",
         112,
@@ -2598,7 +3873,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Transferred intent",
-        [],
+        [
+
+        ],
         "ultra",
         108,
         "Transferred intent can apply when the defendant intended to harm one person but harmed another."
@@ -2608,287 +3885,498 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p18",
     "jurisdiction": "common",
-    "prompt": "Name an equitable remedy or equitable defense.",
+    "prompt": "Name a defense listed in FRCP Rule 12(b)",
     "answers": [
       [
-        "Injunction",
+        "Rule 12(b)(1)",
         [
-          "injunctive relief"
+          "12(b)(1)",
+          "12b1",
+          "rule 12(b)(1)",
+          "rule 12b1",
+          "frcp 12(b)(1)",
+          "lack of subject-matter jurisdiction",
+          "lack of subject matter jurisdiction",
+          "subject matter jurisdiction",
+          "12b1",
+          "12 b 1"
+        ],
+        "common",
+        16,
+        "Rule 12(b)(1) is lack of subject-matter jurisdiction."
+      ],
+      [
+        "Rule 12(b)(2)",
+        [
+          "12(b)(2)",
+          "12b2",
+          "rule 12(b)(2)",
+          "rule 12b2",
+          "frcp 12(b)(2)",
+          "lack of personal jurisdiction",
+          "lack of personal jurisdiction",
+          "personal jurisdiction",
+          "12b2",
+          "12 b 2"
         ],
         "common",
         18,
-        "An injunction orders a party to do or refrain from doing something."
+        "Rule 12(b)(2) is lack of personal jurisdiction."
       ],
       [
-        "Specific performance",
-        [],
+        "Rule 12(b)(3)",
+        [
+          "12(b)(3)",
+          "12b3",
+          "rule 12(b)(3)",
+          "rule 12b3",
+          "frcp 12(b)(3)",
+          "improper venue",
+          "improper venue",
+          "venue",
+          "12b3",
+          "12 b 3"
+        ],
         "common",
         20,
-        "Specific performance orders a party to perform a contract, often when the subject is unique."
+        "Rule 12(b)(3) is improper venue."
       ],
       [
-        "Rescission",
-        [],
-        "uncommon",
-        46,
-        "Rescission cancels a contract and restores the parties to their prior positions."
-      ],
-      [
-        "Reformation",
-        [],
-        "uncommon",
-        50,
-        "Reformation rewrites a writing to match the parties' actual agreement."
-      ],
-      [
-        "Constructive trust",
-        [],
-        "uncommon",
-        52,
-        "A constructive trust is imposed to prevent unjust enrichment by treating the holder as a trustee."
-      ],
-      [
-        "Equitable lien",
-        [],
+        "Rule 12(b)(4)",
+        [
+          "12(b)(4)",
+          "12b4",
+          "rule 12(b)(4)",
+          "rule 12b4",
+          "frcp 12(b)(4)",
+          "insufficient process",
+          "insufficient process",
+          "12b4",
+          "12 b 4"
+        ],
         "uncommon",
         48,
-        "An equitable lien gives a claimant a security interest imposed by equity."
+        "Rule 12(b)(4) is insufficient process."
       ],
       [
-        "Laches",
-        [],
-        "rare",
-        82,
-        "Laches bars equitable relief after unreasonable delay that prejudices the defendant."
-      ],
-      [
-        "Unclean hands",
+        "Rule 12(b)(5)",
         [
-          "clean hands"
+          "12(b)(5)",
+          "12b5",
+          "rule 12(b)(5)",
+          "rule 12b5",
+          "frcp 12(b)(5)",
+          "insufficient service of process",
+          "insufficient service",
+          "insufficient service of process",
+          "12b5",
+          "12 b 5"
+        ],
+        "uncommon",
+        46,
+        "Rule 12(b)(5) is insufficient service of process."
+      ],
+      [
+        "Rule 12(b)(6)",
+        [
+          "12(b)(6)",
+          "12b6",
+          "rule 12(b)(6)",
+          "rule 12b6",
+          "frcp 12(b)(6)",
+          "failure to state a claim",
+          "failure to state a claim",
+          "failure to state a claim upon which relief can be granted",
+          "12b6",
+          "12 b 6"
+        ],
+        "common",
+        16,
+        "Rule 12(b)(6) is failure to state a claim."
+      ],
+      [
+        "Rule 12(b)(7)",
+        [
+          "12(b)(7)",
+          "12b7",
+          "rule 12(b)(7)",
+          "rule 12b7",
+          "frcp 12(b)(7)",
+          "failure to join a required party",
+          "failure to join a party",
+          "failure to join an indispensable party",
+          "rule 19 party",
+          "12b7",
+          "12 b 7"
+        ],
+        "uncommon",
+        50,
+        "Rule 12(b)(7) is failure to join a required party."
+      ],
+      [
+        "Rule 12(b)",
+        [
+          "12(b)",
+          "12b",
+          "rule 12(b)",
+          "rule 12b",
+          "frcp 12(b)",
+          "defenses that may be raised by motion",
+          "rule 12b",
+          "12b",
+          "motion to dismiss"
+        ],
+        "common",
+        22,
+        "Rule 12(b) is defenses that may be raised by motion."
+      ],
+      [
+        "Rule 12(c)",
+        [
+          "12(c)",
+          "12c",
+          "rule 12(c)",
+          "rule 12c",
+          "frcp 12(c)",
+          "judgment on the pleadings",
+          "judgment on the pleadings",
+          "12c"
+        ],
+        "uncommon",
+        52,
+        "Rule 12(c) is judgment on the pleadings."
+      ],
+      [
+        "Rule 12(e)",
+        [
+          "12(e)",
+          "12e",
+          "rule 12(e)",
+          "rule 12e",
+          "frcp 12(e)",
+          "more definite statement",
+          "more definite statement",
+          "12e"
         ],
         "rare",
-        84,
-        "Unclean hands denies equitable relief to a party who acted inequitably in the matter."
+        78,
+        "Rule 12(e) is more definite statement."
       ],
       [
-        "Accounting",
+        "Rule 12(f)",
         [
-          "equitable accounting"
+          "12(f)",
+          "12f",
+          "rule 12(f)",
+          "rule 12f",
+          "frcp 12(f)",
+          "motion to strike",
+          "motion to strike",
+          "strike",
+          "12f"
         ],
         "rare",
         80,
-        "An accounting compels a fiduciary or co-owner to account for money or property."
+        "Rule 12(f) is motion to strike."
       ],
       [
-        "Cy pres",
+        "Rule 12(g)",
         [
-          "cy-pres"
+          "12(g)",
+          "12g",
+          "rule 12(g)",
+          "rule 12g",
+          "frcp 12(g)",
+          "joining motions",
+          "joining motions",
+          "consolidation of defenses",
+          "12g"
+        ],
+        "rare",
+        84,
+        "Rule 12(g) is joining motions."
+      ],
+      [
+        "Rule 12(h)(1)",
+        [
+          "12(h)(1)",
+          "12h1",
+          "rule 12(h)(1)",
+          "rule 12h1",
+          "frcp 12(h)(1)",
+          "waiver of certain defenses",
+          "waiver of personal jurisdiction",
+          "12h1"
+        ],
+        "rare",
+        82,
+        "Rule 12(h)(1) is waiver of certain defenses."
+      ],
+      [
+        "Rule 12(h)(2)",
+        [
+          "12(h)(2)",
+          "12h2",
+          "rule 12(h)(2)",
+          "rule 12h2",
+          "frcp 12(h)(2)",
+          "failure to state a claim preserved",
+          "12h2"
         ],
         "ultra",
-        115,
-        "Cy pres modifies a charitable trust as near as possible to the settlor's intent when the original purpose fails."
+        108,
+        "Rule 12(h)(2) is failure to state a claim preserved."
       ],
       [
-        "Subrogation",
+        "Rule 12(h)(3)",
         [
-          "equitable subrogation"
+          "12(h)(3)",
+          "12h3",
+          "rule 12(h)(3)",
+          "rule 12h3",
+          "frcp 12(h)(3)",
+          "subject-matter jurisdiction raised anytime",
+          "lack of subject matter jurisdiction anytime",
+          "12h3"
         ],
         "ultra",
         110,
-        "Equitable subrogation lets one who pays another's debt step into the creditor's rights."
+        "Rule 12(h)(3) is subject-matter jurisdiction raised anytime."
       ],
       [
-        "Restitution",
-        [],
-        "common",
-        22,
-        "Restitution restores a benefit to prevent unjust enrichment."
-      ],
-      [
-        "Declaratory judgment",
+        "Rule 12(a)",
         [
-          "declaratory relief"
-        ],
-        "uncommon",
-        46,
-        "A declaratory judgment declares the parties' rights without necessarily ordering coercive relief."
-      ],
-      [
-        "Preliminary injunction",
-        [
-          "temporary restraining order",
-          "tro"
-        ],
-        "rare",
-        86,
-        "A preliminary injunction preserves the status quo before final judgment."
-      ],
-      [
-        "Bill of peace",
-        [],
-        "ultra",
-        120,
-        "A bill of peace was an equitable device to avoid a multiplicity of suits."
-      ],
-      [
-        "Ne exeat",
-        [
-          "writ ne exeat"
+          "12(a)",
+          "12a",
+          "rule 12(a)",
+          "rule 12a",
+          "frcp 12(a)",
+          "time to serve a responsive pleading",
+          "time to answer",
+          "12a"
         ],
         "ultra",
-        122,
-        "Ne exeat restrained a person from leaving the jurisdiction."
+        112,
+        "Rule 12(a) is time to serve a responsive pleading."
       ]
     ]
   },
   {
     "id": "p19",
     "jurisdiction": "common",
-    "prompt": "Name a constitutional clause, right, or standard of review.",
+    "prompt": "Name a landmark Constitutional Law case",
     "answers": [
       [
-        "Due process",
+        "Marbury v. Madison",
         [
-          "due process clause"
+          "marbury",
+          "marbury v madison"
+        ],
+        "common",
+        16,
+        "Marbury established judicial review."
+      ],
+      [
+        "McCulloch v. Maryland",
+        [
+          "mcculloch",
+          "mcculloch v maryland"
         ],
         "common",
         18,
-        "Due process protects against arbitrary deprivation of life, liberty, or property."
+        "McCulloch confirmed implied powers and supremacy."
       ],
       [
-        "Equal protection",
+        "Gibbons v. Ogden",
         [
-          "equal protection clause"
+          "gibbons",
+          "gibbons v ogden"
         ],
-        "common",
-        18,
-        "Equal protection requires the government to justify classifications among persons."
-      ],
-      [
-        "Strict scrutiny",
-        [],
         "common",
         22,
-        "Strict scrutiny requires a classification to be narrowly tailored to a compelling interest."
+        "Gibbons gave Congress broad commerce power."
       ],
       [
-        "Intermediate scrutiny",
-        [],
-        "uncommon",
-        48,
-        "Intermediate scrutiny requires a substantial relationship to an important government interest."
-      ],
-      [
-        "Rational basis",
+        "Brown v. Board of Education",
         [
-          "rational basis review"
+          "brown",
+          "brown v board",
+          "brown v board of education"
+        ],
+        "common",
+        16,
+        "Brown held segregated public schools unconstitutional."
+      ],
+      [
+        "Plessy v. Ferguson",
+        [
+          "plessy",
+          "plessy v ferguson"
         ],
         "uncommon",
         44,
-        "Rational basis review upholds a law rationally related to a legitimate interest."
+        "Plessy upheld separate but equal before Brown."
       ],
       [
-        "Commerce clause",
+        "Lochner v. New York",
         [
-          "commerce power"
+          "lochner",
+          "lochner v new york"
+        ],
+        "uncommon",
+        48,
+        "Lochner struck down a maximum-hours law under liberty of contract."
+      ],
+      [
+        "Wickard v. Filburn",
+        [
+          "wickard",
+          "wickard v filburn"
         ],
         "uncommon",
         46,
-        "The Commerce Clause gives Congress power to regulate interstate commerce."
+        "Wickard upheld commerce power over homegrown wheat."
       ],
       [
-        "Dormant commerce clause",
+        "Youngstown Sheet & Tube Co. v. Sawyer",
         [
-          "dormant commerce"
-        ],
-        "uncommon",
-        52,
-        "The dormant Commerce Clause limits state laws that discriminate against or unduly burden interstate commerce."
-      ],
-      [
-        "Privileges and immunities",
-        [
-          "privileges or immunities"
-        ],
-        "rare",
-        82,
-        "Privileges and Immunities limits state discrimination against citizens of other states."
-      ],
-      [
-        "Takings clause",
-        [
-          "taking",
-          "eminent domain"
-        ],
-        "rare",
-        80,
-        "The Takings Clause requires just compensation when private property is taken for public use."
-      ],
-      [
-        "Establishment clause",
-        [
-          "establishment"
-        ],
-        "rare",
-        84,
-        "The Establishment Clause limits government endorsement or establishment of religion."
-      ],
-      [
-        "Nondelegation doctrine",
-        [
-          "nondelegation",
-          "non-delegation"
-        ],
-        "ultra",
-        112,
-        "The nondelegation doctrine limits Congress from transferring legislative power without an intelligible principle."
-      ],
-      [
-        "Dormant foreign affairs preemption",
-        [],
-        "ultra",
-        120,
-        "Some state laws are preempted because they intrude on the federal foreign-affairs power."
-      ],
-      [
-        "Free speech",
-        [
-          "first amendment",
-          "freedom of speech"
-        ],
-        "common",
-        20,
-        "The First Amendment protects freedom of speech, subject to recognized limits."
-      ],
-      [
-        "Supremacy clause",
-        [
-          "preemption"
+          "youngstown",
+          "steel seizure",
+          "youngstown v sawyer"
         ],
         "uncommon",
         50,
-        "The Supremacy Clause makes federal law supreme over conflicting state law."
+        "Youngstown limited presidential seizure of steel mills."
       ],
       [
-        "Procedural due process",
-        [],
+        "United States v. Lopez",
+        [
+          "lopez",
+          "us v lopez",
+          "united states v lopez"
+        ],
+        "uncommon",
+        48,
+        "Lopez limited the commerce power over guns near schools."
+      ],
+      [
+        "New York Times Co. v. Sullivan",
+        [
+          "nyt v sullivan",
+          "new york times v sullivan",
+          "sullivan"
+        ],
+        "uncommon",
+        52,
+        "Sullivan requires actual malice for public-official defamation."
+      ],
+      [
+        "Brandenburg v. Ohio",
+        [
+          "brandenburg",
+          "brandenburg v ohio"
+        ],
+        "rare",
+        78,
+        "Brandenburg protects advocacy unless it incites imminent lawless action."
+      ],
+      [
+        "Griswold v. Connecticut",
+        [
+          "griswold",
+          "griswold v connecticut"
+        ],
+        "uncommon",
+        50,
+        "Griswold recognized a right to privacy in marital contraception."
+      ],
+      [
+        "Loving v. Virginia",
+        [
+          "loving",
+          "loving v virginia"
+        ],
+        "common",
+        20,
+        "Loving struck down bans on interracial marriage."
+      ],
+      [
+        "Obergefell v. Hodges",
+        [
+          "obergefell",
+          "obergefell v hodges"
+        ],
+        "uncommon",
+        46,
+        "Obergefell recognized a right to same-sex marriage."
+      ],
+      [
+        "Citizens United v. FEC",
+        [
+          "citizens united",
+          "citizens united v fec"
+        ],
+        "rare",
+        80,
+        "Citizens United protected independent corporate political spending."
+      ],
+      [
+        "United States v. Carolene Products",
+        [
+          "carolene products",
+          "footnote four",
+          "footnote 4"
+        ],
+        "rare",
+        84,
+        "Carolene Products footnote four shaped tiers of scrutiny."
+      ],
+      [
+        "Korematsu v. United States",
+        [
+          "korematsu",
+          "korematsu v united states"
+        ],
         "rare",
         86,
-        "Procedural due process requires notice and an opportunity to be heard before certain deprivations."
+        "Korematsu upheld wartime internment and was later repudiated."
       ],
       [
-        "Substantive due process",
-        [],
+        "Dred Scott v. Sandford",
+        [
+          "dred scott",
+          "dred scott v sandford"
+        ],
         "ultra",
         108,
-        "Substantive due process protects certain fundamental liberties from government interference."
+        "Dred Scott denied citizenship to enslaved people."
+      ],
+      [
+        "West Coast Hotel v. Parrish",
+        [
+          "west coast hotel",
+          "west coast hotel v parrish"
+        ],
+        "ultra",
+        110,
+        "West Coast Hotel marked the end of the Lochner era."
+      ],
+      [
+        "Heart of Atlanta Motel v. United States",
+        [
+          "heart of atlanta",
+          "heart of atlanta motel"
+        ],
+        "ultra",
+        112,
+        "Heart of Atlanta upheld the Civil Rights Act under the commerce power."
       ]
     ]
   },
   {
     "id": "p20",
     "jurisdiction": "common",
-    "prompt": "Name a landlord-tenant estate or tenancy.",
+    "prompt": "Name a rule followed in landlord-tenant law",
     "answers": [
       [
         "Tenancy for years",
@@ -2912,7 +4400,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Tenancy at will",
-        [],
+        [
+
+        ],
         "common",
         22,
         "A tenancy at will lasts as long as both landlord and tenant desire."
@@ -2966,7 +4456,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Constructive eviction",
-        [],
+        [
+          "constructive evictions"
+        ],
         "rare",
         86,
         "Constructive eviction occurs when the landlord's conduct makes the premises unusable and the tenant leaves."
@@ -2991,7 +4483,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Privity of estate",
-        [],
+        [
+
+        ],
         "ultra",
         110,
         "Privity of estate between landlord and tenant supports enforcement of covenants that run with the land."
@@ -3007,7 +4501,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Surrender",
-        [],
+        [
+
+        ],
         "uncommon",
         52,
         "Surrender ends a lease when the tenant gives up the premises and the landlord accepts."
@@ -3023,7 +4519,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Privity of contract",
-        [],
+        [
+
+        ],
         "ultra",
         108,
         "Privity of contract remains between the original landlord and tenant after an assignment, for contractual promises."
@@ -3033,154 +4531,217 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p21",
     "jurisdiction": "common",
-    "prompt": "Name a remedy for breach of contract.",
+    "prompt": "Name a famous Contracts case",
     "answers": [
       [
-        "Expectation damages",
+        "Hadley v. Baxendale",
         [
-          "expectation",
-          "benefit of the bargain"
-        ],
-        "common",
-        18,
-        "Expectation damages put the injured party in the position performance would have produced."
-      ],
-      [
-        "Specific performance",
-        [],
-        "common",
-        22,
-        "Specific performance is equitable relief ordering the breaching party to perform."
-      ],
-      [
-        "Reliance damages",
-        [
-          "reliance"
-        ],
-        "uncommon",
-        46,
-        "Reliance damages reimburse losses incurred in reliance on the contract."
-      ],
-      [
-        "Restitution",
-        [
-          "restitution damages"
-        ],
-        "uncommon",
-        48,
-        "Restitution restores the value of a benefit conferred on the other party."
-      ],
-      [
-        "Consequential damages",
-        [
-          "consequential"
-        ],
-        "uncommon",
-        44,
-        "Consequential damages compensate losses beyond the contract itself that were foreseeable."
-      ],
-      [
-        "Liquidated damages",
-        [
-          "liquidated damages clause"
-        ],
-        "uncommon",
-        50,
-        "Liquidated damages are an agreed sum, enforceable if reasonable and not a penalty."
-      ],
-      [
-        "Incidental damages",
-        [
-          "incidental"
-        ],
-        "rare",
-        80,
-        "Incidental damages cover costs of dealing with the breach, such as storage or resale costs."
-      ],
-      [
-        "Nominal damages",
-        [
-          "nominal"
-        ],
-        "rare",
-        78,
-        "Nominal damages are a small sum awarded when breach is proven but actual loss is not."
-      ],
-      [
-        "Cover",
-        [
-          "ucc cover"
-        ],
-        "rare",
-        84,
-        "Under the UCC, a buyer may cover by buying substitute goods and recover the difference."
-      ],
-      [
-        "Efficient breach",
-        [],
-        "ultra",
-        112,
-        "Efficient breach describes a breach that is cheaper than performance, with damages as the remedy."
-      ],
-      [
-        "Punitive damages",
-        [
-          "punitive"
-        ],
-        "ultra",
-        108,
-        "Punitive damages are generally unavailable for breach of contract unless the breach is also a tort."
-      ],
-      [
-        "Damages",
-        [
-          "money damages"
+          "hadley",
+          "hadley v baxendale"
         ],
         "common",
         16,
-        "Money damages are the ordinary common-law remedy for breach."
+        "Hadley limits damages to foreseeable losses."
       ],
       [
-        "Rescission",
-        [],
+        "Hawkins v. McGee",
+        [
+          "hawkins",
+          "hawkins v mcgee",
+          "hairy hand"
+        ],
+        "common",
+        18,
+        "Hawkins is the hairy hand case on expectation damages."
+      ],
+      [
+        "Lucy v. Zehmer",
+        [
+          "lucy",
+          "lucy v zehmer"
+        ],
+        "common",
+        20,
+        "Lucy applies the objective theory of assent."
+      ],
+      [
+        "Carlill v. Carbolic Smoke Ball Co.",
+        [
+          "carlill",
+          "carbolic smoke ball",
+          "smoke ball"
+        ],
+        "common",
+        22,
+        "Carlill treats an advertisement as an offer."
+      ],
+      [
+        "Hamer v. Sidway",
+        [
+          "hamer",
+          "hamer v sidway"
+        ],
+        "common",
+        18,
+        "Hamer treats forbearance as consideration."
+      ],
+      [
+        "Raffles v. Wichelhaus",
+        [
+          "raffles",
+          "peerless",
+          "raffles v wichelhaus"
+        ],
+        "uncommon",
+        46,
+        "Raffles is the Peerless mutual misunderstanding case."
+      ],
+      [
+        "Sherwood v. Walker",
+        [
+          "sherwood",
+          "sherwood v walker",
+          "rose of aberlone"
+        ],
+        "uncommon",
+        50,
+        "Sherwood is the barren cow mutual mistake case."
+      ],
+      [
+        "Frigaliment Importing Co. v. B.N.S. International Sales Corp.",
+        [
+          "frigaliment",
+          "chicken case"
+        ],
+        "rare",
+        80,
+        "Frigaliment is the chicken interpretation case."
+      ],
+      [
+        "Wood v. Lucy, Lady Duff-Gordon",
+        [
+          "wood v lucy",
+          "lady duff gordon",
+          "lucy lady duff gordon"
+        ],
+        "uncommon",
+        48,
+        "Wood implies a best-efforts duty in an exclusive agency."
+      ],
+      [
+        "Jacob & Youngs v. Kent",
+        [
+          "jacob and youngs",
+          "jacob youngs v kent",
+          "reading pipe"
+        ],
         "uncommon",
         52,
-        "Rescission cancels the contract and unwinds the exchange."
+        "Jacob & Youngs applies substantial performance."
       ],
       [
-        "Injunction",
-        [],
+        "Peevyhouse v. Garland Coal",
+        [
+          "peevyhouse",
+          "peevyhouse v garland"
+        ],
+        "rare",
+        78,
+        "Peevyhouse limits damages to diminished value."
+      ],
+      [
+        "Williams v. Walker-Thomas Furniture",
+        [
+          "williams v walker thomas",
+          "walker thomas"
+        ],
+        "uncommon",
+        55,
+        "Williams is a leading unconscionability case."
+      ],
+      [
+        "Hoffman v. Red Owl Stores",
+        [
+          "hoffman v red owl",
+          "red owl"
+        ],
+        "rare",
+        82,
+        "Red Owl applies promissory estoppel to precontract reliance."
+      ],
+      [
+        "Lefkowitz v. Great Minneapolis Surplus Store",
+        [
+          "lefkowitz",
+          "great minneapolis surplus"
+        ],
+        "rare",
+        84,
+        "Lefkowitz treats a clear advertisement as an offer."
+      ],
+      [
+        "Leonard v. Pepsico",
+        [
+          "leonard v pepsico",
+          "pepsi points",
+          "pepsico"
+        ],
+        "uncommon",
+        50,
+        "Pepsico holds a joke advertisement is not an offer."
+      ],
+      [
+        "Alaska Packers' Association v. Domenico",
+        [
+          "alaska packers",
+          "domenico"
+        ],
         "rare",
         86,
-        "An injunction may restrain a breach, such as breach of a covenant not to compete."
+        "Alaska Packers applies the preexisting duty rule."
       ],
       [
-        "Quantum meruit",
+        "Kirksey v. Kirksey",
         [
-          "quantum meruit"
+          "kirksey",
+          "kirksey v kirksey"
         ],
         "ultra",
-        115,
-        "Quantum meruit awards the reasonable value of services when no enforceable contract price controls."
+        108,
+        "Kirksey treats a promise to a sister-in-law as a gift, not a contract."
       ],
       [
-        "Reformation",
-        [],
+        "Mills v. Wyman",
+        [
+          "mills v wyman",
+          "mills"
+        ],
         "ultra",
         110,
-        "Reformation corrects a writing that does not reflect the agreement because of mistake."
+        "Mills holds a moral obligation is not consideration."
+      ],
+      [
+        "Webb v. McGowin",
+        [
+          "webb v mcgowin",
+          "webb"
+        ],
+        "ultra",
+        112,
+        "Webb enforces a promise made after a material benefit."
       ]
     ]
   },
   {
     "id": "p22",
     "jurisdiction": "common",
-    "prompt": "Name a form of co-ownership or a co-owner's right.",
+    "prompt": "Name a rule followed in property law",
     "answers": [
       [
         "Tenancy in common",
         [
-          "tenants in common"
+          "tenants in common",
+          "tic"
         ],
         "common",
         18,
@@ -3190,7 +4751,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Joint tenancy",
         [
           "joint tenants",
-          "right of survivorship"
+          "right of survivorship",
+          "jtwros"
         ],
         "common",
         20,
@@ -3208,7 +4770,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Partition",
         [
-          "partition action"
+          "partition action",
+          "partition in kind"
         ],
         "uncommon",
         46,
@@ -3216,7 +4779,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Ouster",
-        [],
+        [
+
+        ],
         "uncommon",
         52,
         "Ouster is one co-owner's wrongful exclusion of another from possession."
@@ -3225,7 +4790,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Four unities",
         [
           "unities of time title interest and possession",
-          "pitt"
+          "pitt",
+          "unities"
         ],
         "rare",
         86,
@@ -3306,7 +4872,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Partition in kind",
-        [],
+        [
+
+        ],
         "uncommon",
         44,
         "Partition in kind physically divides the land among co-owners."
@@ -3325,433 +4893,731 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p23",
     "jurisdiction": "common",
-    "prompt": "Name a negligence doctrine or defense.",
+    "prompt": "Name a famous Torts case",
     "answers": [
       [
-        "Duty",
+        "Palsgraf v. Long Island Railroad",
         [
-          "duty of care"
+          "palsgraf",
+          "palsgraf v long island railroad"
         ],
         "common",
         16,
-        "Negligence begins with a duty to exercise reasonable care."
+        "Palsgraf is the classic duty and foreseeability case."
       ],
       [
-        "Breach",
+        "MacPherson v. Buick Motor Co.",
         [
-          "breach of duty"
+          "macpherson",
+          "macpherson v buick"
         ],
         "common",
-        16,
-        "Breach is failure to meet the applicable standard of care."
+        18,
+        "MacPherson removed privity as a bar to manufacturer negligence."
       ],
       [
-        "Proximate cause",
+        "Vosburg v. Putney",
         [
-          "legal cause"
+          "vosburg",
+          "vosburg v putney"
         ],
         "common",
         20,
-        "Proximate cause limits liability to harms sufficiently connected to the breach."
+        "Vosburg applies the eggshell plaintiff rule."
       ],
       [
-        "Res ipsa loquitur",
+        "Garratt v. Dailey",
         [
-          "res ipsa"
+          "garratt",
+          "garratt v dailey"
         ],
-        "uncommon",
-        50,
-        "Res ipsa loquitur permits an inference of negligence from an accident that ordinarily does not occur without negligence."
-      ],
-      [
-        "Negligence per se",
-        [],
-        "uncommon",
-        48,
-        "Negligence per se treats violation of a safety statute as breach when the plaintiff is in the protected class."
-      ],
-      [
-        "Comparative negligence",
-        [
-          "comparative fault"
-        ],
-        "uncommon",
-        44,
-        "Comparative negligence reduces damages by the plaintiff's percentage of fault."
-      ],
-      [
-        "Contributory negligence",
-        [],
-        "uncommon",
-        52,
-        "Contributory negligence, in a few states, bars recovery if the plaintiff was negligent."
-      ],
-      [
-        "Eggshell skull",
-        [
-          "thin skull",
-          "eggshell plaintiff"
-        ],
-        "rare",
-        84,
-        "The eggshell-skull rule holds the defendant liable for the full extent of personal injury, even if unforeseeable in degree."
-      ],
-      [
-        "Last clear chance",
-        [],
-        "rare",
-        88,
-        "Last clear chance allowed a contributorily negligent plaintiff to recover if the defendant had the last opportunity to avoid harm."
-      ],
-      [
-        "Assumption of risk",
-        [
-          "assumption of the risk"
-        ],
-        "rare",
-        80,
-        "Assumption of risk limits recovery when the plaintiff knowingly accepted a risk."
-      ],
-      [
-        "Rescue doctrine",
-        [],
-        "ultra",
-        110,
-        "The rescue doctrine treats rescuers as foreseeable plaintiffs and limits contributory-negligence defenses against them."
-      ],
-      [
-        "Firefighter's rule",
-        [
-          "fireman's rule"
-        ],
-        "ultra",
-        115,
-        "The firefighter's rule limits recovery by professional rescuers for risks inherent in the rescue."
-      ],
-      [
-        "Damages",
-        [],
         "common",
-        18,
-        "The plaintiff must prove actual damages in negligence."
+        22,
+        "Garratt defines intent as substantial certainty."
       ],
       [
-        "Cause in fact",
+        "Summers v. Tice",
         [
-          "but for cause",
-          "actual cause"
+          "summers",
+          "summers v tice"
         ],
         "uncommon",
         46,
-        "Cause in fact asks whether the harm would have occurred but for the breach."
+        "Summers shifts the burden when two hunters act negligently."
       ],
       [
-        "Superseding cause",
+        "Byrne v. Boadle",
         [
-          "intervening cause"
+          "byrne",
+          "byrne v boadle",
+          "barrel of flour"
+        ],
+        "uncommon",
+        48,
+        "Byrne v. Boadle is a classic res ipsa loquitur case."
+      ],
+      [
+        "United States v. Carroll Towing Co.",
+        [
+          "carroll towing",
+          "hand formula",
+          "carroll towing co"
+        ],
+        "uncommon",
+        50,
+        "Carroll Towing is the Hand formula case."
+      ],
+      [
+        "Vaughan v. Menlove",
+        [
+          "vaughan",
+          "vaughan v menlove"
+        ],
+        "uncommon",
+        52,
+        "Vaughan applies an objective reasonable-person standard."
+      ],
+      [
+        "The Wagon Mound",
+        [
+          "wagon mound",
+          "overseas tankship v morts dock"
+        ],
+        "rare",
+        78,
+        "Wagon Mound limits liability to foreseeable kinds of harm."
+      ],
+      [
+        "Rylands v. Fletcher",
+        [
+          "rylands",
+          "rylands v fletcher"
+        ],
+        "uncommon",
+        50,
+        "Rylands imposes strict liability for abnormally dangerous escapes."
+      ],
+      [
+        "Escola v. Coca Cola Bottling Co.",
+        [
+          "escola",
+          "escola v coca cola"
+        ],
+        "rare",
+        80,
+        "Escola is known for Traynor's products-liability concurrence."
+      ],
+      [
+        "Greenman v. Yuba Power Products",
+        [
+          "greenman",
+          "greenman v yuba"
+        ],
+        "rare",
+        82,
+        "Greenman adopts strict products liability."
+      ],
+      [
+        "Tarasoff v. Regents of the University of California",
+        [
+          "tarasoff",
+          "tarasoff v regents"
+        ],
+        "uncommon",
+        55,
+        "Tarasoff recognizes a duty to warn of a patient's threat."
+      ],
+      [
+        "Dillon v. Legg",
+        [
+          "dillon",
+          "dillon v legg"
+        ],
+        "rare",
+        84,
+        "Dillon allows bystander emotional-distress recovery."
+      ],
+      [
+        "Katko v. Briney",
+        [
+          "katko",
+          "katko v briney",
+          "spring gun"
+        ],
+        "uncommon",
+        48,
+        "Katko limits deadly force to protect property."
+      ],
+      [
+        "Vincent v. Lake Erie Transportation Co.",
+        [
+          "vincent",
+          "vincent v lake erie"
         ],
         "rare",
         86,
-        "A superseding cause is an unforeseeable intervening force that cuts off liability."
+        "Vincent requires compensation for private necessity."
       ],
       [
-        "Attractive nuisance",
-        [],
+        "Ploof v. Putnam",
+        [
+          "ploof",
+          "ploof v putnam"
+        ],
+        "ultra",
+        108,
+        "Ploof excuses trespass done out of necessity."
+      ],
+      [
+        "Martin v. Herzog",
+        [
+          "martin v herzog",
+          "martin"
+        ],
+        "ultra",
+        110,
+        "Martin treats an unexcused statutory violation as negligence."
+      ],
+      [
+        "Ybarra v. Spangard",
+        [
+          "ybarra",
+          "ybarra v spangard"
+        ],
         "ultra",
         112,
-        "Attractive nuisance imposes a duty to trespassing children endangered by an artificial condition."
+        "Ybarra applies res ipsa when the plaintiff was unconscious during surgery."
       ]
     ]
   },
   {
     "id": "p24",
     "jurisdiction": "common",
-    "prompt": "Name a business-organization form or a doctrine about one.",
+    "prompt": "Name a FRCP rule used in discovery",
     "answers": [
       [
-        "Corporation",
+        "Rule 26",
         [
-          "corporations"
+          "26",
+          "26",
+          "rule 26",
+          "rule 26",
+          "frcp 26",
+          "duty to disclose and discovery scope",
+          "discovery",
+          "disclosures"
+        ],
+        "common",
+        16,
+        "Rule 26 is duty to disclose and discovery scope."
+      ],
+      [
+        "Rule 26(a)",
+        [
+          "26(a)",
+          "26a",
+          "rule 26(a)",
+          "rule 26a",
+          "frcp 26(a)",
+          "required disclosures",
+          "initial disclosures",
+          "required disclosures",
+          "26a"
         ],
         "common",
         18,
-        "A corporation is a legal entity separate from its owners, with limited liability."
+        "Rule 26(a) is required disclosures."
       ],
       [
-        "Partnership",
+        "Rule 26(b)",
         [
-          "general partnership"
+          "26(b)",
+          "26b",
+          "rule 26(b)",
+          "rule 26b",
+          "frcp 26(b)",
+          "scope of discovery",
+          "scope of discovery",
+          "26b"
         ],
         "common",
         20,
-        "A general partnership is an association of two or more persons to carry on a business for profit."
+        "Rule 26(b) is scope of discovery."
       ],
       [
-        "Limited liability company",
+        "Rule 26(c)",
         [
-          "llc"
-        ],
-        "uncommon",
-        44,
-        "An LLC combines limited liability with flexible management and tax treatment."
-      ],
-      [
-        "Limited partnership",
-        [
-          "lp"
-        ],
-        "uncommon",
-        48,
-        "A limited partnership has general partners who manage and limited partners with limited liability."
-      ],
-      [
-        "Piercing the corporate veil",
-        [
-          "veil piercing",
-          "alter ego"
-        ],
-        "uncommon",
-        52,
-        "Courts may pierce the veil and hold owners liable when the entity is abused."
-      ],
-      [
-        "Limited liability partnership",
-        [
-          "llp"
-        ],
-        "rare",
-        80,
-        "An LLP limits partners' liability for certain partnership obligations."
-      ],
-      [
-        "Business judgment rule",
-        [
-          "business judgment"
-        ],
-        "rare",
-        84,
-        "The business judgment rule protects directors' informed, good-faith decisions."
-      ],
-      [
-        "Derivative suit",
-        [
-          "shareholder derivative suit",
-          "derivative action"
-        ],
-        "rare",
-        86,
-        "A derivative suit is brought by a shareholder on behalf of the corporation."
-      ],
-      [
-        "De facto corporation",
-        [],
-        "ultra",
-        112,
-        "A de facto corporation exists when organizers made a good-faith attempt to incorporate and used the entity."
-      ],
-      [
-        "Corporation by estoppel",
-        [],
-        "ultra",
-        115,
-        "Corporation by estoppel prevents a party who dealt with an entity as a corporation from denying its existence."
-      ],
-      [
-        "Sole proprietorship",
-        [
-          "sole proprietor"
-        ],
-        "common",
-        22,
-        "A sole proprietorship is a business owned by one person without a separate entity."
-      ],
-      [
-        "Fiduciary duty",
-        [
-          "duty of loyalty",
-          "duty of care"
-        ],
-        "uncommon",
-        50,
-        "Directors and partners owe fiduciary duties of care and loyalty."
-      ],
-      [
-        "Ultra vires",
-        [],
-        "rare",
-        88,
-        "Ultra vires acts are beyond the powers stated in the corporate charter."
-      ],
-      [
-        "Promoter liability",
-        [
-          "promoter"
-        ],
-        "ultra",
-        110,
-        "A promoter who contracts for a corporation not yet formed may be personally liable."
-      ],
-      [
-        "Close corporation",
-        [
-          "closely held corporation"
+          "26(c)",
+          "26c",
+          "rule 26(c)",
+          "rule 26c",
+          "frcp 26(c)",
+          "protective order",
+          "protective order",
+          "26c"
         ],
         "uncommon",
         46,
-        "A close corporation has few shareholders and often restricts share transfers."
+        "Rule 26(c) is protective order."
       ],
       [
-        "Dissolution",
+        "Rule 26(f)",
         [
-          "corporate dissolution"
+          "26(f)",
+          "26f",
+          "rule 26(f)",
+          "rule 26f",
+          "frcp 26(f)",
+          "discovery conference",
+          "rule 26f conference",
+          "discovery conference",
+          "26f"
+        ],
+        "uncommon",
+        50,
+        "Rule 26(f) is discovery conference."
+      ],
+      [
+        "Rule 27",
+        [
+          "27",
+          "27",
+          "rule 27",
+          "rule 27",
+          "frcp 27",
+          "depositions before an action",
+          "deposition before action"
+        ],
+        "rare",
+        80,
+        "Rule 27 is depositions before an action."
+      ],
+      [
+        "Rule 28",
+        [
+          "28",
+          "28",
+          "rule 28",
+          "rule 28",
+          "frcp 28",
+          "persons before whom depositions may be taken"
         ],
         "rare",
         82,
-        "Dissolution ends the entity's business and leads to winding up."
+        "Rule 28 is persons before whom depositions may be taken."
+      ],
+      [
+        "Rule 29",
+        [
+          "29",
+          "29",
+          "rule 29",
+          "rule 29",
+          "frcp 29",
+          "stipulations about discovery",
+          "discovery stipulation"
+        ],
+        "rare",
+        78,
+        "Rule 29 is stipulations about discovery."
+      ],
+      [
+        "Rule 30",
+        [
+          "30",
+          "30",
+          "rule 30",
+          "rule 30",
+          "frcp 30",
+          "deposition by oral examination",
+          "deposition",
+          "oral deposition"
+        ],
+        "common",
+        18,
+        "Rule 30 is deposition by oral examination."
+      ],
+      [
+        "Rule 31",
+        [
+          "31",
+          "31",
+          "rule 31",
+          "rule 31",
+          "frcp 31",
+          "deposition by written questions",
+          "written deposition"
+        ],
+        "uncommon",
+        52,
+        "Rule 31 is deposition by written questions."
+      ],
+      [
+        "Rule 32",
+        [
+          "32",
+          "32",
+          "rule 32",
+          "rule 32",
+          "frcp 32",
+          "using depositions in court",
+          "use of depositions"
+        ],
+        "uncommon",
+        54,
+        "Rule 32 is using depositions in court."
+      ],
+      [
+        "Rule 33",
+        [
+          "33",
+          "33",
+          "rule 33",
+          "rule 33",
+          "frcp 33",
+          "interrogatories",
+          "interrogatories",
+          "rogs"
+        ],
+        "common",
+        16,
+        "Rule 33 is interrogatories."
+      ],
+      [
+        "Rule 34",
+        [
+          "34",
+          "34",
+          "rule 34",
+          "rule 34",
+          "frcp 34",
+          "producing documents and things",
+          "request for production",
+          "production of documents",
+          "rfp"
+        ],
+        "common",
+        18,
+        "Rule 34 is producing documents and things."
+      ],
+      [
+        "Rule 35",
+        [
+          "35",
+          "35",
+          "rule 35",
+          "rule 35",
+          "frcp 35",
+          "physical and mental examinations",
+          "ime",
+          "medical examination"
+        ],
+        "uncommon",
+        48,
+        "Rule 35 is physical and mental examinations."
+      ],
+      [
+        "Rule 36",
+        [
+          "36",
+          "36",
+          "rule 36",
+          "rule 36",
+          "frcp 36",
+          "requests for admission",
+          "requests for admission",
+          "rfa"
+        ],
+        "uncommon",
+        46,
+        "Rule 36 is requests for admission."
+      ],
+      [
+        "Rule 37",
+        [
+          "37",
+          "37",
+          "rule 37",
+          "rule 37",
+          "frcp 37",
+          "failure to disclose or cooperate",
+          "discovery sanctions",
+          "motion to compel"
+        ],
+        "uncommon",
+        50,
+        "Rule 37 is failure to disclose or cooperate."
+      ],
+      [
+        "Rule 45",
+        [
+          "45",
+          "45",
+          "rule 45",
+          "rule 45",
+          "frcp 45",
+          "subpoena",
+          "subpoena",
+          "subpoena duces tecum"
+        ],
+        "rare",
+        84,
+        "Rule 45 is subpoena."
+      ],
+      [
+        "Rule 26(b)(1)",
+        [
+          "26(b)(1)",
+          "26b1",
+          "rule 26(b)(1)",
+          "rule 26b1",
+          "frcp 26(b)(1)",
+          "proportional discovery",
+          "proportionality"
+        ],
+        "ultra",
+        108,
+        "Rule 26(b)(1) is proportional discovery."
+      ],
+      [
+        "Rule 26(b)(3)",
+        [
+          "26(b)(3)",
+          "26b3",
+          "rule 26(b)(3)",
+          "rule 26b3",
+          "frcp 26(b)(3)",
+          "work product",
+          "work product",
+          "work product doctrine"
+        ],
+        "ultra",
+        110,
+        "Rule 26(b)(3) is work product."
+      ],
+      [
+        "Rule 26(g)",
+        [
+          "26(g)",
+          "26g",
+          "rule 26(g)",
+          "rule 26g",
+          "frcp 26(g)",
+          "discovery signature"
+        ],
+        "ultra",
+        112,
+        "Rule 26(g) is discovery signature."
       ]
     ]
   },
   {
     "id": "p25",
     "jurisdiction": "mixed",
-    "prompt": "Name a Latin or French legal maxim or term used in Louisiana or the common law.",
+    "prompt": "Name a famous Criminal Law case",
     "answers": [
       [
-        "Stare decisis",
-        [],
+        "Miranda v. Arizona",
+        [
+          "miranda",
+          "miranda v arizona"
+        ],
         "common",
-        18,
-        "Stare decisis is the common-law practice of following precedent."
+        16,
+        "Miranda requires warnings before custodial interrogation."
       ],
       [
-        "Res ipsa loquitur",
+        "Gideon v. Wainwright",
         [
-          "res ipsa"
+          "gideon",
+          "gideon v wainwright"
+        ],
+        "common",
+        18,
+        "Gideon guarantees counsel for indigent felony defendants."
+      ],
+      [
+        "Mapp v. Ohio",
+        [
+          "mapp",
+          "mapp v ohio"
         ],
         "common",
         20,
-        "Res ipsa loquitur means the thing speaks for itself."
+        "Mapp applies the exclusionary rule to the states."
       ],
       [
-        "Jurisprudence constante",
-        [],
-        "uncommon",
-        50,
-        "Jurisprudence constante gives weight to a settled line of decisions rather than a single precedent."
-      ],
-      [
-        "Negotiorum gestio",
+        "Terry v. Ohio",
         [
-          "management of affairs"
+          "terry",
+          "terry v ohio",
+          "terry stop"
         ],
-        "uncommon",
-        55,
-        "Negotiorum gestio is the voluntary management of another's affairs without authority."
+        "common",
+        18,
+        "Terry allows a stop and frisk on reasonable suspicion."
       ],
       [
-        "Force majeure",
+        "Katz v. United States",
         [
-          "fortuitous event"
-        ],
-        "uncommon",
-        44,
-        "Force majeure is a superior force that can excuse performance."
-      ],
-      [
-        "Caveat emptor",
-        [
-          "buyer beware"
+          "katz",
+          "katz v united states"
         ],
         "uncommon",
         46,
-        "Caveat emptor means let the buyer beware."
+        "Katz protects reasonable expectations of privacy."
       ],
       [
-        "Contra non valentem",
-        [],
-        "rare",
-        86,
-        "Contra non valentem means prescription does not run against one who cannot act."
-      ],
-      [
-        "Stipulation pour autrui",
+        "Chimel v. California",
         [
-          "third party beneficiary"
+          "chimel",
+          "chimel v california"
         ],
-        "rare",
-        84,
-        "A stipulation pour autrui confers an enforceable benefit on a third person."
+        "uncommon",
+        50,
+        "Chimel limits search incident to arrest to the grab area."
       ],
       [
-        "Pacta sunt servanda",
-        [],
-        "rare",
-        80,
-        "Pacta sunt servanda means agreements must be kept."
-      ],
-      [
-        "Quantum meruit",
-        [],
-        "rare",
-        82,
-        "Quantum meruit means as much as he has deserved."
-      ],
-      [
-        "Rebus sic stantibus",
-        [],
-        "ultra",
-        118,
-        "Rebus sic stantibus allows revision or excuse when circumstances fundamentally change."
-      ],
-      [
-        "Nemo dat quod non habet",
+        "Brady v. Maryland",
         [
-          "nemo dat"
+          "brady",
+          "brady v maryland",
+          "brady material"
         ],
-        "ultra",
-        115,
-        "Nemo dat quod non habet means no one can transfer a better title than he has."
+        "uncommon",
+        48,
+        "Brady requires disclosure of favorable material evidence."
       ],
       [
-        "Expressio unius est exclusio alterius",
+        "Strickland v. Washington",
         [
-          "expressio unius"
-        ],
-        "ultra",
-        112,
-        "Expressio unius means the express mention of one thing excludes others."
-      ],
-      [
-        "Ejusdem generis",
-        [],
-        "ultra",
-        110,
-        "Ejusdem generis limits general words to the same kind as the specific words that precede them."
-      ],
-      [
-        "Habeas corpus",
-        [
-          "habeas"
-        ],
-        "common",
-        22,
-        "Habeas corpus is a writ testing the legality of detention."
-      ],
-      [
-        "De minimis non curat lex",
-        [
-          "de minimis"
+          "strickland",
+          "strickland v washington"
         ],
         "uncommon",
         52,
-        "De minimis non curat lex means the law does not concern itself with trifles."
+        "Strickland sets the ineffective-assistance test."
+      ],
+      [
+        "Batson v. Kentucky",
+        [
+          "batson",
+          "batson v kentucky",
+          "batson challenge"
+        ],
+        "uncommon",
+        50,
+        "Batson bars race-based peremptory strikes."
+      ],
+      [
+        "Tennessee v. Garner",
+        [
+          "garner",
+          "tennessee v garner"
+        ],
+        "rare",
+        78,
+        "Garner limits deadly force against a fleeing suspect."
+      ],
+      [
+        "Crawford v. Washington",
+        [
+          "crawford",
+          "crawford v washington"
+        ],
+        "rare",
+        80,
+        "Crawford requires confrontation for testimonial hearsay."
+      ],
+      [
+        "Apprendi v. New Jersey",
+        [
+          "apprendi",
+          "apprendi v new jersey"
+        ],
+        "rare",
+        82,
+        "Apprendi requires a jury to find facts that raise the statutory maximum."
+      ],
+      [
+        "In re Winship",
+        [
+          "winship",
+          "in re winship"
+        ],
+        "uncommon",
+        55,
+        "Winship requires proof beyond a reasonable doubt."
+      ],
+      [
+        "Duncan v. Louisiana",
+        [
+          "duncan",
+          "duncan v louisiana"
+        ],
+        "uncommon",
+        48,
+        "Duncan incorporates the jury-trial right against the states."
+      ],
+      [
+        "Powell v. Alabama",
+        [
+          "powell",
+          "powell v alabama",
+          "scottsboro"
+        ],
+        "rare",
+        84,
+        "Powell required counsel in a capital case."
+      ],
+      [
+        "Arizona v. Gant",
+        [
+          "gant",
+          "arizona v gant"
+        ],
+        "rare",
+        86,
+        "Gant limits vehicle searches incident to arrest."
+      ],
+      [
+        "Riley v. California",
+        [
+          "riley",
+          "riley v california"
+        ],
+        "ultra",
+        108,
+        "Riley requires a warrant to search a cell phone incident to arrest."
+      ],
+      [
+        "M'Naghten's Case",
+        [
+          "mnaghten",
+          "m naghten",
+          "mcnaghten"
+        ],
+        "ultra",
+        110,
+        "M'Naghten is the classic insanity-test case."
+      ],
+      [
+        "People v. Goetz",
+        [
+          "goetz",
+          "bernhard goetz",
+          "people v goetz"
+        ],
+        "ultra",
+        112,
+        "Goetz addresses the reasonable-person standard for self-defense."
       ]
     ]
   },
   {
     "id": "p26",
     "jurisdiction": "mixed",
-    "prompt": "Name a Louisiana civil-law idea and the common-law idea it is compared with.",
+    "prompt": "Name a rule followed in Louisiana and the common law",
     "answers": [
       [
         "Cause and consideration",
@@ -3768,7 +5634,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Delict and tort",
         [
           "delict",
-          "tort"
+          "tort",
+          "delicts",
+          "torts"
         ],
         "common",
         18,
@@ -3798,7 +5666,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Liberative prescription and statute of limitations",
         [
           "liberative prescription",
-          "statute of limitations"
+          "statute of limitations",
+          "sol",
+          "prescription"
         ],
         "uncommon",
         48,
@@ -3838,7 +5708,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Stipulation pour autrui and third-party beneficiary",
         [
           "stipulation pour autrui",
-          "third party beneficiary"
+          "third party beneficiary",
+          "third-party beneficiary"
         ],
         "rare",
         84,
@@ -3877,7 +5748,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Jurisprudence constante and stare decisis",
         [
           "jurisprudence constante",
-          "stare decisis"
+          "stare decisis",
+          "precedent"
         ],
         "ultra",
         112,
@@ -3917,289 +5789,480 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p27",
     "jurisdiction": "mixed",
-    "prompt": "Name a source of law or a method of interpreting law.",
+    "prompt": "Name a Constitutional Amendment that comes up in Criminal Procedure",
     "answers": [
       [
-        "Legislation",
+        "Fourth Amendment",
         [
-          "statute",
-          "statutes"
+          "fourth amendment",
+          "4th amendment",
+          "amendment 4",
+          "fourth",
+          "search and seizure"
+        ],
+        "common",
+        16,
+        "The Fourth Amendment governs searches and seizures."
+      ],
+      [
+        "Fifth Amendment",
+        [
+          "fifth amendment",
+          "5th amendment",
+          "amendment 5",
+          "fifth"
+        ],
+        "common",
+        16,
+        "The Fifth Amendment covers self-incrimination, double jeopardy, and due process."
+      ],
+      [
+        "Sixth Amendment",
+        [
+          "sixth amendment",
+          "6th amendment",
+          "amendment 6",
+          "sixth"
         ],
         "common",
         18,
-        "Legislation is the primary source of law in Louisiana."
+        "The Sixth Amendment covers counsel, jury, confrontation, and speedy trial."
       ],
       [
-        "Custom",
-        [],
-        "common",
-        22,
-        "Custom is a secondary source of law when legislation does not answer the issue."
-      ],
-      [
-        "Precedent",
+        "Eighth Amendment",
         [
-          "case law",
-          "jurisprudence"
-        ],
-        "uncommon",
-        46,
-        "Judicial decisions are persuasive in Louisiana and binding in the common-law sense only in limited ways."
-      ],
-      [
-        "Plain meaning",
-        [
-          "ordinary meaning"
-        ],
-        "uncommon",
-        44,
-        "Words are generally given their ordinary meaning unless they are terms of art."
-      ],
-      [
-        "Legislative intent",
-        [
-          "intent of the legislature"
-        ],
-        "uncommon",
-        48,
-        "When text is ambiguous, courts look to the purpose and intent of the legislature."
-      ],
-      [
-        "In pari materia",
-        [
-          "pari materia"
-        ],
-        "rare",
-        84,
-        "Laws on the same subject are read in pari materia, together."
-      ],
-      [
-        "Ejusdem generis",
-        [],
-        "rare",
-        86,
-        "Ejusdem generis reads general words as limited to the class of specific words listed."
-      ],
-      [
-        "Expressio unius",
-        [
-          "expressio unius est exclusio alterius"
-        ],
-        "rare",
-        82,
-        "Expressio unius infers that items not listed were excluded."
-      ],
-      [
-        "Noscitur a sociis",
-        [],
-        "ultra",
-        112,
-        "Noscitur a sociis gives a word meaning from the words associated with it."
-      ],
-      [
-        "Contra proferentem",
-        [],
-        "ultra",
-        110,
-        "Contra proferentem construes ambiguous contract language against the drafter."
-      ],
-      [
-        "Constitution",
-        [
-          "constitutional law"
+          "eighth amendment",
+          "8th amendment",
+          "amendment 8",
+          "eighth"
         ],
         "common",
         20,
-        "The constitution is the highest source of positive law."
+        "The Eighth Amendment bars excessive bail and cruel and unusual punishment."
       ],
       [
-        "Equity",
+        "Fourteenth Amendment",
         [
-          "equitable interpretation"
+          "fourteenth amendment",
+          "14th amendment",
+          "amendment 14",
+          "fourteenth"
+        ],
+        "common",
+        22,
+        "The Fourteenth Amendment applies due process to the states."
+      ],
+      [
+        "Self-Incrimination Clause",
+        [
+          "self incrimination",
+          "privilege against self incrimination",
+          "right to remain silent"
+        ],
+        "uncommon",
+        46,
+        "The Self-Incrimination Clause is part of the Fifth Amendment."
+      ],
+      [
+        "Double Jeopardy Clause",
+        [
+          "double jeopardy",
+          "double jeopardy clause"
+        ],
+        "uncommon",
+        48,
+        "The Double Jeopardy Clause bars a second prosecution for the same offense."
+      ],
+      [
+        "Confrontation Clause",
+        [
+          "confrontation clause",
+          "confrontation"
         ],
         "uncommon",
         50,
-        "When no rule governs, Louisiana courts may proceed according to equity."
+        "The Confrontation Clause gives the accused the right to confront witnesses."
       ],
       [
-        "Doctrine",
+        "Assistance of Counsel",
         [
-          "legal doctrine"
+          "right to counsel",
+          "assistance of counsel",
+          "counsel clause"
+        ],
+        "uncommon",
+        46,
+        "The Sixth Amendment guarantees assistance of counsel."
+      ],
+      [
+        "Speedy Trial Clause",
+        [
+          "speedy trial",
+          "speedy trial clause"
+        ],
+        "uncommon",
+        52,
+        "The Sixth Amendment guarantees a speedy trial."
+      ],
+      [
+        "Compulsory Process Clause",
+        [
+          "compulsory process",
+          "compulsory process clause"
+        ],
+        "rare",
+        78,
+        "The Sixth Amendment guarantees compulsory process for witnesses."
+      ],
+      [
+        "Excessive Bail Clause",
+        [
+          "excessive bail",
+          "excessive bail clause"
         ],
         "rare",
         80,
-        "Doctrine is scholarly writing that can persuade but is not a binding source."
+        "The Eighth Amendment bars excessive bail."
       ],
       [
-        "Analogy",
+        "Cruel and Unusual Punishments Clause",
         [
-          "analogical reasoning"
+          "cruel and unusual",
+          "cruel and unusual punishment"
         ],
-        "ultra",
-        115,
-        "When legislation and custom are silent, a court may reason by analogy from similar rules."
-      ],
-      [
-        "Textualism",
-        [],
         "uncommon",
-        52,
-        "Textualism interprets a statute according to its text rather than unexpressed intent."
+        50,
+        "The Eighth Amendment bars cruel and unusual punishments."
       ],
       [
-        "Lenity",
+        "Grand Jury Clause",
         [
-          "rule of lenity"
+          "grand jury",
+          "grand jury clause"
         ],
         "rare",
-        88,
-        "The rule of lenity resolves ambiguity in criminal statutes in favor of the defendant."
+        82,
+        "The Fifth Amendment requires a grand jury for infamous crimes."
+      ],
+      [
+        "Warrant Clause",
+        [
+          "warrant clause",
+          "warrant requirement"
+        ],
+        "rare",
+        84,
+        "The Fourth Amendment requires warrants to be supported by probable cause."
+      ],
+      [
+        "Due Process Clause",
+        [
+          "due process",
+          "due process clause"
+        ],
+        "uncommon",
+        44,
+        "Due process appears in the Fifth and Fourteenth Amendments."
+      ],
+      [
+        "Public Trial Clause",
+        [
+          "public trial",
+          "public trial clause"
+        ],
+        "ultra",
+        108,
+        "The Sixth Amendment guarantees a public trial."
+      ],
+      [
+        "Exclusionary Rule",
+        [
+          "exclusionary rule"
+        ],
+        "ultra",
+        110,
+        "The exclusionary rule keeps out evidence obtained in violation of the Constitution."
+      ],
+      [
+        "Miranda Warnings",
+        [
+          "miranda",
+          "miranda warnings"
+        ],
+        "ultra",
+        112,
+        "Miranda warnings implement the privilege against self-incrimination."
       ]
     ]
   },
   {
     "id": "p28",
     "jurisdiction": "mixed",
-    "prompt": "Name a remedy, writ, or procedural device.",
+    "prompt": "Name a Louisiana Code of Civil Procedure (La. C.C.P.) exception",
     "answers": [
       [
-        "Damages",
+        "Declinatory exception",
         [
-          "money damages"
+          "declinatory",
+          "declinatory exceptions"
+        ],
+        "common",
+        16,
+        "A declinatory exception declines the court's jurisdiction."
+      ],
+      [
+        "Dilatory exception",
+        [
+          "dilatory",
+          "dilatory exceptions"
         ],
         "common",
         18,
-        "Damages are a money award to repair harm or breach."
+        "A dilatory exception delays the proceeding."
       ],
       [
-        "Injunction",
-        [],
+        "Peremptory exception",
+        [
+          "peremptory",
+          "peremptory exceptions"
+        ],
         "common",
         20,
-        "An injunction orders conduct to stop or to be performed."
+        "A peremptory exception defeats the action."
       ],
       [
-        "Specific performance",
-        [],
-        "uncommon",
-        46,
-        "Specific performance orders performance of an obligation, and Louisiana favors it when practicable."
-      ],
-      [
-        "Mandamus",
+        "Insufficiency of citation",
         [
-          "writ of mandamus"
+          "insufficiency of citation"
         ],
         "uncommon",
-        50,
-        "Mandamus orders a public official or body to perform a ministerial duty."
+        46,
+        "Insufficiency of citation is a declinatory exception."
       ],
       [
-        "Habeas corpus",
+        "Insufficiency of service of process",
         [
-          "habeas"
+          "insufficiency of service",
+          "insufficient service"
         ],
         "uncommon",
         48,
-        "Habeas corpus tests whether a person is lawfully detained."
+        "Insufficiency of service is a declinatory exception."
       ],
       [
-        "Quo warranto",
-        [],
-        "rare",
-        86,
-        "Quo warranto challenges a person's authority to hold office or exercise a franchise."
-      ],
-      [
-        "Certiorari",
+        "Lis pendens",
         [
-          "writ of certiorari"
+          "lis pendens"
+        ],
+        "uncommon",
+        50,
+        "Lis pendens is a declinatory exception."
+      ],
+      [
+        "Improper venue",
+        [
+          "improper venue",
+          "venue"
+        ],
+        "common",
+        22,
+        "Improper venue is a declinatory exception."
+      ],
+      [
+        "Lack of personal jurisdiction",
+        [
+          "personal jurisdiction",
+          "lack of personal jurisdiction"
+        ],
+        "common",
+        18,
+        "Lack of personal jurisdiction is a declinatory exception."
+      ],
+      [
+        "Lack of subject matter jurisdiction",
+        [
+          "subject matter jurisdiction",
+          "lack of subject matter jurisdiction"
+        ],
+        "common",
+        16,
+        "Lack of subject matter jurisdiction is a declinatory exception."
+      ],
+      [
+        "Prematurity",
+        [
+          "prematurity",
+          "premature"
+        ],
+        "uncommon",
+        52,
+        "Prematurity is a dilatory exception."
+      ],
+      [
+        "Want of amicable demand",
+        [
+          "amicable demand",
+          "want of amicable demand"
+        ],
+        "rare",
+        78,
+        "Want of amicable demand is a dilatory exception."
+      ],
+      [
+        "Unauthorized use of summary proceeding",
+        [
+          "unauthorized use of summary proceeding",
+          "summary proceeding"
+        ],
+        "rare",
+        80,
+        "Unauthorized use of summary proceeding is a dilatory exception."
+      ],
+      [
+        "Vagueness or ambiguity",
+        [
+          "vagueness",
+          "ambiguity",
+          "vagueness or ambiguity of the petition"
+        ],
+        "uncommon",
+        50,
+        "Vagueness is a dilatory exception."
+      ],
+      [
+        "Lack of procedural capacity",
+        [
+          "procedural capacity",
+          "lack of procedural capacity"
         ],
         "rare",
         82,
-        "Certiorari brings a lower tribunal's record up for review."
+        "Lack of procedural capacity is a dilatory exception."
       ],
       [
-        "Possessory action",
+        "Prescription",
         [
-          "possessory"
+          "prescription",
+          "liberative prescription"
         ],
-        "rare",
-        84,
-        "The Louisiana possessory action protects a possessor against disturbance."
-      ],
-      [
-        "Petitory action",
-        [
-          "petitory"
-        ],
-        "ultra",
-        112,
-        "The petitory action asserts ownership of immovable property against one in possession."
-      ],
-      [
-        "Jactitation",
-        [
-          "slander of title"
-        ],
-        "ultra",
-        120,
-        "Jactitation, now absorbed into the possessory action, forced an adverse claimant to assert title or be barred."
-      ],
-      [
-        "Coram nobis",
-        [],
-        "ultra",
-        118,
-        "Coram nobis is an extraordinary writ to correct a fundamental error after custody ends."
-      ],
-      [
-        "Appeal",
-        [],
         "common",
-        22,
-        "An appeal asks a higher court to review a judgment."
+        20,
+        "Prescription is a peremptory exception."
       ],
       [
-        "Declaratory judgment",
-        [],
-        "uncommon",
-        52,
-        "A declaratory judgment settles rights without necessarily awarding damages."
-      ],
-      [
-        "Executory process",
-        [],
-        "rare",
-        88,
-        "Executory process lets a creditor with an authentic mortgage seize and sell property quickly."
-      ],
-      [
-        "Scire facias",
-        [],
-        "ultra",
-        122,
-        "Scire facias required a party to show cause why a record or judgment should not be enforced or annulled."
-      ],
-      [
-        "Sequestration",
+        "Peremption",
         [
-          "writ of sequestration"
+          "peremption"
         ],
         "uncommon",
         54,
-        "Sequestration places disputed property in the court's custody pending judgment."
+        "Peremption is a peremptory exception."
+      ],
+      [
+        "Res judicata",
+        [
+          "res judicata",
+          "claim preclusion"
+        ],
+        "uncommon",
+        46,
+        "Res judicata is a peremptory exception."
+      ],
+      [
+        "No cause of action",
+        [
+          "no cause of action"
+        ],
+        "uncommon",
+        44,
+        "No cause of action is a peremptory exception."
+      ],
+      [
+        "No right of action",
+        [
+          "no right of action"
+        ],
+        "rare",
+        84,
+        "No right of action is a peremptory exception."
+      ],
+      [
+        "Discharge in bankruptcy",
+        [
+          "bankruptcy discharge",
+          "discharge in bankruptcy"
+        ],
+        "ultra",
+        108,
+        "Discharge in bankruptcy is a peremptory exception."
+      ],
+      [
+        "Transaction or compromise",
+        [
+          "transaction or compromise",
+          "compromise"
+        ],
+        "ultra",
+        110,
+        "Transaction or compromise is a peremptory exception."
+      ],
+      [
+        "La. C.C.P. Art. 925",
+        [
+          "925",
+          "art 925",
+          "article 925",
+          "ccp 925",
+          "la ccp 925",
+          "declinatory exceptions",
+          "declinatory exceptions article"
+        ],
+        "rare",
+        86,
+        "La. C.C.P. Art. 925 is declinatory exceptions."
+      ],
+      [
+        "La. C.C.P. Art. 926",
+        [
+          "926",
+          "art 926",
+          "article 926",
+          "ccp 926",
+          "la ccp 926",
+          "dilatory exceptions",
+          "dilatory exceptions article"
+        ],
+        "ultra",
+        112,
+        "La. C.C.P. Art. 926 is dilatory exceptions."
+      ],
+      [
+        "La. C.C.P. Art. 927",
+        [
+          "927",
+          "art 927",
+          "article 927",
+          "ccp 927",
+          "la ccp 927",
+          "peremptory exceptions",
+          "peremptory exceptions article"
+        ],
+        "rare",
+        80,
+        "La. C.C.P. Art. 927 is peremptory exceptions."
       ]
     ]
   },
   {
     "id": "p29",
     "jurisdiction": "mixed",
-    "prompt": "Name a rule about possession, title, or acquiring property.",
+    "prompt": "Name a rule followed in possession and title",
     "answers": [
       [
         "Possession",
-        [],
+        [
+          "possessory"
+        ],
         "common",
         18,
         "Possession is the detention or enjoyment of a thing."
@@ -4215,14 +6278,18 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Adverse possession",
-        [],
+        [
+          "acquisitive prescription"
+        ],
         "uncommon",
         46,
         "Adverse possession acquires title by open, hostile possession for the statutory period."
       ],
       [
         "Acquisitive prescription",
-        [],
+        [
+          "adverse possession"
+        ],
         "uncommon",
         48,
         "Acquisitive prescription is Louisiana's mode of acquiring ownership by possession."
@@ -4238,7 +6305,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Just title",
-        [],
+        [
+
+        ],
         "rare",
         82,
         "Just title is required, with good faith, for ten-year acquisitive prescription of an immovable."
@@ -4256,7 +6325,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Bona fide purchaser",
         [
           "good faith purchaser",
-          "bfp"
+          "bfp",
+          "bona fide"
         ],
         "rare",
         80,
@@ -4273,14 +6343,18 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Avulsion",
-        [],
+        [
+
+        ],
         "ultra",
         115,
         "Avulsion is a sudden change in a watercourse and generally does not change ownership."
       ],
       [
         "Delivery",
-        [],
+        [
+
+        ],
         "common",
         22,
         "Delivery can transfer possession and, for some movables, ownership."
@@ -4296,21 +6370,27 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Civil possession",
-        [],
+        [
+
+        ],
         "rare",
         84,
         "Civil possession continues by intent after corporeal possession has begun."
       ],
       [
         "Accession",
-        [],
+        [
+
+        ],
         "ultra",
         110,
         "Accession gives the owner of a thing the ownership of what it produces or what is united to it."
       ],
       [
         "Occupancy",
-        [],
+        [
+
+        ],
         "uncommon",
         44,
         "Occupancy can acquire a corporeal movable that belongs to no one."
@@ -4329,11 +6409,13 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p30",
     "jurisdiction": "mixed",
-    "prompt": "Name a family-law or marriage concept.",
+    "prompt": "Name a rule followed in family law",
     "answers": [
       [
         "Divorce",
-        [],
+        [
+
+        ],
         "common",
         18,
         "Divorce dissolves a marriage."
@@ -4368,7 +6450,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Child support",
         [
-          "support"
+          "support",
+          "support of children"
         ],
         "uncommon",
         44,
@@ -4385,7 +6468,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Covenant marriage",
-        [],
+        [
+
+        ],
         "rare",
         86,
         "A covenant marriage requires premarital counseling and limits divorce grounds."
@@ -4421,21 +6506,27 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Marital portion",
-        [],
+        [
+
+        ],
         "ultra",
         118,
         "The marital portion supports a surviving spouse in necessitous circumstances."
       ],
       [
         "Marriage",
-        [],
+        [
+
+        ],
         "common",
         20,
         "Marriage is a legal relationship created by ceremony and consent."
       ],
       [
         "Separation of property",
-        [],
+        [
+
+        ],
         "uncommon",
         52,
         "Spouses may choose a separation-of-property regime."
@@ -4443,7 +6534,8 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       [
         "Best interest of the child",
         [
-          "best interest"
+          "best interest",
+          "best interests"
         ],
         "rare",
         80,
@@ -4451,7 +6543,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Emancipation",
-        [],
+        [
+
+        ],
         "ultra",
         110,
         "Emancipation ends some effects of minority before the age of majority."
@@ -4470,156 +6564,260 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p31",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana rule about donations or gifts.",
+    "prompt": "Name a Louisiana code article about gifts or donations",
     "answers": [
       [
-        "Donation inter vivos",
+        "La. C.C. Art. 1467",
         [
-          "inter vivos donation",
-          "gift"
-        ],
-        "common",
-        18,
-        "A donation inter vivos is a gratuitous transfer made during life."
-      ],
-      [
-        "Donation mortis causa",
-        [
-          "mortis causa",
-          "testamentary donation"
-        ],
-        "common",
-        22,
-        "A donation mortis causa takes effect at death and must be made by testament."
-      ],
-      [
-        "Authentic act",
-        [
-          "donation by authentic act"
+          "1467",
+          "art 1467",
+          "article 1467",
+          "cc 1467",
+          "la cc 1467",
+          "gratuitous contracts"
         ],
         "uncommon",
         48,
-        "A donation of an immovable generally must be made by authentic act."
+        "La. C.C. Art. 1467 is gratuitous contracts."
       ],
       [
-        "Ingratitude",
+        "La. C.C. Art. 1468",
         [
-          "revocation for ingratitude"
+          "1468",
+          "art 1468",
+          "article 1468",
+          "cc 1468",
+          "la cc 1468",
+          "donation inter vivos",
+          "inter vivos donation",
+          "gift",
+          "donation"
         ],
-        "uncommon",
-        52,
-        "A donation may be revoked for ingratitude in cases defined by the Civil Code."
+        "common",
+        16,
+        "La. C.C. Art. 1468 is donation inter vivos."
       ],
       [
-        "Onerous donation",
-        [],
-        "uncommon",
-        46,
-        "An onerous donation is burdened with charges imposed on the donee."
-      ],
-      [
-        "Remunerative donation",
-        [],
-        "rare",
-        84,
-        "A remunerative donation is made to repay services."
-      ],
-      [
-        "Manual gift",
+        "La. C.C. Art. 1469",
         [
-          "manual donation",
-          "gift of a movable"
-        ],
-        "rare",
-        80,
-        "A manual gift of a corporeal movable may be made by delivery without an authentic act."
-      ],
-      [
-        "Forced heirship",
-        [],
-        "rare",
-        82,
-        "Forced heirship limits donations that impinge on the legitime."
-      ],
-      [
-        "Droit de retour",
-        [
-          "right of return"
-        ],
-        "ultra",
-        118,
-        "A donor may reserve a right of return if the donee predeceases the donor."
-      ],
-      [
-        "Prohibited substitution",
-        [],
-        "ultra",
-        115,
-        "A donation may not charge the donee to preserve and render the thing to a third person."
-      ],
-      [
-        "Acceptance",
-        [
-          "acceptance of donation"
+          "1469",
+          "art 1469",
+          "article 1469",
+          "cc 1469",
+          "la cc 1469",
+          "donation mortis causa",
+          "mortis causa",
+          "donation by testament"
         ],
         "common",
         20,
-        "A donation inter vivos must be accepted by the donee."
+        "La. C.C. Art. 1469 is donation mortis causa."
       ],
       [
-        "Capacity to donate",
+        "La. C.C. Art. 1470",
         [
+          "1470",
+          "art 1470",
+          "article 1470",
+          "cc 1470",
+          "la cc 1470",
+          "capacity to donate",
           "capacity"
         ],
         "uncommon",
         50,
-        "The donor must have capacity to make a donation."
+        "La. C.C. Art. 1470 is capacity to donate."
       ],
       [
-        "Collation",
-        [],
-        "rare",
-        86,
-        "Certain donations to forced heirs are collated to preserve equality."
-      ],
-      [
-        "Disguised donation",
+        "La. C.C. Art. 1471",
         [
-          "donation deguisee"
+          "1471",
+          "art 1471",
+          "article 1471",
+          "cc 1471",
+          "la cc 1471",
+          "capacity to receive a donation"
         ],
-        "ultra",
-        120,
-        "A disguised donation is a relative simulation that hides a gift under another form."
+        "rare",
+        78,
+        "La. C.C. Art. 1471 is capacity to receive a donation."
       ],
       [
-        "Reduction",
+        "La. C.C. Art. 1526",
         [
-          "action in reduction"
+          "1526",
+          "art 1526",
+          "article 1526",
+          "cc 1526",
+          "la cc 1526",
+          "onerous donation",
+          "onerous"
         ],
         "uncommon",
-        54,
-        "Forced heirs may bring an action to reduce excessive donations."
+        52,
+        "La. C.C. Art. 1526 is onerous donation."
       ],
       [
-        "Dissolution for nonfulfillment",
+        "La. C.C. Art. 1527",
         [
-          "nonfulfillment of charges"
+          "1527",
+          "art 1527",
+          "article 1527",
+          "cc 1527",
+          "la cc 1527",
+          "remunerative donation",
+          "remunerative"
         ],
         "rare",
-        88,
-        "An onerous or remunerative donation may be dissolved if the charges are not fulfilled."
+        80,
+        "La. C.C. Art. 1527 is remunerative donation."
+      ],
+      [
+        "La. C.C. Art. 1541",
+        [
+          "1541",
+          "art 1541",
+          "article 1541",
+          "cc 1541",
+          "la cc 1541",
+          "form of donation inter vivos",
+          "authentic act",
+          "donation form"
+        ],
+        "common",
+        22,
+        "La. C.C. Art. 1541 is form of donation inter vivos."
+      ],
+      [
+        "La. C.C. Art. 1543",
+        [
+          "1543",
+          "art 1543",
+          "article 1543",
+          "cc 1543",
+          "la cc 1543",
+          "manual gift",
+          "manual gift",
+          "gift of a corporeal movable"
+        ],
+        "uncommon",
+        46,
+        "La. C.C. Art. 1543 is manual gift."
+      ],
+      [
+        "La. C.C. Art. 1544",
+        [
+          "1544",
+          "art 1544",
+          "article 1544",
+          "cc 1544",
+          "la cc 1544",
+          "donation of incorporeal movables"
+        ],
+        "rare",
+        82,
+        "La. C.C. Art. 1544 is donation of incorporeal movables."
+      ],
+      [
+        "La. C.C. Art. 1556",
+        [
+          "1556",
+          "art 1556",
+          "article 1556",
+          "cc 1556",
+          "la cc 1556",
+          "revocation for ingratitude",
+          "ingratitude"
+        ],
+        "uncommon",
+        55,
+        "La. C.C. Art. 1556 is revocation for ingratitude."
+      ],
+      [
+        "La. C.C. Art. 1559",
+        [
+          "1559",
+          "art 1559",
+          "article 1559",
+          "cc 1559",
+          "la cc 1559",
+          "causes for revocation",
+          "revocation of donation"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 1559 is causes for revocation."
+      ],
+      [
+        "La. C.C. Art. 1568",
+        [
+          "1568",
+          "art 1568",
+          "article 1568",
+          "cc 1568",
+          "la cc 1568",
+          "dissolution for nonfulfillment of conditions",
+          "nonfulfillment"
+        ],
+        "ultra",
+        108,
+        "La. C.C. Art. 1568 is dissolution for nonfulfillment of conditions."
+      ],
+      [
+        "La. C.C. Art. 1502",
+        [
+          "1502",
+          "art 1502",
+          "article 1502",
+          "cc 1502",
+          "la cc 1502",
+          "donation that impinges on the legitime"
+        ],
+        "ultra",
+        110,
+        "La. C.C. Art. 1502 is donation that impinges on the legitime."
+      ],
+      [
+        "La. C.C. Art. 1508",
+        [
+          "1508",
+          "art 1508",
+          "article 1508",
+          "cc 1508",
+          "la cc 1508",
+          "reduction of donations",
+          "reduction"
+        ],
+        "rare",
+        86,
+        "La. C.C. Art. 1508 is reduction of donations."
+      ],
+      [
+        "La. C.C. Art. 1477",
+        [
+          "1477",
+          "art 1477",
+          "article 1477",
+          "cc 1477",
+          "la cc 1477",
+          "capacity at the time of donation"
+        ],
+        "ultra",
+        112,
+        "La. C.C. Art. 1477 is capacity at the time of donation."
       ]
     ]
   },
   {
     "id": "p32",
     "jurisdiction": "common",
-    "prompt": "Name a rule about evidence or trial procedure.",
+    "prompt": "Name a rule followed in evidence",
     "answers": [
       [
         "Relevance",
         [
-          "relevant evidence"
+          "relevant evidence",
+          "relevant"
         ],
         "common",
         18,
@@ -4627,7 +6825,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Hearsay",
-        [],
+        [
+          "hearsay rule"
+        ],
         "common",
         18,
         "Hearsay is an out-of-court statement offered to prove the truth of the matter asserted."
@@ -4644,7 +6844,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Authentication",
-        [],
+        [
+
+        ],
         "uncommon",
         46,
         "Authentication requires evidence sufficient to support a finding that an item is what it claims to be."
@@ -4653,7 +6855,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "Privilege",
         [
           "attorney client privilege",
-          "attorney-client privilege"
+          "attorney-client privilege",
+          "privileges",
+          "attorney-client"
         ],
         "uncommon",
         50,
@@ -4661,7 +6865,9 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Judicial notice",
-        [],
+        [
+
+        ],
         "rare",
         82,
         "Judicial notice lets a court accept an adjudicative fact that is not subject to reasonable dispute."
@@ -4677,14 +6883,18 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
       ],
       [
         "Impeachment",
-        [],
+        [
+
+        ],
         "rare",
         80,
         "Impeachment attacks a witness's credibility."
       ],
       [
         "Curative admissibility",
-        [],
+        [
+
+        ],
         "ultra",
         115,
         "Curative admissibility may allow otherwise inadmissible evidence to rebut prejudicial evidence already admitted."
@@ -4757,572 +6967,854 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
   {
     "id": "p33",
     "jurisdiction": "civil",
-    "prompt": "Name a Louisiana obligation type or classification.",
+    "prompt": "Name a landmark Louisiana case",
     "answers": [
       [
-        "Contract",
+        "Holland v. Buckley",
         [
-          "conventional obligation"
+          "holland",
+          "holland v buckley"
         ],
         "common",
         18,
-        "A contract is an agreement that creates obligations."
+        "Holland v. Buckley is a leading Louisiana dog-bite case."
       ],
       [
-        "Delict",
+        "Loescher v. Parr",
         [
-          "offense"
+          "loescher",
+          "loescher v parr"
         ],
         "common",
         20,
-        "A delict is an intentional or negligent act that causes damage."
+        "Loescher applies strict liability for things in custody."
       ],
       [
-        "Quasi-contract",
+        "Turner v. Bucher",
         [
-          "quasi contract"
-        ],
-        "uncommon",
-        48,
-        "Quasi-contracts include negotiorum gestio and enrichment without cause."
-      ],
-      [
-        "Joint obligation",
-        [
-          "joint obligations"
+          "turner",
+          "turner v bucher"
         ],
         "uncommon",
         46,
-        "A joint obligation binds each obligor only for his portion."
+        "Turner addresses parental liability for a child."
       ],
       [
-        "Solidary obligation",
+        "Roberts v. Benoit",
         [
-          "solidarity",
-          "solidary"
+          "roberts",
+          "roberts v benoit"
         ],
         "uncommon",
         50,
-        "A solidary obligation binds each obligor for the whole performance."
+        "Roberts applies the duty-risk analysis."
       ],
       [
-        "Divisible obligation",
+        "Pitre v. Opelousas General Hospital",
         [
-          "divisible"
+          "pitre",
+          "pitre v opelousas"
         ],
         "uncommon",
-        44,
-        "A divisible obligation can be performed in parts."
+        48,
+        "Pitre addresses duty and wrongful-birth claims."
       ],
       [
-        "Indivisible obligation",
+        "Sistler v. Liberty Mutual Insurance Co.",
         [
-          "indivisible"
-        ],
-        "rare",
-        82,
-        "An indivisible obligation cannot be performed in parts."
-      ],
-      [
-        "Conditional obligation",
-        [
-          "suspensive condition",
-          "resolutory condition"
-        ],
-        "rare",
-        80,
-        "A conditional obligation depends on an uncertain event."
-      ],
-      [
-        "Suspensive condition",
-        [],
-        "rare",
-        86,
-        "A suspensive condition suspends enforcement until the event occurs."
-      ],
-      [
-        "Resolutory condition",
-        [],
-        "rare",
-        84,
-        "A resolutory condition ends the obligation when the event occurs."
-      ],
-      [
-        "Natural obligation",
-        [
-          "natural obligations"
-        ],
-        "ultra",
-        115,
-        "A natural obligation is a duty that cannot be enforced but is not recoverable once voluntarily performed."
-      ],
-      [
-        "Several obligation",
-        [
-          "several obligations"
-        ],
-        "ultra",
-        110,
-        "Several obligations arise when each obligor owes a separate performance."
-      ],
-      [
-        "Alternative obligation",
-        [
-          "alternative obligations"
-        ],
-        "ultra",
-        112,
-        "An alternative obligation allows performance by one of several items."
-      ],
-      [
-        "Real obligation",
-        [],
-        "common",
-        22,
-        "A real obligation attaches to a real right and follows the thing."
-      ],
-      [
-        "Heritable obligation",
-        [
-          "heritable"
+          "sistler",
+          "sistler v liberty mutual"
         ],
         "uncommon",
         52,
-        "A heritable obligation passes to successors."
+        "Sistler addresses the standard of care for an elderly pedestrian."
       ],
       [
-        "Strictly personal obligation",
+        "Stobart v. State",
         [
-          "strictly personal"
+          "stobart",
+          "stobart v state"
+        ],
+        "common",
+        22,
+        "Stobart states the manifest-error standard of review."
+      ],
+      [
+        "Gonzales v. Xerox Corp.",
+        [
+          "gonzales",
+          "gonzales v xerox"
         ],
         "rare",
-        88,
-        "A strictly personal obligation is not heritable because it depends on the person."
+        78,
+        "Gonzales addresses workers' compensation and tort immunity."
+      ],
+      [
+        "Watson v. State Farm",
+        [
+          "watson",
+          "watson v state farm"
+        ],
+        "uncommon",
+        50,
+        "Watson addresses comparative fault."
+      ],
+      [
+        "Bell v. Jet Wheel Blast",
+        [
+          "bell",
+          "bell v jet wheel blast"
+        ],
+        "rare",
+        80,
+        "Bell applies comparative fault in products liability."
+      ],
+      [
+        "Entrevia v. Hood",
+        [
+          "entrevia",
+          "entrevia v hood"
+        ],
+        "rare",
+        82,
+        "Entrevia addresses liability for ruin."
+      ],
+      [
+        "Lejeune v. Rayne Branch Hospital",
+        [
+          "lejeune",
+          "lejeune v rayne"
+        ],
+        "uncommon",
+        55,
+        "Lejeune recognizes bystander mental anguish in Louisiana."
+      ],
+      [
+        "Meador v. Toyota of Jefferson",
+        [
+          "meador",
+          "meador v toyota"
+        ],
+        "rare",
+        84,
+        "Meador addresses products liability."
+      ],
+      [
+        "Baumgartner v. State Farm",
+        [
+          "baumgartner",
+          "baumgartner v state farm"
+        ],
+        "rare",
+        86,
+        "Baumgartner addresses pedestrian comparative negligence."
+      ],
+      [
+        "Murray v. Ramada Inns",
+        [
+          "murray",
+          "murray v ramada",
+          "murray v ramada inns"
+        ],
+        "uncommon",
+        48,
+        "Murray replaces assumption of risk with comparative fault."
+      ],
+      [
+        "Arceneaux v. Domingue",
+        [
+          "arceneaux",
+          "arceneaux v domingue"
+        ],
+        "ultra",
+        108,
+        "Arceneaux explains appellate review of facts."
+      ],
+      [
+        "Canter v. Koehring Co.",
+        [
+          "canter",
+          "canter v koehring"
+        ],
+        "ultra",
+        110,
+        "Canter addresses executive-officer liability."
+      ],
+      [
+        "Succession of Lauga",
+        [
+          "lauga",
+          "succession of lauga"
+        ],
+        "ultra",
+        112,
+        "Succession of Lauga is a known Louisiana successions case."
       ]
     ]
   },
   {
     "id": "p34",
     "jurisdiction": "mixed",
-    "prompt": "Name a conflict-of-laws idea or connecting factor.",
+    "prompt": "Name a FRCP rule that can end a case before trial",
     "answers": [
       [
-        "Domicile",
-        [],
-        "common",
-        18,
-        "Domicile is a person's habitual residence with intent to remain."
-      ],
-      [
-        "Choice of law",
+        "Rule 12(b)(6)",
         [
-          "conflicts of law",
-          "conflict of laws"
+          "12(b)(6)",
+          "12b6",
+          "rule 12(b)(6)",
+          "rule 12b6",
+          "frcp 12(b)(6)",
+          "failure to state a claim",
+          "failure to state a claim",
+          "12b6",
+          "motion to dismiss"
         ],
         "common",
-        20,
-        "Choice of law decides which jurisdiction's law governs an issue."
+        16,
+        "Rule 12(b)(6) is failure to state a claim."
       ],
       [
-        "Renvoi",
-        [],
-        "uncommon",
-        52,
-        "Renvoi asks whether a reference to foreign law includes that jurisdiction's choice-of-law rules."
-      ],
-      [
-        "Public policy",
+        "Rule 12(c)",
         [
-          "public policy exception"
-        ],
-        "uncommon",
-        48,
-        "A court may refuse to apply foreign law that violates a strong public policy of the forum."
-      ],
-      [
-        "Lex loci delicti",
-        [],
-        "uncommon",
-        50,
-        "Lex loci delicti looks to the law of the place of the wrong."
-      ],
-      [
-        "Lex fori",
-        [],
-        "rare",
-        82,
-        "Lex fori is the law of the forum."
-      ],
-      [
-        "Depecage",
-        [
-          "dépeçage"
-        ],
-        "rare",
-        88,
-        "Depecage applies different laws to different issues in the same case."
-      ],
-      [
-        "Most significant relationship",
-        [
-          "significant relationship"
-        ],
-        "rare",
-        84,
-        "The most-significant-relationship approach weighs contacts to choose the governing law."
-      ],
-      [
-        "Renvoi rejection",
-        [
-          "article 3517"
-        ],
-        "ultra",
-        112,
-        "Louisiana generally excludes a foreign state's choice-of-law rules when it refers to that state's law."
-      ],
-      [
-        "Characterization",
-        [
-          "classification"
-        ],
-        "ultra",
-        110,
-        "Characterization decides the legal category of an issue before choosing the governing law."
-      ],
-      [
-        "Forum",
-        [
-          "forum state"
-        ],
-        "common",
-        22,
-        "The forum is the place where the case is heard."
-      ],
-      [
-        "Lex situs",
-        [
-          "situs"
+          "12(c)",
+          "12c",
+          "rule 12(c)",
+          "rule 12c",
+          "frcp 12(c)",
+          "judgment on the pleadings",
+          "judgment on the pleadings",
+          "12c"
         ],
         "uncommon",
         46,
-        "Lex situs looks to the law of the place where property is located."
+        "Rule 12(c) is judgment on the pleadings."
       ],
       [
-        "Party autonomy",
+        "Rule 56",
         [
-          "choice of law clause"
+          "56",
+          "56",
+          "rule 56",
+          "rule 56",
+          "frcp 56",
+          "summary judgment",
+          "summary judgment",
+          "sj",
+          "msj"
         ],
-        "rare",
-        86,
-        "Party autonomy lets parties choose the law governing their contract, within limits."
+        "common",
+        16,
+        "Rule 56 is summary judgment."
       ],
       [
-        "Ordre public",
+        "Rule 41",
         [
-          "ordre public international"
+          "41",
+          "41",
+          "rule 41",
+          "rule 41",
+          "frcp 41",
+          "dismissal of actions",
+          "dismissal",
+          "voluntary dismissal"
         ],
-        "ultra",
-        118,
-        "Ordre public is the civilian public-policy limit on applying foreign law."
+        "common",
+        20,
+        "Rule 41 is dismissal of actions."
       ],
       [
-        "Interest analysis",
+        "Rule 41(a)",
         [
-          "governmental interest"
+          "41(a)",
+          "41a",
+          "rule 41(a)",
+          "rule 41a",
+          "frcp 41(a)",
+          "voluntary dismissal",
+          "voluntary dismissal",
+          "41a"
         ],
         "uncommon",
-        54,
-        "Interest analysis chooses law by asking which state has a policy interest in the issue."
+        48,
+        "Rule 41(a) is voluntary dismissal."
       ],
       [
-        "Full faith and credit",
-        [],
+        "Rule 41(b)",
+        [
+          "41(b)",
+          "41b",
+          "rule 41(b)",
+          "rule 41b",
+          "frcp 41(b)",
+          "involuntary dismissal",
+          "involuntary dismissal",
+          "41b"
+        ],
+        "uncommon",
+        50,
+        "Rule 41(b) is involuntary dismissal."
+      ],
+      [
+        "Rule 55",
+        [
+          "55",
+          "55",
+          "rule 55",
+          "rule 55",
+          "frcp 55",
+          "default judgment",
+          "default",
+          "default judgment"
+        ],
+        "common",
+        22,
+        "Rule 55 is default judgment."
+      ],
+      [
+        "Rule 55(a)",
+        [
+          "55(a)",
+          "55a",
+          "rule 55(a)",
+          "rule 55a",
+          "frcp 55(a)",
+          "entry of default",
+          "entry of default"
+        ],
+        "uncommon",
+        52,
+        "Rule 55(a) is entry of default."
+      ],
+      [
+        "Rule 12(b)(1)",
+        [
+          "12(b)(1)",
+          "12b1",
+          "rule 12(b)(1)",
+          "rule 12b1",
+          "frcp 12(b)(1)",
+          "lack of subject-matter jurisdiction",
+          "lack of subject matter jurisdiction",
+          "12b1"
+        ],
+        "uncommon",
+        46,
+        "Rule 12(b)(1) is lack of subject-matter jurisdiction."
+      ],
+      [
+        "Rule 68",
+        [
+          "68",
+          "68",
+          "rule 68",
+          "rule 68",
+          "frcp 68",
+          "offer of judgment",
+          "offer of judgment"
+        ],
+        "rare",
+        78,
+        "Rule 68 is offer of judgment."
+      ],
+      [
+        "Rule 56(a)",
+        [
+          "56(a)",
+          "56a",
+          "rule 56(a)",
+          "rule 56a",
+          "frcp 56(a)",
+          "summary judgment standard",
+          "no genuine dispute"
+        ],
+        "uncommon",
+        50,
+        "Rule 56(a) is summary judgment standard."
+      ],
+      [
+        "Rule 50",
+        [
+          "50",
+          "50",
+          "rule 50",
+          "rule 50",
+          "frcp 50",
+          "judgment as a matter of law",
+          "jmol",
+          "directed verdict"
+        ],
         "rare",
         80,
-        "Full faith and credit requires states to respect sister-state judgments."
+        "Rule 50 is judgment as a matter of law."
+      ],
+      [
+        "Rule 12(b)",
+        [
+          "12(b)",
+          "12b",
+          "rule 12(b)",
+          "rule 12b",
+          "frcp 12(b)",
+          "motion to dismiss",
+          "motion to dismiss",
+          "12b"
+        ],
+        "common",
+        18,
+        "Rule 12(b) is motion to dismiss."
+      ],
+      [
+        "Rule 37(b)",
+        [
+          "37(b)",
+          "37b",
+          "rule 37(b)",
+          "rule 37b",
+          "frcp 37(b)",
+          "dismissal as a discovery sanction",
+          "discovery dismissal"
+        ],
+        "rare",
+        84,
+        "Rule 37(b) is dismissal as a discovery sanction."
+      ],
+      [
+        "Rule 16",
+        [
+          "16",
+          "16",
+          "rule 16",
+          "rule 16",
+          "frcp 16",
+          "pretrial conference",
+          "pretrial order"
+        ],
+        "ultra",
+        108,
+        "Rule 16 is pretrial conference."
+      ],
+      [
+        "Rule 4(m)",
+        [
+          "4(m)",
+          "4m",
+          "rule 4(m)",
+          "rule 4m",
+          "frcp 4(m)",
+          "dismissal for failure to serve",
+          "failure to serve"
+        ],
+        "ultra",
+        110,
+        "Rule 4(m) is dismissal for failure to serve."
+      ],
+      [
+        "Rule 41(d)",
+        [
+          "41(d)",
+          "41d",
+          "rule 41(d)",
+          "rule 41d",
+          "frcp 41(d)",
+          "costs of a previously dismissed action"
+        ],
+        "ultra",
+        112,
+        "Rule 41(d) is costs of a previously dismissed action."
       ]
     ]
   },
   {
     "id": "p35",
     "jurisdiction": "common",
-    "prompt": "Name a property servitude, taking, or land-use limit.",
+    "prompt": "Name a famous Property case",
     "answers": [
       [
-        "Easement",
+        "Pierson v. Post",
         [
-          "easements"
+          "pierson",
+          "pierson v post",
+          "fox case"
         ],
         "common",
-        18,
-        "An easement is a nonpossessory right to use another's land."
+        16,
+        "Pierson v. Post is the fox case on first possession."
       ],
       [
-        "Eminent domain",
+        "Johnson v. M'Intosh",
         [
-          "condemnation"
+          "johnson v mcintosh",
+          "johnson v mintosh",
+          "johnson"
         ],
         "common",
         20,
-        "Eminent domain is the government's power to take private property for public use."
+        "Johnson v. M'Intosh addresses discovery and title to land."
       ],
       [
-        "Easement appurtenant",
+        "Armory v. Delamirie",
         [
-          "appurtenant easement"
+          "armory",
+          "armory v delamirie",
+          "chimney sweep"
         ],
         "uncommon",
         46,
-        "An easement appurtenant benefits a dominant parcel."
+        "Armory holds a finder has rights against all but the true owner."
       ],
       [
-        "Easement in gross",
-        [],
-        "uncommon",
-        48,
-        "An easement in gross benefits a person rather than a dominant parcel."
-      ],
-      [
-        "License",
-        [],
-        "uncommon",
-        44,
-        "A license is a revocable permission to use land."
-      ],
-      [
-        "Covenant",
+        "Moore v. Regents of the University of California",
         [
-          "real covenant",
-          "restrictive covenant"
+          "moore",
+          "moore v regents"
         ],
         "uncommon",
         50,
-        "A covenant is a promise about land use that may run with the land."
+        "Moore addresses ownership of excised cells."
       ],
       [
-        "Profit a prendre",
+        "Kelo v. City of New London",
         [
-          "profit à prendre",
-          "profit"
+          "kelo",
+          "kelo v new london"
         ],
-        "rare",
-        86,
-        "A profit à prendre is the right to enter land and take resources such as timber or minerals."
+        "common",
+        18,
+        "Kelo treats economic development as a public use."
       ],
       [
-        "Prescriptive easement",
-        [],
-        "rare",
-        82,
-        "A prescriptive easement is acquired by adverse use for the statutory period."
-      ],
-      [
-        "Easement by necessity",
+        "Penn Central Transportation Co. v. New York City",
         [
-          "necessity"
-        ],
-        "rare",
-        84,
-        "An easement by necessity arises when a parcel would otherwise be landlocked."
-      ],
-      [
-        "Implied easement from prior use",
-        [
-          "quasi easement"
-        ],
-        "ultra",
-        112,
-        "An implied easement may arise from a use that existed before a parcel was divided."
-      ],
-      [
-        "Negative easement",
-        [],
-        "ultra",
-        110,
-        "A negative easement restricts what the servient owner may do, such as blocking light."
-      ],
-      [
-        "Zoning",
-        [
-          "zoning ordinance"
+          "penn central",
+          "penn central v new york"
         ],
         "common",
         22,
-        "Zoning regulates land uses within districts."
+        "Penn Central sets the regulatory-takings balancing test."
       ],
       [
-        "Nuisance",
+        "Lucas v. South Carolina Coastal Council",
         [
-          "private nuisance",
-          "public nuisance"
+          "lucas",
+          "lucas v south carolina"
+        ],
+        "uncommon",
+        48,
+        "Lucas finds a taking when regulation wipes out all economic use."
+      ],
+      [
+        "Pennsylvania Coal Co. v. Mahon",
+        [
+          "pennsylvania coal",
+          "mahon",
+          "penn coal"
         ],
         "uncommon",
         52,
-        "Nuisance is a substantial and unreasonable interference with use and enjoyment of land."
+        "Pennsylvania Coal says regulation can go too far and become a taking."
       ],
       [
-        "Regulatory taking",
+        "Village of Euclid v. Ambler Realty Co.",
         [
-          "inverse condemnation"
+          "euclid",
+          "village of euclid"
+        ],
+        "uncommon",
+        46,
+        "Euclid upholds zoning."
+      ],
+      [
+        "Shelley v. Kraemer",
+        [
+          "shelley",
+          "shelley v kraemer"
+        ],
+        "uncommon",
+        50,
+        "Shelley bars judicial enforcement of racial covenants."
+      ],
+      [
+        "State v. Shack",
+        [
+          "shack",
+          "state v shack"
         ],
         "rare",
-        88,
-        "A regulatory taking occurs when regulation goes so far that it is treated as a taking."
+        78,
+        "State v. Shack limits a farmer's right to exclude visitors aiding workers."
       ],
       [
-        "Lateral support",
-        [],
-        "ultra",
-        115,
-        "Lateral support is the right to have land supported by neighboring land."
+        "Jacque v. Steenberg Homes",
+        [
+          "jacque",
+          "jacque v steenberg"
+        ],
+        "rare",
+        80,
+        "Jacque awards punitive damages for intentional trespass."
       ],
       [
-        "Subjacent support",
-        [],
+        "Hannah v. Peel",
+        [
+          "hannah",
+          "hannah v peel"
+        ],
+        "rare",
+        82,
+        "Hannah awards a found brooch to the finder."
+      ],
+      [
+        "White v. Brown",
+        [
+          "white v brown",
+          "white"
+        ],
+        "rare",
+        84,
+        "White v. Brown construes an ambiguous devise as a fee simple."
+      ],
+      [
+        "Boomer v. Atlantic Cement Co.",
+        [
+          "boomer",
+          "boomer v atlantic cement"
+        ],
+        "uncommon",
+        55,
+        "Boomer awards damages instead of enjoining a nuisance."
+      ],
+      [
+        "Spur Industries v. Del E. Webb",
+        [
+          "spur",
+          "spur industries",
+          "spur v del webb"
+        ],
+        "rare",
+        86,
+        "Spur uses a compensated injunction for a nuisance."
+      ],
+      [
+        "Nollan v. California Coastal Commission",
+        [
+          "nollan",
+          "nollan v california coastal"
+        ],
         "ultra",
-        118,
-        "Subjacent support is the right to have the land supported by the ground beneath it."
+        108,
+        "Nollan requires an essential nexus for an exaction."
+      ],
+      [
+        "Dolan v. City of Tigard",
+        [
+          "dolan",
+          "dolan v tigard"
+        ],
+        "ultra",
+        110,
+        "Dolan requires rough proportionality for an exaction."
+      ],
+      [
+        "Cedar Point Nursery v. Hassid",
+        [
+          "cedar point",
+          "cedar point nursery"
+        ],
+        "ultra",
+        112,
+        "Cedar Point treats a right of access as a per se taking."
       ]
     ]
   },
   {
     "id": "p36",
     "jurisdiction": "mixed",
-    "prompt": "Name a trust, succession, or estate-planning device.",
+    "prompt": "Name a famous Criminal Procedure case",
     "answers": [
       [
-        "Will",
+        "Miranda v. Arizona",
         [
-          "testament"
+          "miranda",
+          "miranda v arizona"
+        ],
+        "common",
+        16,
+        "Miranda requires warnings before custodial interrogation."
+      ],
+      [
+        "Mapp v. Ohio",
+        [
+          "mapp",
+          "mapp v ohio",
+          "exclusionary rule"
         ],
         "common",
         18,
-        "A will or testament disposes of property at death."
+        "Mapp applies the exclusionary rule to the states."
       ],
       [
-        "Trust",
+        "Terry v. Ohio",
         [
-          "trusts"
+          "terry",
+          "terry stop",
+          "terry v ohio"
+        ],
+        "common",
+        18,
+        "Terry allows a stop and frisk on reasonable suspicion."
+      ],
+      [
+        "Gideon v. Wainwright",
+        [
+          "gideon",
+          "gideon v wainwright"
         ],
         "common",
         20,
-        "A trust separates legal title in the trustee from beneficial enjoyment by the beneficiary."
+        "Gideon guarantees counsel."
       ],
       [
-        "Trustee",
-        [],
-        "uncommon",
-        44,
-        "The trustee holds and administers trust property for the beneficiary."
-      ],
-      [
-        "Beneficiary",
-        [],
+        "Katz v. United States",
+        [
+          "katz",
+          "katz v united states"
+        ],
         "uncommon",
         46,
-        "The beneficiary is the person for whom trust property is held."
+        "Katz protects reasonable expectations of privacy."
       ],
       [
-        "Settlor",
+        "Chimel v. California",
         [
-          "grantor",
-          "trustor"
-        ],
-        "uncommon",
-        48,
-        "The settlor creates the trust."
-      ],
-      [
-        "Spendthrift trust",
-        [
-          "spendthrift"
-        ],
-        "rare",
-        84,
-        "A spendthrift trust restrains the beneficiary from transferring his interest."
-      ],
-      [
-        "Charitable trust",
-        [],
-        "rare",
-        82,
-        "A charitable trust is created for a charitable purpose."
-      ],
-      [
-        "Revocable trust",
-        [
-          "living trust",
-          "inter vivos trust"
-        ],
-        "rare",
-        80,
-        "A revocable trust can be changed or revoked by the settlor during life."
-      ],
-      [
-        "Cy pres",
-        [],
-        "ultra",
-        115,
-        "Cy pres reforms a charitable trust when its original purpose cannot be carried out."
-      ],
-      [
-        "Totten trust",
-        [],
-        "ultra",
-        120,
-        "A Totten trust is a bank account held in trust for another, revocable during the depositor's life."
-      ],
-      [
-        "Heir",
-        [
-          "heirs"
-        ],
-        "common",
-        22,
-        "An heir succeeds to property by intestacy or by designation."
-      ],
-      [
-        "Legatee",
-        [
-          "legatees"
+          "chimel",
+          "chimel v california"
         ],
         "uncommon",
         50,
-        "A legatee receives a legacy under a testament."
+        "Chimel limits search incident to arrest."
       ],
       [
-        "Executor",
+        "Weeks v. United States",
         [
-          "succession representative"
+          "weeks",
+          "weeks v united states"
+        ],
+        "uncommon",
+        48,
+        "Weeks created the federal exclusionary rule."
+      ],
+      [
+        "Wolf v. Colorado",
+        [
+          "wolf",
+          "wolf v colorado"
+        ],
+        "rare",
+        78,
+        "Wolf applied the Fourth Amendment to the states before Mapp."
+      ],
+      [
+        "Illinois v. Gates",
+        [
+          "gates",
+          "illinois v gates"
         ],
         "uncommon",
         52,
-        "An executor or succession representative administers the estate."
+        "Gates uses totality of the circumstances for probable cause."
       ],
       [
-        "Usufruct",
-        [],
-        "rare",
-        86,
-        "A usufruct is often used in Louisiana estate planning to give a spouse use and fruits."
-      ],
-      [
-        "Substitution",
+        "Payton v. New York",
         [
-          "prohibited substitution"
+          "payton",
+          "payton v new york"
+        ],
+        "uncommon",
+        50,
+        "Payton requires a warrant to arrest in the home."
+      ],
+      [
+        "Whren v. United States",
+        [
+          "whren",
+          "whren v united states"
+        ],
+        "rare",
+        80,
+        "Whren holds a pretextual traffic stop can still be reasonable."
+      ],
+      [
+        "Arizona v. Gant",
+        [
+          "gant",
+          "arizona v gant"
+        ],
+        "rare",
+        82,
+        "Gant limits vehicle searches incident to arrest."
+      ],
+      [
+        "Riley v. California",
+        [
+          "riley",
+          "riley v california"
+        ],
+        "rare",
+        84,
+        "Riley requires a warrant for a cell-phone search incident to arrest."
+      ],
+      [
+        "Maryland v. King",
+        [
+          "maryland v king",
+          "king"
         ],
         "ultra",
-        112,
-        "Louisiana restricts substitutions that require one person to preserve property for another."
+        108,
+        "King upholds DNA swabs after arrest."
       ],
       [
-        "Pour-over will",
+        "Berghuis v. Thompkins",
         [
-          "pour over will"
+          "berghuis",
+          "thompkins",
+          "berghuis v thompkins"
+        ],
+        "rare",
+        86,
+        "Berghuis requires a suspect to invoke Miranda clearly."
+      ],
+      [
+        "Salinas v. Texas",
+        [
+          "salinas",
+          "salinas v texas"
         ],
         "ultra",
         110,
-        "A pour-over will leaves probate assets to a trust."
+        "Salinas addresses silence before custody."
+      ],
+      [
+        "Spinelli v. United States",
+        [
+          "spinelli",
+          "spinelli v united states"
+        ],
+        "ultra",
+        112,
+        "Spinelli is the older two-pronged informant test."
+      ],
+      [
+        "Carroll v. United States",
+        [
+          "carroll",
+          "carroll doctrine",
+          "carroll v united states"
+        ],
+        "uncommon",
+        55,
+        "Carroll allows a warrantless vehicle search with probable cause."
       ]
     ]
   },
@@ -5666,6 +8158,45 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "rare",
         88,
         "Loper Bright overruled Chevron deference."
+      ],
+      [
+        "Ploof v. Putnam",
+        [
+          "ploof",
+          "ploof v putnam"
+        ],
+        "ultra",
+        108,
+        "Ploof excuses trespass committed out of necessity."
+      ],
+      [
+        "Vincent v. Lake Erie Transportation Co.",
+        [
+          "vincent",
+          "vincent v lake erie"
+        ],
+        "ultra",
+        110,
+        "Vincent requires payment for damage caused by private necessity."
+      ],
+      [
+        "Martin v. Herzog",
+        [
+          "martin v herzog"
+        ],
+        "ultra",
+        112,
+        "Martin treats an unexcused statutory violation as negligence."
+      ],
+      [
+        "Henningsen v. Bloomfield Motors",
+        [
+          "henningsen",
+          "henningsen v bloomfield"
+        ],
+        "rare",
+        86,
+        "Henningsen rejects a warranty disclaimer in a standard auto sale."
       ]
     ]
   },
@@ -5901,6 +8432,46 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "common",
         24,
         "Cause is the Louisiana counterpart of consideration."
+      ],
+      [
+        "Knockout rule",
+        [
+          "knockout rule",
+          "knock out rule"
+        ],
+        "ultra",
+        108,
+        "The knockout rule drops conflicting terms in a battle of the forms."
+      ],
+      [
+        "Last shot rule",
+        [
+          "last shot",
+          "last shot rule"
+        ],
+        "ultra",
+        110,
+        "The last shot rule gives effect to the last form sent before performance."
+      ],
+      [
+        "Illusory promise",
+        [
+          "illusory promise",
+          "illusory"
+        ],
+        "ultra",
+        112,
+        "An illusory promise does not bind the promisor and is not consideration."
+      ],
+      [
+        "Mutuality of obligation",
+        [
+          "mutuality",
+          "mutuality of obligation"
+        ],
+        "rare",
+        86,
+        "Mutuality of obligation means both parties are bound."
       ]
     ]
   },
@@ -6086,6 +8657,66 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "ultra",
         112,
         "La. R.S. 3:2731 is a Louisiana statute concerning dogs."
+      ],
+      [
+        "La. C.C. Art. 3412",
+        [
+          "3412",
+          "art 3412",
+          "article 3412",
+          "cc 3412",
+          "la cc 3412",
+          "occupancy of wild animals",
+          "wild animal occupancy"
+        ],
+        "rare",
+        84,
+        "La. C.C. Art. 3412 is occupancy of wild animals."
+      ],
+      [
+        "La. C.C. Art. 3414",
+        [
+          "3414",
+          "art 3414",
+          "article 3414",
+          "cc 3414",
+          "la cc 3414",
+          "loss of ownership of a wild animal",
+          "escaped wild animal"
+        ],
+        "ultra",
+        108,
+        "La. C.C. Art. 3414 is loss of ownership of a wild animal."
+      ],
+      [
+        "La. C.C. Art. 2316",
+        [
+          "2316",
+          "art 2316",
+          "article 2316",
+          "cc 2316",
+          "la cc 2316",
+          "negligence",
+          "negligence"
+        ],
+        "common",
+        22,
+        "La. C.C. Art. 2316 is negligence."
+      ],
+      [
+        "La. C.C. Art. 2320",
+        [
+          "2320",
+          "art 2320",
+          "article 2320",
+          "cc 2320",
+          "la cc 2320",
+          "liability for acts of others",
+          "vicarious liability"
+        ],
+        "uncommon",
+        52,
+        "La. C.C. Art. 2320 is liability for acts of others."
       ]
     ]
   },
@@ -6205,6 +8836,150 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "rare",
         88,
         "28 U.S.C. \u00a7 1367 grants supplemental jurisdiction over claims that share a common nucleus of operative fact."
+      ],
+      [
+        "Rule 19",
+        [
+          "19",
+          "19",
+          "rule 19",
+          "rule 19",
+          "frcp 19",
+          "required joinder of parties",
+          "required joinder",
+          "necessary party",
+          "indispensable party"
+        ],
+        "uncommon",
+        50,
+        "Rule 19 is required joinder of parties."
+      ],
+      [
+        "Rule 21",
+        [
+          "21",
+          "21",
+          "rule 21",
+          "rule 21",
+          "frcp 21",
+          "misjoinder",
+          "misjoinder",
+          "nonjoinder"
+        ],
+        "rare",
+        80,
+        "Rule 21 is misjoinder."
+      ],
+      [
+        "Rule 24",
+        [
+          "24",
+          "24",
+          "rule 24",
+          "rule 24",
+          "frcp 24",
+          "intervention",
+          "intervention",
+          "intervene"
+        ],
+        "uncommon",
+        52,
+        "Rule 24 is intervention."
+      ],
+      [
+        "Rule 42",
+        [
+          "42",
+          "42",
+          "rule 42",
+          "rule 42",
+          "frcp 42",
+          "consolidation",
+          "consolidation",
+          "separate trials"
+        ],
+        "rare",
+        84,
+        "Rule 42 is consolidation."
+      ],
+      [
+        "Rule 20(a)",
+        [
+          "20(a)",
+          "20a",
+          "rule 20(a)",
+          "rule 20a",
+          "frcp 20(a)",
+          "permissive joinder of parties",
+          "permissive joinder of parties"
+        ],
+        "common",
+        22,
+        "Rule 20(a) is permissive joinder of parties."
+      ],
+      [
+        "Rule 13(b)",
+        [
+          "13(b)",
+          "13b",
+          "rule 13(b)",
+          "rule 13b",
+          "frcp 13(b)",
+          "permissive counterclaim",
+          "permissive counterclaim",
+          "13b"
+        ],
+        "ultra",
+        108,
+        "Rule 13(b) is permissive counterclaim."
+      ],
+      [
+        "Rule 14(a)",
+        [
+          "14(a)",
+          "14a",
+          "rule 14(a)",
+          "rule 14a",
+          "frcp 14(a)",
+          "third-party practice",
+          "third party practice",
+          "impleader"
+        ],
+        "uncommon",
+        48,
+        "Rule 14(a) is third-party practice."
+      ],
+      [
+        "Rule 23",
+        [
+          "23",
+          "23",
+          "rule 23",
+          "rule 23",
+          "frcp 23",
+          "class actions",
+          "class action",
+          "class actions"
+        ],
+        "ultra",
+        110,
+        "Rule 23 is class actions."
+      ],
+      [
+        "Rule 15(a)",
+        [
+          "15(a)",
+          "15a",
+          "rule 15(a)",
+          "rule 15a",
+          "frcp 15(a)",
+          "amending pleadings",
+          "amendment",
+          "leave to amend"
+        ],
+        "ultra",
+        112,
+        "Rule 15(a) is amending pleadings."
       ]
     ]
   }
