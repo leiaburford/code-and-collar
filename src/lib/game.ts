@@ -1,6 +1,6 @@
 import { PROMPT_BY_ID, RARITY_LABEL, RARITY_RANK, type RarityTier } from "@/data/prompts";
 import { sql } from "@/lib/db";
-import { dailyPromptIds, isKnownPrompt, publicPrompt, type PublicPrompt } from "@/lib/daily";
+import { dailyPromptIds, featuredPromptIds, isKnownPrompt, publicPrompt, type PublicPrompt } from "@/lib/daily";
 import { newId, type PlayerRow } from "@/lib/auth";
 import { collarForScore, JURISDICTION_LABEL } from "@/lib/collars";
 import { matchAnswer } from "@/lib/match";
@@ -122,9 +122,37 @@ async function finalizePlayerCompletion(
 
 async function resetLegacyRun(run: RunRow): Promise<RunRow> {
   const ids = parseJson<string[]>(run.question_ids, []);
-  if (ids.length === 9 && ids.every((id) => isKnownPrompt(id))) return run;
+  const featured = featuredPromptIds(run.play_date);
+  const legacy = ids.length !== 9 || ids.some((id) => !isKnownPrompt(id));
+  const missingFeatured = featured.some((id) => !ids.includes(id));
+  if (!legacy && !missingFeatured) return run;
   if (run.status === "completed") return run;
-  const nextIds = dailyPromptIds(run.play_date);
+  const answers = parseJson<AnswerRecord[]>(run.answers, []);
+  let nextIds = dailyPromptIds(run.play_date);
+  if (!legacy && missingFeatured && answers.length > 0) {
+    const answeredIds = ids.slice(0, answers.length);
+    const later = ids.slice(answers.length);
+    const missing = featured.filter((id) => !ids.includes(id));
+    const updatedLater = [...later];
+    let mi = 0;
+    for (let i = 0; i < updatedLater.length && mi < missing.length; i += 1) {
+      if (!featured.includes(updatedLater[i])) {
+        updatedLater[i] = missing[mi];
+        mi += 1;
+      }
+    }
+    nextIds = [...answeredIds, ...updatedLater];
+  }
+  if (!legacy && answers.length > 0) {
+    const updated = await sql<RunRow>(
+      `update daily_runs
+          set question_ids = $1
+        where id = $2
+        returning *`,
+      [JSON.stringify(nextIds), run.id],
+    );
+    return updated[0] ?? run;
+  }
   const updated = await sql<RunRow>(
     `update daily_runs
         set question_ids = $1,

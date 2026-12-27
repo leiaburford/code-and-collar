@@ -127,6 +127,7 @@ type Candidate = {
   compact: string;
   joined: string;
   isTerm: boolean;
+  rawJoined: string;
 };
 
 function candidatesFor(answer: AcceptedAnswer): Candidate[] {
@@ -140,6 +141,7 @@ function candidatesFor(answer: AcceptedAnswer): Candidate[] {
       compact: compact(core),
       joined: core.join(" "),
       isTerm: index === 0,
+      rawJoined: tokens.join(" "),
     };
   });
 }
@@ -166,7 +168,11 @@ export function matchAnswer(prompt: Prompt, typed: string): AcceptedAnswer | nul
     if (candidate.joined === inputJoined || candidate.compact === inputCompact) exact.push(candidate);
   }
   if (exact.length > 0) {
+    const inputRaw = inputTokens.join(" ");
     return exact.sort((a, b) => {
+      const aRaw = a.rawJoined === inputRaw || a.rawJoined.replace(/ /g, "") === inputTokens.join("");
+      const bRaw = b.rawJoined === inputRaw || b.rawJoined.replace(/ /g, "") === inputTokens.join("");
+      if (aRaw !== bRaw) return aRaw ? -1 : 1;
       if (a.isTerm !== b.isTerm) return a.isTerm ? -1 : 1;
       if (better(a.answer, b.answer, a.meaningful.length, b.meaningful.length)) return -1;
       if (better(b.answer, a.answer, b.meaningful.length, a.meaningful.length)) return 1;

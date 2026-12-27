@@ -5325,6 +5325,888 @@ const RAW: { id: string; jurisdiction: Jurisdiction; prompt: string; answers: Ra
         "A pour-over will leaves probate assets to a trust."
       ]
     ]
+  },
+  {
+    "id": "p37",
+    "jurisdiction": "common",
+    "prompt": "Name a case most 1L's know",
+    "answers": [
+      [
+        "Palsgraf v. Long Island Railroad",
+        [
+          "palsgraf",
+          "palsgraf v long island railroad",
+          "palsgraf case",
+          "palsgraf railroad"
+        ],
+        "common",
+        18,
+        "Palsgraf is the classic 1L case on foreseeability and the duty owed to an unforeseeable plaintiff."
+      ],
+      [
+        "Hadley v. Baxendale",
+        [
+          "hadley",
+          "hadley v baxendale",
+          "hadley baxendale"
+        ],
+        "common",
+        18,
+        "Hadley v. Baxendale limits contract damages to losses that were foreseeable when the contract was made."
+      ],
+      [
+        "Hawkins v. McGee",
+        [
+          "hawkins",
+          "hawkins v mcgee",
+          "hairy hand",
+          "hairy hand case",
+          "the hairy hand"
+        ],
+        "common",
+        20,
+        "Hawkins v. McGee, the hairy hand case, measures expectation damages from a doctor's promise."
+      ],
+      [
+        "Marbury v. Madison",
+        [
+          "marbury",
+          "marbury v madison",
+          "marbury madison"
+        ],
+        "common",
+        16,
+        "Marbury v. Madison established judicial review."
+      ],
+      [
+        "Pennoyer v. Neff",
+        [
+          "pennoyer",
+          "pennoyer v neff",
+          "pennoyer neff"
+        ],
+        "common",
+        22,
+        "Pennoyer v. Neff tied personal jurisdiction to territorial power over the defendant."
+      ],
+      [
+        "International Shoe Co. v. Washington",
+        [
+          "international shoe",
+          "intl shoe",
+          "int'l shoe",
+          "int l shoe",
+          "international shoe co v washington"
+        ],
+        "common",
+        18,
+        "International Shoe requires minimum contacts for personal jurisdiction."
+      ],
+      [
+        "Erie Railroad Co. v. Tompkins",
+        [
+          "erie",
+          "erie railroad",
+          "erie doctrine",
+          "erie railroad co v tompkins",
+          "erie v tompkins"
+        ],
+        "common",
+        18,
+        "Erie requires federal courts sitting in diversity to apply state substantive law."
+      ],
+      [
+        "Pierson v. Post",
+        [
+          "pierson",
+          "pierson v post",
+          "pierson post",
+          "fox case"
+        ],
+        "uncommon",
+        45,
+        "Pierson v. Post is the classic 1L property case on first possession of a wild animal."
+      ],
+      [
+        "Lucy v. Zehmer",
+        [
+          "lucy",
+          "lucy v zehmer",
+          "lucy zehmer"
+        ],
+        "uncommon",
+        42,
+        "Lucy v. Zehmer applies the objective theory of assent to a contract written on a napkin."
+      ],
+      [
+        "Carlill v. Carbolic Smoke Ball Co.",
+        [
+          "carlill",
+          "carlill v carbolic smoke ball",
+          "carbolic smoke ball",
+          "smoke ball",
+          "smoke ball case"
+        ],
+        "uncommon",
+        48,
+        "Carlill v. Carbolic Smoke Ball Co. treats an advertisement as an offer for a unilateral contract."
+      ],
+      [
+        "Garratt v. Dailey",
+        [
+          "garratt",
+          "garratt v dailey",
+          "garrett v dailey",
+          "garratt dailey"
+        ],
+        "uncommon",
+        50,
+        "Garratt v. Dailey holds that intent for battery includes substantial certainty."
+      ],
+      [
+        "Vosburg v. Putney",
+        [
+          "vosburg",
+          "vosburg v putney",
+          "vosburg putney"
+        ],
+        "uncommon",
+        52,
+        "Vosburg v. Putney applies the eggshell plaintiff rule after a schoolyard kick."
+      ],
+      [
+        "Raffles v. Wichelhaus",
+        [
+          "raffles",
+          "raffles v wichelhaus",
+          "peerless",
+          "peerless case",
+          "raffles wichelhaus"
+        ],
+        "uncommon",
+        50,
+        "Raffles v. Wichelhaus is the Peerless case on mutual misunderstanding."
+      ],
+      [
+        "Frigaliment Importing Co. v. B.N.S. International Sales Corp.",
+        [
+          "frigaliment",
+          "frigaliment importing",
+          "chicken case",
+          "chicken",
+          "what is chicken"
+        ],
+        "rare",
+        82,
+        "Frigaliment is the chicken case on interpreting a disputed contract term."
+      ],
+      [
+        "Katko v. Briney",
+        [
+          "katko",
+          "katko v briney",
+          "spring gun",
+          "spring gun case"
+        ],
+        "uncommon",
+        55,
+        "Katko v. Briney limits deadly force used to protect property."
+      ],
+      [
+        "Summers v. Tice",
+        [
+          "summers",
+          "summers v tice",
+          "summers tice"
+        ],
+        "uncommon",
+        52,
+        "Summers v. Tice shifts the burden when two defendants acted negligently and the plaintiff cannot tell which one caused the harm."
+      ],
+      [
+        "MacPherson v. Buick Motor Co.",
+        [
+          "macpherson",
+          "macpherson v buick",
+          "macpherson buick",
+          "mcpherson"
+        ],
+        "uncommon",
+        48,
+        "MacPherson v. Buick removed privity as a bar to a negligence claim against a manufacturer."
+      ],
+      [
+        "Hamer v. Sidway",
+        [
+          "hamer",
+          "hamer v sidway",
+          "hamer sidway"
+        ],
+        "common",
+        22,
+        "Hamer v. Sidway treats forbearance from a legal right as consideration."
+      ],
+      [
+        "Sherwood v. Walker",
+        [
+          "sherwood",
+          "sherwood v walker",
+          "rose of aberlone",
+          "barren cow"
+        ],
+        "uncommon",
+        55,
+        "Sherwood v. Walker is the barren cow case on mutual mistake."
+      ],
+      [
+        "Penn Central Transportation Co. v. New York City",
+        [
+          "penn central",
+          "penn central transportation co v new york city"
+        ],
+        "rare",
+        78,
+        "Penn Central sets the balancing test for regulatory takings."
+      ],
+      [
+        "Kelo v. City of New London",
+        [
+          "kelo",
+          "kelo v city of new london",
+          "kelo v new london"
+        ],
+        "uncommon",
+        50,
+        "Kelo held that economic development can be a public use for eminent domain."
+      ],
+      [
+        "Miranda v. Arizona",
+        [
+          "miranda",
+          "miranda v arizona",
+          "miranda warning",
+          "miranda warnings"
+        ],
+        "common",
+        16,
+        "Miranda v. Arizona requires warnings before custodial interrogation."
+      ],
+      [
+        "Gideon v. Wainwright",
+        [
+          "gideon",
+          "gideon v wainwright"
+        ],
+        "common",
+        20,
+        "Gideon v. Wainwright guarantees counsel for an indigent felony defendant."
+      ],
+      [
+        "Roe v. Wade",
+        [
+          "roe",
+          "roe v wade"
+        ],
+        "common",
+        20,
+        "Roe v. Wade is a leading constitutional case taught in the first-year curriculum."
+      ],
+      [
+        "Brown v. Board of Education",
+        [
+          "brown",
+          "brown v board",
+          "brown v board of education",
+          "brown board"
+        ],
+        "common",
+        16,
+        "Brown v. Board of Education held that segregated public schools are unconstitutional."
+      ],
+      [
+        "McCulloch v. Maryland",
+        [
+          "mcculloch",
+          "mcculloch v maryland",
+          "mcculloch maryland"
+        ],
+        "common",
+        22,
+        "McCulloch v. Maryland confirmed implied federal powers and federal supremacy."
+      ],
+      [
+        "Gibbons v. Ogden",
+        [
+          "gibbons",
+          "gibbons v ogden",
+          "gibbons ogden"
+        ],
+        "uncommon",
+        46,
+        "Gibbons v. Ogden gave Congress broad power over interstate commerce."
+      ],
+      [
+        "Chevron U.S.A. Inc. v. Natural Resources Defense Council",
+        [
+          "chevron",
+          "chevron deference",
+          "chevron usa v nrdc"
+        ],
+        "uncommon",
+        48,
+        "Chevron set the former two-step test for deference to an agency's reading of a statute."
+      ],
+      [
+        "Loper Bright Enterprises v. Raimondo",
+        [
+          "loper bright",
+          "loper",
+          "loper bright enterprises v raimondo"
+        ],
+        "rare",
+        88,
+        "Loper Bright overruled Chevron deference."
+      ]
+    ]
+  },
+  {
+    "id": "p38",
+    "jurisdiction": "mixed",
+    "prompt": "Name a rule followed in contracts",
+    "answers": [
+      [
+        "Mailbox rule",
+        [
+          "mailbox",
+          "dispatch rule",
+          "postal rule"
+        ],
+        "common",
+        18,
+        "The mailbox rule treats an acceptance as effective when it is dispatched."
+      ],
+      [
+        "Mirror image rule",
+        [
+          "mirror image"
+        ],
+        "common",
+        20,
+        "The mirror image rule requires an acceptance to match the offer exactly."
+      ],
+      [
+        "Parol evidence rule",
+        [
+          "parol evidence",
+          "parol"
+        ],
+        "common",
+        18,
+        "The parol evidence rule limits outside evidence that contradicts a final written agreement."
+      ],
+      [
+        "Statute of frauds",
+        [
+          "sof",
+          "writing requirement"
+        ],
+        "common",
+        16,
+        "The statute of frauds requires certain contracts to be in writing."
+      ],
+      [
+        "Battle of the forms",
+        [
+          "ucc 2-207",
+          "ucc 2207",
+          "2-207",
+          "2207",
+          "2 207"
+        ],
+        "uncommon",
+        48,
+        "UCC 2-207, the battle of the forms, decides which terms control when writings conflict."
+      ],
+      [
+        "Preexisting duty rule",
+        [
+          "preexisting duty",
+          "pre-existing duty",
+          "pre existing duty"
+        ],
+        "uncommon",
+        46,
+        "The preexisting duty rule says doing what one is already bound to do is not new consideration."
+      ],
+      [
+        "Promissory estoppel",
+        [
+          "promissory",
+          "detrimental reliance"
+        ],
+        "common",
+        20,
+        "Promissory estoppel enforces a promise that induced reasonable detrimental reliance."
+      ],
+      [
+        "Perfect tender rule",
+        [
+          "perfect tender",
+          "ucc 2-601",
+          "2-601"
+        ],
+        "uncommon",
+        50,
+        "The perfect tender rule lets a buyer reject goods that fail to conform in any respect."
+      ],
+      [
+        "Mitigation of damages",
+        [
+          "mitigation",
+          "mitigate",
+          "duty to mitigate"
+        ],
+        "common",
+        22,
+        "Mitigation requires the injured party to take reasonable steps to limit losses."
+      ],
+      [
+        "Hadley foreseeability",
+        [
+          "hadley",
+          "foreseeability of damages",
+          "consequential damages rule"
+        ],
+        "uncommon",
+        52,
+        "Hadley foreseeability limits damages to losses contemplated when the contract was made."
+      ],
+      [
+        "Objective theory of assent",
+        [
+          "objective theory",
+          "objective assent",
+          "objective theory of contracts"
+        ],
+        "uncommon",
+        50,
+        "The objective theory judges assent by outward words and conduct, not secret intent."
+      ],
+      [
+        "Firm offer rule",
+        [
+          "firm offer",
+          "ucc 2-205",
+          "2-205",
+          "merchant firm offer"
+        ],
+        "uncommon",
+        55,
+        "UCC 2-205 makes a merchant's signed written offer irrevocable for a limited time without consideration."
+      ],
+      [
+        "Merchant's confirmatory memo",
+        [
+          "confirmatory memo",
+          "merchants confirmatory memo",
+          "merchant confirmatory memorandum",
+          "confirmatory memorandum"
+        ],
+        "rare",
+        80,
+        "A merchant's confirmatory memo can satisfy the statute of frauds between merchants."
+      ],
+      [
+        "Unilateral contract",
+        [
+          "unilateral"
+        ],
+        "common",
+        22,
+        "A unilateral contract is accepted by performance rather than by a promise."
+      ],
+      [
+        "Option contract",
+        [
+          "option"
+        ],
+        "uncommon",
+        42,
+        "An option contract keeps an offer open for a stated time."
+      ],
+      [
+        "Substantial performance",
+        [
+          "substantial performance doctrine"
+        ],
+        "common",
+        22,
+        "Substantial performance lets a party recover despite a minor breach."
+      ],
+      [
+        "Frustration of purpose",
+        [
+          "frustration"
+        ],
+        "uncommon",
+        48,
+        "Frustration of purpose excuses performance when the contract's main purpose is destroyed."
+      ],
+      [
+        "Impracticability",
+        [
+          "impracticality",
+          "commercial impracticability"
+        ],
+        "uncommon",
+        50,
+        "Impracticability excuses performance when an unforeseen event makes it extremely burdensome."
+      ],
+      [
+        "Unconscionability",
+        [
+          "unconscionable",
+          "unconscionable contract"
+        ],
+        "uncommon",
+        46,
+        "Unconscionability lets a court refuse to enforce an unfair contract or term."
+      ],
+      [
+        "Contra proferentem",
+        [
+          "against the drafter",
+          "construed against the drafter"
+        ],
+        "rare",
+        85,
+        "Contra proferentem construes an ambiguous term against the party who drafted it."
+      ],
+      [
+        "Lesion beyond moiety",
+        [
+          "lesion",
+          "lesion beyond moiety rule"
+        ],
+        "rare",
+        78,
+        "Lesion beyond moiety lets a seller rescind a sale of an immovable for less than half its value."
+      ],
+      [
+        "Cause",
+        [
+          "causa",
+          "louisiana cause"
+        ],
+        "common",
+        24,
+        "Cause is the Louisiana counterpart of consideration."
+      ]
+    ]
+  },
+  {
+    "id": "p39",
+    "jurisdiction": "civil",
+    "prompt": "Name a code article concerning dogs",
+    "answers": [
+      [
+        "La. C.C. Art. 2321",
+        [
+          "2321",
+          "art 2321",
+          "article 2321",
+          "cc 2321",
+          "la cc 2321",
+          "damage caused by animals",
+          "dog bite strict liability",
+          "strict liability for dogs",
+          "animal strict liability",
+          "liability for animals"
+        ],
+        "common",
+        18,
+        "Civil Code article 2321 addresses damage caused by animals, including dogs."
+      ],
+      [
+        "La. R.S. 3:2773",
+        [
+          "3:2773",
+          "3 2773",
+          "32773",
+          "rs 3:2773",
+          "dogs as personal property",
+          "leash law",
+          "personal property dogs"
+        ],
+        "uncommon",
+        48,
+        "La. R.S. 3:2773 treats dogs as personal property and supports leash rules."
+      ],
+      [
+        "La. R.S. 3:2771",
+        [
+          "3:2771",
+          "3 2771",
+          "32771",
+          "rs 3:2771"
+        ],
+        "rare",
+        80,
+        "La. R.S. 3:2771 is a Louisiana statute concerning dogs."
+      ],
+      [
+        "La. R.S. 14:102.1",
+        [
+          "14:102.1",
+          "14 102 1",
+          "141021",
+          "rs 14:102.1",
+          "animal cruelty",
+          "cruelty to animals"
+        ],
+        "uncommon",
+        50,
+        "La. R.S. 14:102.1 is the animal cruelty statute."
+      ],
+      [
+        "La. R.S. 14:102.13",
+        [
+          "14:102.13",
+          "14 102 13",
+          "1410213",
+          "dangerous dogs",
+          "dangerous dog statute",
+          "dangerous dog"
+        ],
+        "rare",
+        82,
+        "La. R.S. 14:102.13 addresses dangerous dogs."
+      ],
+      [
+        "La. R.S. 14:102.14",
+        [
+          "14:102.14",
+          "14 102 14",
+          "1410214"
+        ],
+        "ultra",
+        110,
+        "La. R.S. 14:102.14 is a Louisiana statute on dogs."
+      ],
+      [
+        "La. R.S. 14:102.5",
+        [
+          "14:102.5",
+          "14 102 5",
+          "141025",
+          "dogfighting",
+          "dog fighting",
+          "dogfight"
+        ],
+        "rare",
+        86,
+        "La. R.S. 14:102.5 prohibits dogfighting."
+      ],
+      [
+        "La. C.C. Art. 2315",
+        [
+          "2315",
+          "art 2315",
+          "article 2315",
+          "cc 2315"
+        ],
+        "common",
+        22,
+        "Civil Code article 2315 is the general delict article used for damage, including harm involving animals."
+      ],
+      [
+        "La. C.C. Art. 2317",
+        [
+          "2317",
+          "art 2317",
+          "article 2317",
+          "cc 2317",
+          "things in custody"
+        ],
+        "uncommon",
+        46,
+        "Civil Code article 2317 imposes liability for things in one's custody."
+      ],
+      [
+        "La. C.C. Art. 2317.1",
+        [
+          "2317.1",
+          "2317 1",
+          "23171",
+          "art 2317.1",
+          "article 2317.1"
+        ],
+        "uncommon",
+        55,
+        "Civil Code article 2317.1 limits liability for damage caused by a thing to cases of knowledge of a defect."
+      ],
+      [
+        "La. C.C. Art. 471",
+        [
+          "471",
+          "art 471",
+          "article 471",
+          "cc 471",
+          "corporeal movables",
+          "corporeal movable"
+        ],
+        "uncommon",
+        52,
+        "Civil Code article 471 classifies corporeal movables, which include animals."
+      ],
+      [
+        "La. C.C. Art. 3413",
+        [
+          "3413",
+          "art 3413",
+          "article 3413",
+          "cc 3413",
+          "wild animals",
+          "domestic animals",
+          "wild vs domestic animals",
+          "wild versus domestic animals"
+        ],
+        "rare",
+        84,
+        "Civil Code article 3413 distinguishes wild animals from domestic animals."
+      ],
+      [
+        "La. R.S. 3:2731",
+        [
+          "3:2731",
+          "3 2731",
+          "32731",
+          "rs 3:2731"
+        ],
+        "ultra",
+        112,
+        "La. R.S. 3:2731 is a Louisiana statute concerning dogs."
+      ]
+    ]
+  },
+  {
+    "id": "p40",
+    "jurisdiction": "common",
+    "prompt": "Name a FRCP rule that follows the same transaction or occurrence rule",
+    "answers": [
+      [
+        "Rule 13(a)",
+        [
+          "13(a)",
+          "13a",
+          "13 a",
+          "rule 13a",
+          "rule 13 a",
+          "compulsory counterclaim",
+          "compulsory counterclaims"
+        ],
+        "common",
+        18,
+        "Rule 13(a) requires a compulsory counterclaim arising out of the same transaction or occurrence."
+      ],
+      [
+        "Rule 13(g)",
+        [
+          "13(g)",
+          "13g",
+          "13 g",
+          "rule 13g",
+          "crossclaim",
+          "cross claim",
+          "crossclaims"
+        ],
+        "uncommon",
+        46,
+        "Rule 13(g) allows a crossclaim arising out of the same transaction or occurrence."
+      ],
+      [
+        "Rule 15(c)",
+        [
+          "15(c)",
+          "15c",
+          "15 c",
+          "rule 15c",
+          "relation back",
+          "relation back doctrine"
+        ],
+        "uncommon",
+        50,
+        "Rule 15(c) lets an amendment relate back when it arises out of the same conduct, transaction, or occurrence."
+      ],
+      [
+        "Rule 20",
+        [
+          "20",
+          "20(a)",
+          "20a",
+          "20 a",
+          "rule 20",
+          "rule 20a",
+          "permissive joinder",
+          "joinder"
+        ],
+        "common",
+        22,
+        "Rule 20 allows permissive joinder of claims arising out of the same transaction or occurrence."
+      ],
+      [
+        "Rule 14",
+        [
+          "14",
+          "rule 14",
+          "impleader",
+          "third party practice",
+          "third-party practice",
+          "third party complaint"
+        ],
+        "uncommon",
+        48,
+        "Rule 14 allows impleader of a third party who may be liable for the same claim."
+      ],
+      [
+        "Rule 13(h)",
+        [
+          "13(h)",
+          "13h",
+          "13 h",
+          "rule 13h",
+          "joining additional parties"
+        ],
+        "rare",
+        80,
+        "Rule 13(h) allows additional parties to be joined to a counterclaim or crossclaim."
+      ],
+      [
+        "Rule 18",
+        [
+          "18",
+          "rule 18",
+          "joinder of claims",
+          "claim joinder"
+        ],
+        "uncommon",
+        55,
+        "Rule 18 allows a party to join as many claims as it has against an opposing party."
+      ],
+      [
+        "28 U.S.C. \u00a7 1367",
+        [
+          "1367",
+          "28 usc 1367",
+          "supplemental jurisdiction",
+          "common nucleus of operative fact",
+          "common nucleus"
+        ],
+        "rare",
+        88,
+        "28 U.S.C. \u00a7 1367 grants supplemental jurisdiction over claims that share a common nucleus of operative fact."
+      ]
+    ]
   }
 ];
 

@@ -1,5 +1,5 @@
-import { PROMPT_BY_ID } from "./src/data/prompts";
-import { matchAnswer } from "./src/lib/match";
+import { PROMPT_BY_ID } from "../src/data/prompts";
+import { matchAnswer } from "../src/lib/match";
 
 type Case = { prompt: string; input: string; expect: string | null; note: string };
 
