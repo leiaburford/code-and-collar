@@ -34,8 +34,20 @@ export function readToken(request: Request): string | null {
 export async function playerFromRequest(request: Request): Promise<PlayerRow | null> {
   const token = readToken(request);
   if (!token) return null;
-  const rows = await sql<PlayerRow>("select * from players where token_hash = $1 and is_sample = false", [hashToken(token)]);
-  return rows[0] ?? null;
+  const hash = hashToken(token);
+  const rows = await sql<PlayerRow>("select * from players where token_hash = $1 and is_sample = false", [hash]);
+  if (rows[0]) return rows[0];
+  // Extra sessions let a player restore the same record on another browser or the iMessage browser.
+  try {
+    const linked = await sql<PlayerRow>(
+      `select p.* from player_sessions s join players p on p.id = s.player_id
+        where s.token_hash = $1 and p.is_sample = false`,
+      [hash],
+    );
+    return linked[0] ?? null;
+  } catch {
+    return null;
+  }
 }
 
 export function cleanDisplayName(value: unknown): string | null {

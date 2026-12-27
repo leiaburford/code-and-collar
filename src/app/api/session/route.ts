@@ -2,6 +2,7 @@ import { cleanDisplayName, cleanSchool, hashToken, newId, newToken, playerFromRe
 import { sql } from "@/lib/db";
 import { json, sameOrigin } from "@/lib/http";
 import { rankForXp } from "@/lib/ranks";
+import { findPlayerByName, playerStats } from "@/lib/stats";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +30,32 @@ export async function POST(request: Request) {
   }
   if (!player || !token) return json({ error: "Could not create a player." }, 500);
 
+  // Fresh browser: if this session has no name yet and the entered name already belongs to a saved player,
+  // link this browser to that saved player so streak, average, past scores, and today's result come back.
+  if (!player.display_name && typeof body.displayName === "string") {
+    const wanted = cleanDisplayName(body.displayName);
+    const saved = wanted ? await findPlayerByName(wanted) : null;
+    if (saved && saved.id !== player.id) {
+      const linkedToken = newToken();
+      await sql("insert into player_sessions (token_hash, player_id) values ($1, $2) on conflict (token_hash) do nothing", [
+        hashToken(linkedToken),
+        saved.id,
+      ]);
+      const school = body.school === undefined || body.school === "" || body.school === null ? saved.school : cleanSchool(body.school);
+      if (school && school !== saved.school) {
+        const updated = await sql<typeof saved>("update players set school = $1 where id = $2 returning *", [school, saved.id]);
+        saved.school = updated[0]?.school ?? school;
+      }
+      await sql("delete from players where id = $1 and display_name is null and not exists (select 1 from daily_runs where player_id = $1)", [player.id]).catch(() => undefined);
+      return json({
+        token: linkedToken,
+        restored: true,
+        player: { ...publicPlayer(saved), rank: rankForXp(saved.xp) },
+        stats: await playerStats(saved.id),
+      });
+    }
+  }
+
   if (body.displayName !== undefined || body.school !== undefined) {
     const displayName = body.displayName === undefined ? player.display_name : cleanDisplayName(body.displayName);
     const school = body.school === undefined || body.school === "" || body.school === null ? player.school : cleanSchool(body.school);
@@ -45,5 +72,5 @@ export async function POST(request: Request) {
     player = rows[0] ?? player;
   }
 
-  return json({ token, player: { ...publicPlayer(player), rank: rankForXp(player.xp) } });
+  return json({ token, player: { ...publicPlayer(player), rank: rankForXp(player.xp) }, stats: await playerStats(player.id) });
 }

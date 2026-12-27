@@ -9,6 +9,7 @@ type Collar = { level: number; name: string; emoji: string; minScore: number };
 type RarityTier = "common" | "uncommon" | "rare" | "ultra";
 
 type Player = {
+  id?: string;
   displayName: string | null;
   school: string | null;
   xp: number;
@@ -72,6 +73,17 @@ type TodayPayload = {
   runDurationSeconds: number;
   player: Player | null;
   run: RunState | null;
+  stats?: PlayerStats | null;
+};
+
+type PastScore = { date: string; score: number; correctCount: number; packRank: string; emoji: string };
+type PlayerStats = {
+  streak: number;
+  bestStreak: number;
+  played: number;
+  avgScore: number;
+  bestScore: number;
+  history: PastScore[];
 };
 
 type Example = { term: string; tier: RarityTier; tierLabel: string; points: number; explanation?: string };
@@ -140,6 +152,70 @@ type Sponsor = {
 };
 
 const TOKEN_KEY = "cc_player_token";
+const PROFILE_KEY = "cc_player_profile";
+const HISTORY_KEY = "cc_score_history";
+const TODAY_KEY_PREFIX = "cc_today_result_";
+
+type SavedProfile = { name: string | null; school: string | null; playerId: string | null };
+
+function readStore(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeStore(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Storage can be blocked in private mode or some in-app browsers; Neon still remembers the player.
+  }
+}
+
+function readJson<T>(key: string): T | null {
+  const raw = readStore(key);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return null;
+  }
+}
+
+function saveProfileLocal(profile: SavedProfile) {
+  writeStore(PROFILE_KEY, JSON.stringify(profile));
+}
+
+function saveTodayLocal(date: string, run: RunState, school: string | null) {
+  if (run.status !== "completed" || !run.summary) return;
+  writeStore(
+    TODAY_KEY_PREFIX + date,
+    JSON.stringify({
+      date,
+      school,
+      score: run.summary.score,
+      packRank: run.summary.collar.name,
+      results: run.summary.results,
+      run,
+    }),
+  );
+}
+
+function saveHistoryLocal(stats: PlayerStats | null | undefined) {
+  if (stats) writeStore(HISTORY_KEY, JSON.stringify(stats));
+}
+
+function formatDay(date: string): string {
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 function formatCountdown(ms: number): string {
   const total = Math.max(0, Math.floor(ms / 1000));
@@ -233,6 +309,44 @@ const GROWTH_STAGES = [
   "Top Dogs",
   "Best in Show",
 ];
+
+function MyStats({ stats }: { stats: PlayerStats | null }) {
+  if (!stats) return null;
+  return (
+    <div className="my-stats" aria-label="My Stats">
+      <div className="kicker">My Stats</div>
+      <div className="stats">
+        <div className="stat"><b>{stats.streak}</b><span>Streak · best {stats.bestStreak}</span></div>
+        <div className="stat"><b>{stats.played}</b><span>Played</span></div>
+        <div className="stat"><b>{stats.avgScore}</b><span>Avg Dig Score</span></div>
+        <div className="stat"><b>{stats.bestScore}</b><span>Best Score</span></div>
+      </div>
+    </div>
+  );
+}
+
+function PastScores({ stats, todayDate }: { stats: PlayerStats | null; todayDate?: string }) {
+  if (!stats) return null;
+  const past = stats.history.filter((item) => item.date !== todayDate);
+  return (
+    <section className="panel past-scores" aria-label="Past Scores">
+      <h2>Past Scores</h2>
+      {past.length === 0 ? (
+        <p className="lede">Your earlier days will show up here after you play again tomorrow.</p>
+      ) : (
+        <div className="past-list">
+          {past.map((item) => (
+            <div className="past-row" key={item.date}>
+              <span>{formatDay(item.date)}</span>
+              <span>{item.emoji} {item.packRank}</span>
+              <b>{item.score}</b>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
 
 function GrowthCompanion({ correct, celebrate }: { correct: number; celebrate?: boolean }) {
   const stage = Math.max(0, Math.min(9, correct));
@@ -340,6 +454,7 @@ export function GameApp() {
   const [clockBaseMs, setClockBaseMs] = useState(25_000);
   const [inquiry, setInquiry] = useState({ firmName: "", email: "", phone: "", message: "" });
   const [inquiryDone, setInquiryDone] = useState(false);
+  const [stats, setStats] = useState<PlayerStats | null>(null);
   const timeoutSent = useRef(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -363,26 +478,68 @@ export function GameApp() {
     let cancelled = false;
     async function boot() {
       try {
-        const saved = localStorage.getItem(TOKEN_KEY);
-        const session = await api<{ token: string; player: Player }>("/api/session", saved, {
+        const savedProfile = readJson<SavedProfile>(PROFILE_KEY);
+        const savedStats = readJson<PlayerStats>(HISTORY_KEY);
+        if (savedStats) setStats(savedStats);
+        let saved = readStore(TOKEN_KEY);
+        let session = await api<{ token: string; player: Player; stats?: PlayerStats | null }>("/api/session", saved, {
           method: "POST",
           body: JSON.stringify({}),
         });
         if (cancelled) return;
-        localStorage.setItem(TOKEN_KEY, session.token);
+        // Fresh browser (for example the iMessage browser): restore the saved player from Neon by id, then by name.
+        if (!session.player.displayName && (savedProfile?.playerId || savedProfile?.name)) {
+          const query = savedProfile.playerId
+            ? `playerId=${encodeURIComponent(savedProfile.playerId)}`
+            : `name=${encodeURIComponent(savedProfile.name ?? "")}`;
+          try {
+            const restored = await api<{ found: boolean; token?: string }>(`/api/player?${query}&restore=1`, null);
+            if (restored.token) {
+              session = await api<{ token: string; player: Player; stats?: PlayerStats | null }>("/api/session", restored.token, {
+                method: "POST",
+                body: JSON.stringify({}),
+              });
+            }
+          } catch {
+            // No saved record found; continue as a new player.
+          }
+        }
+        if (cancelled) return;
+        saved = session.token;
+        writeStore(TOKEN_KEY, session.token);
         setToken(session.token);
-        setName(session.player.displayName ?? "");
-        setBadge(session.player.school ?? "LSU Law");
+        const knownName = session.player.displayName ?? savedProfile?.name ?? null;
+        setName(knownName ?? "");
+        setBadge(session.player.school ?? savedProfile?.school ?? "LSU Law");
+        if (session.player.displayName) {
+          saveProfileLocal({ name: session.player.displayName, school: session.player.school, playerId: session.player.id ?? null });
+        }
         if (!session.player.displayName) setProfileOpen(true);
+        if (session.stats) {
+          setStats(session.stats);
+          saveHistoryLocal(session.stats);
+        }
         const payload = await api<TodayPayload>("/api/today", session.token);
         if (cancelled) return;
         setToday(payload);
         setFetchedAt(Date.now());
+        if (payload.stats) {
+          setStats(payload.stats);
+          saveHistoryLocal(payload.stats);
+        }
         if (payload.run) {
           setRun(payload.run);
           syncClock(payload.run.remainingMs);
-          if (payload.run.status === "completed") setView("results");
-          else if (payload.run.status === "in_progress") setView("play");
+          if (payload.run.status === "completed") {
+            setView("results");
+            saveTodayLocal(payload.date, payload.run, payload.player?.school ?? null);
+          } else if (payload.run.status === "in_progress") setView("play");
+        } else {
+          const cached = readJson<{ date: string; run: RunState }>(TODAY_KEY_PREFIX + payload.date);
+          if (cached?.run?.status === "completed" && payload.player?.displayName) {
+            setRun(cached.run);
+            setView("results");
+          }
         }
         const sponsorPayload = await api<{ sponsors: Sponsor[] }>("/api/sponsors", null);
         if (!cancelled) setSponsors(sponsorPayload.sponsors);
@@ -435,9 +592,14 @@ export function GameApp() {
     const payload = await api<TodayPayload>("/api/today", nextToken);
     setToday(payload);
     setFetchedAt(Date.now());
+    if (payload.stats) {
+      setStats(payload.stats);
+      saveHistoryLocal(payload.stats);
+    }
     if (payload.run) {
       setRun(payload.run);
       syncClock(payload.run.remainingMs);
+      if (payload.run.status === "completed") saveTodayLocal(payload.date, payload.run, payload.player?.school ?? null);
     }
   }
 
@@ -446,13 +608,23 @@ export function GameApp() {
     setBusy(true);
     setError("");
     try {
-      const session = await api<{ token: string; player: Player }>("/api/session", token, {
+      const session = await api<{ token: string; player: Player; restored?: boolean; stats?: PlayerStats | null }>("/api/session", token, {
         method: "POST",
         body: JSON.stringify({ displayName: name, school: badge }),
       });
+      writeStore(TOKEN_KEY, session.token);
+      setToken(session.token);
       setToday((current) => (current ? { ...current, player: session.player } : current));
+      saveProfileLocal({ name: session.player.displayName, school: session.player.school, playerId: session.player.id ?? null });
+      if (session.stats) {
+        setStats(session.stats);
+        saveHistoryLocal(session.stats);
+      }
       setProfileOpen(false);
       await refreshToday(session.token);
+      const payload = await api<TodayPayload>("/api/today", session.token);
+      if (payload.run?.status === "completed") setView("results");
+      else if (payload.run?.status === "in_progress") setView("play");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save your profile.");
     } finally {
@@ -639,6 +811,7 @@ export function GameApp() {
         body: JSON.stringify({ school: nextSchool }),
       });
       setToday((current) => (current ? { ...current, player: session.player } : current));
+      saveProfileLocal({ name: session.player.displayName, school: session.player.school, playerId: session.player.id ?? null });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save your law school.");
     }
@@ -681,16 +854,28 @@ export function GameApp() {
               <img src="/images/sheppie-duke.jpg" alt="Sheppie, the Civil Code scholar, and Duke, the courtroom hype buddy" />
               <div className="hero-copy">
                 <div className="kicker">Day {today?.dayNumber ?? "—"} · Resets midnight CT</div>
+                {player?.displayName && (
+                  <div className="welcome-back">
+                    <b>Welcome back, {player.displayName}</b>
+                    {player.school && <span className="school-badge">🎓 {player.school}</span>}
+                    <button className="btn btn-ghost btn-small" onClick={() => setProfileOpen(true)}>Change</button>
+                  </div>
+                )}
                 <h1>Sniff out the answer. The rarer the buried bone, the higher your Pack Rank.</h1>
                 <p className="lede">
                   Nine short prompts, 25 seconds per question. Louisiana Civil Law, Common Law, and Mixed Jurisdiction.
                   Sheppie sniffs out the citations. Duke digs up the rare bones.
                 </p>
-                <div className="stats">
-                  <div className="stat"><b>{player?.streak ?? 0}</b><span>Day streak</span></div>
-                  <div className="stat"><b>{player?.xp ?? 0}</b><span>Career XP</span></div>
-                  <div className="stat"><b>{countdown}</b><span>Until reset</span></div>
-                </div>
+                {player?.displayName && stats ? (
+                  <MyStats stats={stats} />
+                ) : (
+                  <div className="stats">
+                    <div className="stat"><b>{player?.streak ?? 0}</b><span>Day streak</span></div>
+                    <div className="stat"><b>{player?.xp ?? 0}</b><span>Career XP</span></div>
+                    <div className="stat"><b>{countdown}</b><span>Until reset</span></div>
+                  </div>
+                )}
+                {player?.displayName && <div className="small muted" style={{ marginTop: 6 }}>Next puzzle in {countdown}</div>}
                 <div className="stack">
                   {completed ? (
                     <button className="btn btn-primary" onClick={() => setView("results")}>See today&apos;s result</button>
@@ -704,6 +889,7 @@ export function GameApp() {
                 </div>
               </div>
             </section>
+            {player?.displayName && stats && stats.played > 0 && <PastScores stats={stats} />}
             <section className="panel">
               <h2>How the run works</h2>
               <p className="lede">
@@ -828,6 +1014,7 @@ export function GameApp() {
               ))}
             </div>
             <div className="notice">Next run unlocks at midnight Central. Countdown: {countdown}</div>
+            <MyStats stats={stats} />
             <div className="share-card" aria-label="Shareable score card">
               <div className="kicker">Your score card</div>
               <pre className="share-card-text">{shareCard()}</pre>
@@ -847,6 +1034,7 @@ export function GameApp() {
               <button className="btn btn-ghost" onClick={() => void openBoard("today")}>Live leaderboard</button>
               <button className="btn btn-ghost" onClick={() => setView("home")}>Back to the kennel</button>
             </div>
+            <PastScores stats={stats} todayDate={today?.date} />
           </section>
         )}
 
@@ -959,7 +1147,7 @@ export function GameApp() {
         <div className="modal-backdrop">
           <div className="modal" role="dialog" aria-labelledby="profile-title">
             <h2 id="profile-title">Player card</h2>
-            <p className="lede">No password. Pick a name classmates will recognize on the board.</p>
+            <p className="lede">No password. Pick a name classmates will recognize on the board. Played before on another phone or browser? Enter the same name to bring back your streak and scores.</p>
             <div className="field">
               <label htmlFor="display-name">Display name</label>
               <input id="display-name" value={name} maxLength={24} onChange={(event) => setName(event.target.value)} />

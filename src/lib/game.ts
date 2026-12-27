@@ -5,6 +5,7 @@ import { newId, type PlayerRow } from "@/lib/auth";
 import { collarForScore, JURISDICTION_LABEL } from "@/lib/collars";
 import { matchAnswer } from "@/lib/match";
 import { LAW_SCHOOLS, normalizeSchool, rankForXp } from "@/lib/ranks";
+import { playerStats } from "@/lib/stats";
 import { QUESTION_DURATION_MS, QUESTION_GRACE_MS, QUESTION_SECONDS, xpForCompletedRun } from "@/lib/scoring";
 import { ctDate, dayNumber, msUntilNextMidnightCT, previousCtDate } from "@/lib/time";
 
@@ -568,7 +569,7 @@ async function completedSummary(player: PlayerRow, run: RunRow) {
 
 export async function todayState(player: PlayerRow | null) {
   const meta = todayMeta();
-  if (!player) return { ...meta, player: null, run: null };
+  if (!player) return { ...meta, player: null, run: null, stats: null };
   let run = await getRun(player.id, meta.date);
   let activePlayer = player;
   if (run) {
@@ -587,6 +588,7 @@ export async function todayState(player: PlayerRow | null) {
       rank: rankForXp(activePlayer.xp),
     },
     run: run ? await snapshot(activePlayer, run) : null,
+    stats: await playerStats(activePlayer.id),
   };
 }
 
