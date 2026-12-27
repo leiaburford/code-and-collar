@@ -1,7 +1,7 @@
 import { PROMPT_BY_ID, PROMPTS, type Prompt } from "@/data/prompts";
 import { JURISDICTION_LABEL, type Jurisdiction } from "@/lib/collars";
 import { hashString, mulberry32, shuffle } from "@/lib/rng";
-import { RUN_DURATION_SECONDS } from "@/lib/scoring";
+import { QUESTION_SECONDS } from "@/lib/scoring";
 
 export type PublicPrompt = {
   index: number;
@@ -34,7 +34,7 @@ export function publicPrompt(promptId: string, index: number): PublicPrompt {
     jurisdiction: prompt.jurisdiction,
     jurisdictionLabel: JURISDICTION_LABEL[prompt.jurisdiction],
     timed: true,
-    runSeconds: RUN_DURATION_SECONDS,
+    runSeconds: QUESTION_SECONDS,
   };
 }
 

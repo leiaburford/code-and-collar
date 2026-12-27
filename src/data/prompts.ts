@@ -1,3 +1,4 @@
+import { EXTRA_ALIASES } from "@/data/aliases";
 export type RarityTier = "common" | "uncommon" | "rare" | "ultra";
 export type Jurisdiction = "civil" | "common" | "mixed";
 
@@ -5333,7 +5334,7 @@ export const PROMPTS: Prompt[] = RAW.map((prompt) => ({
   prompt: prompt.prompt,
   answers: prompt.answers.map(([term, aliases, tier, points, explanation]) => ({
     term,
-    aliases,
+    aliases: [...new Set([...aliases, ...(EXTRA_ALIASES[prompt.id]?.[term] ?? [])])],
     tier,
     points,
     explanation,

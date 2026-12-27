@@ -208,9 +208,9 @@ export function GameApp() {
   const [copied, setCopied] = useState(false);
   const [now, setNow] = useState(Date.now());
   const [fetchedAt, setFetchedAt] = useState(Date.now());
-  const [remainingMs, setRemainingMs] = useState(180_000);
+  const [remainingMs, setRemainingMs] = useState(25_000);
   const [clockSyncAt, setClockSyncAt] = useState(Date.now());
-  const [clockBaseMs, setClockBaseMs] = useState(180_000);
+  const [clockBaseMs, setClockBaseMs] = useState(25_000);
   const [inquiry, setInquiry] = useState({ firmName: "", email: "", phone: "", message: "" });
   const [inquiryDone, setInquiryDone] = useState(false);
   const timeoutSent = useRef(false);
@@ -218,7 +218,7 @@ export function GameApp() {
 
   const player = today?.player ?? null;
   const completed = run?.status === "completed" || today?.run?.status === "completed";
-  const runDurationMs = run?.runDurationMs ?? (today?.runDurationSeconds ?? 180) * 1000;
+  const runDurationMs = run?.runDurationMs ?? (today?.runDurationSeconds ?? 25) * 1000;
 
   function syncClock(nextRemainingMs: number) {
     const clamped = Math.max(0, nextRemainingMs);
@@ -276,7 +276,7 @@ export function GameApp() {
   }, [sponsors.length]);
 
   useEffect(() => {
-    if ((view !== "play" && view !== "feedback") || run?.status !== "in_progress") return;
+    if (view !== "play" || run?.status !== "in_progress") return;
     const timer = window.setInterval(() => {
       setRemainingMs(Math.max(0, clockBaseMs - (Date.now() - clockSyncAt)));
     }, 200);
@@ -284,7 +284,7 @@ export function GameApp() {
   }, [view, run?.status, clockBaseMs, clockSyncAt]);
 
   useEffect(() => {
-    if ((view !== "play" && view !== "feedback") || run?.status !== "in_progress") return;
+    if (view !== "play" || run?.status !== "in_progress") return;
     if (remainingMs <= 0 && !timeoutSent.current && !busy) {
       timeoutSent.current = true;
       void submit({ timedOut: true });
@@ -384,12 +384,7 @@ export function GameApp() {
       if (result.feedback) {
         setFeedback(result.feedback);
         setMiss("");
-        if (result.feedback.timedOut || result.state.status === "completed" && result.feedback.timedOut) {
-          await refreshToday();
-          setView("results");
-        } else {
-          setView("feedback");
-        }
+        setView("feedback");
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not submit that answer.");
@@ -415,6 +410,21 @@ export function GameApp() {
     setTyped("");
     setFeedback(null);
     setMiss("");
+    timeoutSent.current = false;
+    if (token) {
+      try {
+        const next = await api<RunState>("/api/run/continue", token, { method: "POST" });
+        setRun(next);
+        syncClock(next.remainingMs);
+        if (next.status === "completed") {
+          await refreshToday();
+          setView("results");
+          return;
+        }
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Could not start the next prompt.");
+      }
+    }
     setView("play");
   }
 
@@ -496,7 +506,7 @@ export function GameApp() {
   const question = run?.question ?? null;
   const summary = run?.summary ?? today?.run?.summary ?? null;
   const clockClass =
-    remainingMs <= 20_000 ? "run-clock urgent" : remainingMs <= 45_000 ? "run-clock warn" : "run-clock";
+    remainingMs <= 7_000 ? "run-clock urgent" : remainingMs <= 12_000 ? "run-clock warn" : "run-clock";
 
   return (
     <div className="app-shell">
@@ -519,7 +529,7 @@ export function GameApp() {
                 <div className="kicker">Day {today?.dayNumber ?? "—"} · Resets midnight CT</div>
                 <h1>Type your answer. The rarer the find, the higher the collar.</h1>
                 <p className="lede">
-                  Nine short prompts, one 3:00 clock. Louisiana Civil Law, Common Law, and Mixed Jurisdiction.
+                  Nine short prompts, 25 seconds per question. Louisiana Civil Law, Common Law, and Mixed Jurisdiction.
                   Sheppie keeps the citations honest. Duke cheers the rare finds.
                 </p>
                 <div className="stats">
@@ -550,10 +560,10 @@ export function GameApp() {
           </>
         )}
 
-        {(view === "play" || view === "feedback") && run?.status === "in_progress" && (
+        {view === "play" && run?.status === "in_progress" && (
           <div className={clockClass} role="timer" aria-live="polite">
             <div className="run-clock-row">
-              <span>Run Clock · Prompt {Math.min((run.answered ?? 0) + (view === "play" ? 1 : 0), 9)} of 9</span>
+              <span>25 seconds per question · Prompt {Math.min((run.answered ?? 0) + 1, 9)} of 9</span>
               <span className="run-clock-time">⏱ {formatClock(remainingMs)}</span>
             </div>
             <div className="run-clock-bar" aria-hidden="true">

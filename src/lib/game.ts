@@ -5,7 +5,7 @@ import { newId, type PlayerRow } from "@/lib/auth";
 import { collarForScore, JURISDICTION_LABEL } from "@/lib/collars";
 import { matchAnswer } from "@/lib/match";
 import { rankForXp } from "@/lib/ranks";
-import { RUN_DURATION_MS, RUN_DURATION_SECONDS, xpForCompletedRun } from "@/lib/scoring";
+import { QUESTION_DURATION_MS, QUESTION_GRACE_MS, QUESTION_SECONDS, xpForCompletedRun } from "@/lib/scoring";
 import { ctDate, dayNumber, msUntilNextMidnightCT, previousCtDate } from "@/lib/time";
 
 export type AnswerRecord = {
@@ -56,7 +56,8 @@ export function todayMeta() {
     date,
     dayNumber: dayNumber(date),
     msUntilReset: msUntilNextMidnightCT(),
-    runDurationSeconds: RUN_DURATION_SECONDS,
+    runDurationSeconds: QUESTION_SECONDS,
+    questionSeconds: QUESTION_SECONDS,
   };
 }
 
@@ -68,9 +69,21 @@ async function getRun(playerId: string, date: string): Promise<RunRow | null> {
   return rows[0] ?? null;
 }
 
+function questionElapsedMs(run: RunRow): number | null {
+  if (!run.question_started_at) return null;
+  return Math.max(0, Date.now() - toMs(run.question_started_at));
+}
+
 function runRemainingMs(run: RunRow): number {
-  const elapsed = Date.now() - toMs(run.started_at);
-  return Math.max(0, RUN_DURATION_MS - elapsed);
+  const elapsed = questionElapsedMs(run);
+  if (elapsed === null) return QUESTION_DURATION_MS;
+  return Math.max(0, QUESTION_DURATION_MS - elapsed);
+}
+
+function questionExpired(run: RunRow): boolean {
+  const elapsed = questionElapsedMs(run);
+  if (elapsed === null) return false;
+  return elapsed > QUESTION_DURATION_MS + QUESTION_GRACE_MS;
 }
 
 function rarestExamples(promptId: string): { term: string; tier: RarityTier; tierLabel: string; points: number }[] {
@@ -129,41 +142,59 @@ async function resetLegacyRun(run: RunRow): Promise<RunRow> {
   return updated[0] ?? run;
 }
 
-async function autoExpireIfNeeded(player: PlayerRow, run: RunRow): Promise<{ player: PlayerRow; run: RunRow }> {
-  if (run.status !== "in_progress") return { player, run };
-  const elapsed = Date.now() - toMs(run.started_at);
-  if (elapsed <= RUN_DURATION_MS + 1500) return { player, run };
-
-  const answers = parseJson<AnswerRecord[]>(run.answers, []);
-  const filled: AnswerRecord[] = [...answers];
-  for (let i = filled.length; i < 9; i += 1) {
-    filled.push({
-      index: i,
-      typed: null,
-      matched: null,
-      tier: null,
-      points: 0,
-      skipped: false,
-      timedOut: true,
-      explanation: null,
-    });
-  }
+async function beginQuestionClock(run: RunRow): Promise<RunRow> {
+  if (run.status !== "in_progress" || run.question_started_at) return run;
   const updated = await sql<RunRow>(
     `update daily_runs
-        set current_index = 9,
-            answers = $1,
-            status = 'completed',
-            completed_at = now()
-      where id = $2 and status = 'in_progress'
+        set question_started_at = now()
+      where id = $1 and status = 'in_progress' and question_started_at is null
       returning *`,
-    [JSON.stringify(filled), run.id],
+    [run.id],
+  );
+  return updated[0] ?? run;
+}
+
+async function timeoutCurrentQuestion(player: PlayerRow, run: RunRow): Promise<{ player: PlayerRow; run: RunRow }> {
+  const answers = parseJson<AnswerRecord[]>(run.answers, []);
+  const index = run.current_index;
+  if (index < 0 || index > 8 || answers.length !== index) return { player, run };
+  const record: AnswerRecord = {
+    index,
+    typed: null,
+    matched: null,
+    tier: null,
+    points: 0,
+    skipped: false,
+    timedOut: true,
+    explanation: null,
+  };
+  const nextAnswers = [...answers, record];
+  const nextIndex = index + 1;
+  const completed = nextIndex >= 9;
+  const updated = await sql<RunRow>(
+    `update daily_runs
+        set current_index = $1,
+            answers = $2,
+            status = $3,
+            question_started_at = null,
+            completed_at = case when $4 then now() else completed_at end
+      where id = $5 and current_index = $6 and status = 'in_progress'
+      returning *`,
+    [nextIndex, JSON.stringify(nextAnswers), completed ? "completed" : "in_progress", completed, run.id, index],
   );
   if (!updated[0]) {
     const fresh = await getRun(player.id, run.play_date);
     return { player, run: fresh ?? run };
   }
+  if (!completed) return { player, run: updated[0] };
   const { playerAfter } = await finalizePlayerCompletion(player, run.play_date, updated[0].score);
   return { player: playerAfter, run: updated[0] };
+}
+
+async function autoExpireIfNeeded(player: PlayerRow, run: RunRow): Promise<{ player: PlayerRow; run: RunRow }> {
+  if (run.status !== "in_progress") return { player, run };
+  if (!questionExpired(run)) return { player, run };
+  return timeoutCurrentQuestion(player, run);
 }
 
 export async function startOrResume(player: PlayerRow) {
@@ -187,7 +218,8 @@ export async function startOrResume(player: PlayerRow) {
   if (!run) return { error: "Could not start today's run.", status: 500 as const };
   run = await resetLegacyRun(run);
   const checked = await autoExpireIfNeeded(player, run);
-  return { run: await snapshot(checked.player, checked.run) };
+  const started = await beginQuestionClock(checked.run);
+  return { run: await snapshot(checked.player, started) };
 }
 
 function publicResults(answers: AnswerRecord[]) {
@@ -210,7 +242,8 @@ export async function snapshot(player: PlayerRow, run: RunRow) {
     date: meta.date,
     dayNumber: meta.dayNumber,
     msUntilReset: meta.msUntilReset,
-    runDurationMs: RUN_DURATION_MS,
+    runDurationMs: QUESTION_DURATION_MS,
+    questionSeconds: QUESTION_SECONDS,
     status: run.status,
     score: run.score,
     correctCount: run.correct_count,
@@ -248,36 +281,14 @@ export async function submitAnswer(player: PlayerRow, input: SubmitInput) {
   const prompt = PROMPT_BY_ID.get(ids[index]);
   if (!prompt) return { error: "Prompt missing.", status: 500 as const };
 
-  const elapsed = Date.now() - toMs(run.started_at);
-  const expired = elapsed > RUN_DURATION_MS + 1500;
-  const timedOut = input.timedOut === true || expired;
+  const elapsed = questionElapsedMs(run);
+  const expired = questionExpired(run);
+  const clientTimedOut = input.timedOut === true && (elapsed === null || elapsed >= QUESTION_DURATION_MS - 2000);
+  const timedOut = clientTimedOut || expired;
 
   if (timedOut) {
-    const nextAnswers = [...answers];
-    for (let i = index; i < 9; i += 1) {
-      nextAnswers.push({
-        index: i,
-        typed: null,
-        matched: null,
-        tier: null,
-        points: 0,
-        skipped: false,
-        timedOut: true,
-        explanation: null,
-      });
-    }
-    const updated = await sql<RunRow>(
-      `update daily_runs
-          set current_index = 9,
-              answers = $1,
-              status = 'completed',
-              completed_at = now()
-        where id = $2 and current_index = $3 and status = 'in_progress'
-        returning *`,
-      [JSON.stringify(nextAnswers), run.id, index],
-    );
-    if (!updated[0]) return { error: "This prompt was already answered.", status: 409 as const };
-    const { playerAfter, xpGained, streakAfter } = await finalizePlayerCompletion(player, date, updated[0].score);
+    const timed = await timeoutCurrentQuestion(player, run);
+    const completed = timed.run.status === "completed";
     return {
       matched: false,
       retry: false,
@@ -285,15 +296,13 @@ export async function submitAnswer(player: PlayerRow, input: SubmitInput) {
         matched: false,
         timedOut: true,
         skipped: false,
-        message: "Time is up. The run is finished with the answers you already gave.",
+        message: completed ? "Time is up on the last prompt. The run is finished." : "Time is up. No points on that prompt.",
         points: 0,
-        score: updated[0].score,
-        completed: true,
-        xpGained,
-        streak: streakAfter,
+        score: timed.run.score,
+        completed,
         rarestExamples: rarestExamples(prompt.id),
       },
-      state: await snapshot(playerAfter, updated[0]),
+      state: await snapshot(timed.player, timed.run),
     };
   }
 
@@ -373,6 +382,7 @@ async function advance(
             correct_count = $3,
             answers = $4,
             status = $5,
+            question_started_at = null,
             completed_at = case when $6 then now() else completed_at end
       where id = $7 and current_index = $8 and status = 'in_progress'
       returning *`,
@@ -466,8 +476,8 @@ async function completedSummary(player: PlayerRow, run: RunRow) {
   const timedOutRun = answers.some((answer) => answer.timedOut);
   const rawElapsed = run.completed_at
     ? Math.max(0, toMs(run.completed_at) - toMs(run.started_at))
-    : RUN_DURATION_MS;
-  const elapsedMs = timedOutRun ? RUN_DURATION_MS : Math.min(RUN_DURATION_MS, rawElapsed);
+    : 0;
+  const elapsedMs = rawElapsed;
   const collar = collarForScore(run.score);
 
   return {
@@ -511,7 +521,7 @@ export async function todayState(player: PlayerRow | null) {
     run = await resetLegacyRun(run);
     const checked = await autoExpireIfNeeded(player, run);
     activePlayer = checked.player;
-    run = checked.run;
+    run = await beginQuestionClock(checked.run);
   }
   return {
     ...meta,
@@ -626,3 +636,14 @@ export async function allTimeLeaderboard(viewerId: string | null, school?: strin
 }
 
 export type { PublicPrompt };
+
+export async function beginNextQuestion(player: PlayerRow) {
+  const date = ctDate();
+  let run = await getRun(player.id, date);
+  if (!run) return { error: "Start today's run first.", status: 400 as const };
+  run = await resetLegacyRun(run);
+  if (run.status === "completed") return { run: await snapshot(player, run) };
+  const checked = await autoExpireIfNeeded(player, run);
+  const started = await beginQuestionClock(checked.run);
+  return { run: await snapshot(checked.player, started) };
+}
