@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { COLLAR_TIERS } from "@/lib/collars";
 import { SCHOOLS } from "@/lib/ranks";
 
 type RankInfo = { name: string; minXp: number; next: { name: string; minXp: number } | null };
@@ -108,6 +109,14 @@ type ReviewItem = {
   exampleGroups?: ExampleGroups;
 };
 
+type SchoolStanding = {
+  school: string;
+  players: number;
+  averageScore: number;
+  totalScore: number;
+  place: number | null;
+};
+
 type BoardEntry = {
   playerId: string;
   displayName: string;
@@ -164,6 +173,51 @@ function tierMark(cell: ResultCell): string {
   if (cell.tier === "rare") return "🦴";
   if (cell.tier === "uncommon") return "🐾";
   return "🐕";
+}
+
+/** Spoiler-free share icon: 🦴 rare buried bone, 🐾 dug-up answer, ⬜ missed. */
+function shareMark(cell: ResultCell): string {
+  if (!cell.matched) return "⬜";
+  if (cell.tier === "rare" || cell.tier === "ultra") return "🦴";
+  return "🐾";
+}
+
+const SHARE_URL = "https://code-and-collar.vercel.app";
+
+function formatShareDate(date: string | undefined): string {
+  if (!date) return "";
+  const [year, month, day] = date.split("-").map(Number);
+  return new Date(Date.UTC(year, month - 1, day)).toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+async function copyText(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to the legacy copy path
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
 }
 
 
@@ -267,6 +321,9 @@ export function GameApp() {
   const [boardKind, setBoardKind] = useState<"today" | "all">("today");
   const [school, setSchool] = useState("All");
   const [board, setBoard] = useState<BoardEntry[]>([]);
+  const [standings, setStandings] = useState<SchoolStanding[]>([]);
+  const [leadingSchool, setLeadingSchool] = useState<string | null>(null);
+  const [boardView, setBoardView] = useState<"players" | "schools">("players");
   const [sponsors, setSponsors] = useState<Sponsor[]>([]);
   const [sponsorIndex, setSponsorIndex] = useState(0);
   const [sponsorOpen, setSponsorOpen] = useState(false);
@@ -517,11 +574,13 @@ export function GameApp() {
     setBusy(true);
     setError("");
     try {
-      const payload = await api<{ entries: BoardEntry[] }>(
+      const payload = await api<{ entries: BoardEntry[]; schoolStandings?: SchoolStanding[]; leadingSchool?: string | null }>(
         `/api/leaderboard?board=${kind}&school=${encodeURIComponent(nextSchool)}`,
         token,
       );
       setBoard(payload.entries);
+      setStandings(payload.schoolStandings ?? []);
+      setLeadingSchool(payload.leadingSchool ?? null);
       setBoardKind(kind);
       setSchool(nextSchool);
       setView("board");
@@ -535,28 +594,53 @@ export function GameApp() {
   function shareCard(): string {
     const summary = run?.summary ?? today?.run?.summary;
     const results = summary?.results ?? [];
-    const row = results.map((cell) => tierMark(cell)).join("");
-    const rank = summary?.rank ? `Rank #${summary.rank}` : "Rank —";
-    const rarest = summary?.rarestFind?.term
-      ? `Rarest Find: ${summary.rarestFind.term} (${summary.rarestFind.tierLabel})`
-      : "Rarest Find: —";
-    return [
-      `Code & Collar #${today?.dayNumber ?? 1}`,
-      `Rarity score ${summary?.score ?? 0} · ${summary?.collar?.name ?? "Puppy"} · ${summary?.answeredCount ?? 0}/9 answered · ${rank}`,
-      `Time ${summary ? formatElapsed(summary.elapsedMs) : "—"} · Streak ${summary?.streak ?? 0}`,
-      rarest,
+    const row = results.map((cell) => shareMark(cell)).join("");
+    const lines = [
+      `🐾 Code & Collar #${today?.dayNumber ?? 1} · ${formatShareDate(today?.date)}`,
+      `🐕 Pack Rank: ${summary?.collar?.name ?? "Porch Pup"}`,
+      `🦴 ${summary?.correctCount ?? 0}/9 correct · Dig Score ${summary?.score ?? 0}`,
       row,
-      "Sheppie & Duke Daily",
-    ].join("\n");
+    ];
+    if (player?.school) lines.push(`🎓 ${player.school}`);
+    lines.push(SHARE_URL);
+    return lines.join("\n");
   }
 
   async function copyShare() {
-    try {
-      await navigator.clipboard.writeText(shareCard());
+    const ok = await copyText(shareCard());
+    if (ok) {
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setError("Could not copy the score card. Select and copy it manually.");
+      setError("");
+      window.setTimeout(() => setCopied(false), 2200);
+    } else {
+      setError("Could not copy automatically. Press and hold the score card to copy it.");
+    }
+  }
+
+  async function shareScore() {
+    const text = shareCard();
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title: "Code & Collar", text });
+        return;
+      } catch (err) {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+      }
+    }
+    await copyShare();
+  }
+
+  async function saveSchool(nextSchool: string) {
+    if (!token) return;
+    setBadge(nextSchool);
+    try {
+      const session = await api<{ token: string; player: Player }>("/api/session", token, {
+        method: "POST",
+        body: JSON.stringify({ school: nextSchool }),
+      });
+      setToday((current) => (current ? { ...current, player: session.player } : current));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not save your law school.");
     }
   }
 
@@ -586,7 +670,7 @@ export function GameApp() {
             <strong>Code &amp; Collar</strong>
             <span>Louisiana Civil Law Daily</span>
           </div>
-          <div className="rank-pill">{player?.rank.name ?? "1L Pup"}</div>
+          <div className="rank-pill">🐾 {player?.rank.name ?? "Porch Pup"}</div>
         </div>
       </header>
 
@@ -597,10 +681,10 @@ export function GameApp() {
               <img src="/images/sheppie-duke.jpg" alt="Sheppie, the Civil Code scholar, and Duke, the courtroom hype buddy" />
               <div className="hero-copy">
                 <div className="kicker">Day {today?.dayNumber ?? "—"} · Resets midnight CT</div>
-                <h1>Type your answer. The rarer the find, the higher the collar.</h1>
+                <h1>Sniff out the answer. The rarer the buried bone, the higher your Pack Rank.</h1>
                 <p className="lede">
                   Nine short prompts, 25 seconds per question. Louisiana Civil Law, Common Law, and Mixed Jurisdiction.
-                  Sheppie keeps the citations honest. Duke cheers the rare finds.
+                  Sheppie sniffs out the citations. Duke digs up the rare bones.
                 </p>
                 <div className="stats">
                   <div className="stat"><b>{player?.streak ?? 0}</b><span>Day streak</span></div>
@@ -624,8 +708,13 @@ export function GameApp() {
               <h2>How the run works</h2>
               <p className="lede">
                 Type one legal answer for each prompt. A textbook answer earns fewer points. A rare or Best in Show answer earns more.
-                Your collar rank, from Puppy to Best in Show, comes from that rarity score. A wrong guess does not end the prompt: try again or skip while the clock runs.
+                Your Pack Rank, from Porch Pup to Best in Show, comes from that Dig Score. A wrong guess does not end the prompt: try again or skip while the clock runs.
               </p>
+              <ol className="pack-ladder" aria-label="Pack Rank Sniff and Dig tiers">
+                {COLLAR_TIERS.map((tier) => (
+                  <li key={tier.name}><span>{tier.emoji}</span> {tier.name}</li>
+                ))}
+              </ol>
             </section>
           </>
         )}
@@ -650,7 +739,7 @@ export function GameApp() {
           <section className="question-card">
             <div className="round-label">
               <span>Prompt {question.index + 1} of 9</span>
-              <span>Score {run?.score ?? 0} · {run?.collar?.name ?? "Puppy"}</span>
+              <span>Dig Score {run?.score ?? 0} · {run?.collar?.name ?? "Porch Pup"}</span>
             </div>
             <div className="meta-pills">
               <span className={jurisdictionClass(question.jurisdiction)}>{question.jurisdictionLabel}</span>
@@ -711,9 +800,9 @@ export function GameApp() {
             <div className="kicker" style={{ marginTop: 14 }}>
               Day {today?.dayNumber} complete {summary.timedOutRun ? "· Clock expired" : ""}
             </div>
-            <h1>{summary.score} rarity points</h1>
+            <h1>{summary.score} Dig Score</h1>
             <p className="lede">
-              Collar rank: {summary.collar.emoji} {summary.collar.name}. {summary.answeredCount}/9 prompts answered.
+              Pack Rank: {summary.collar.emoji} {summary.collar.name}. {summary.correctCount}/9 correct.
               {summary.rank ? ` #${summary.rank} of ${summary.field} on today's board.` : ""} Time {formatElapsed(summary.elapsedMs)}.
             </p>
             <div className="collar-result-banner">
@@ -739,9 +828,21 @@ export function GameApp() {
               ))}
             </div>
             <div className="notice">Next run unlocks at midnight Central. Countdown: {countdown}</div>
-            <pre className="notice" style={{ whiteSpace: "pre-wrap", fontFamily: "inherit" }}>{shareCard()}</pre>
+            <div className="share-card" aria-label="Shareable score card">
+              <div className="kicker">Your score card</div>
+              <pre className="share-card-text">{shareCard()}</pre>
+              <div className="share-legend small muted">🦴 rare bone dug up · 🐾 answer dug up · ⬜ missed</div>
+            </div>
+            <div className="field school-pick">
+              <label htmlFor="results-school">Your law school (shows on your card and the school standings)</label>
+              <select id="results-school" value={player?.school ?? ""} onChange={(event) => void saveSchool(event.target.value)}>
+                <option value="" disabled>Pick your law school</option>
+                {SCHOOLS.map((item) => <option key={item}>{item}</option>)}
+              </select>
+            </div>
             <div className="stack">
-              <button className="btn btn-primary" onClick={() => void copyShare()}>{copied ? "Copied" : "Copy shareable score card"}</button>
+              <button className="btn btn-primary btn-share" onClick={() => void shareScore()}>{copied ? "Copied!" : "Share My Score"}</button>
+              <button className="btn btn-secondary" onClick={() => void copyShare()}>{copied ? "Copied!" : "Copy Score Card"}</button>
               <button className="btn btn-secondary" onClick={() => void openReview()}>Review today&apos;s answers</button>
               <button className="btn btn-ghost" onClick={() => void openBoard("today")}>Live leaderboard</button>
               <button className="btn btn-ghost" onClick={() => setView("home")}>Back to the kennel</button>
@@ -771,11 +872,39 @@ export function GameApp() {
         {view === "board" && (
           <section className="panel">
             <h2>{boardKind === "today" ? "Today's leaderboard" : "All-time XP"}</h2>
-            <p className="lede">Sample classmates keep the board lively. Your rarity score ranks with everyone who finished.</p>
+            <p className="lede">Sample classmates keep the board lively. Your Dig Score ranks with everyone who finished.</p>
+            <div className="board-toggle" role="tablist" aria-label="Leaderboard view">
+              <button role="tab" aria-selected={boardView === "players"} className={`btn ${boardView === "players" ? "btn-primary" : "btn-ghost"}`} onClick={() => setBoardView("players")}>Individual Leaderboard</button>
+              <button role="tab" aria-selected={boardView === "schools"} className={`btn ${boardView === "schools" ? "btn-primary" : "btn-ghost"}`} onClick={() => setBoardView("schools")}>Law School Standings</button>
+            </div>
             <div className="stack">
               <button className="btn btn-ghost" onClick={() => void openBoard("today", school)}>Today</button>
               <button className="btn btn-ghost" onClick={() => void openBoard("all", school)}>All-time XP</button>
             </div>
+            {boardView === "schools" ? (
+              <div className="standings">
+                <div className={`standings-leader ${leadingSchool ? "" : "empty"}`}>
+                  {leadingSchool
+                    ? <>🏆 <b>{leadingSchool}</b> is winning {boardKind === "today" ? "today" : "all-time"}!</>
+                    : <>🐾 No law school scores {boardKind === "today" ? "yet today" : "yet"}. Finish today&apos;s dig and pick your school to put it on the board.</>}
+                </div>
+                {standings.map((standing) => (
+                  <div className={`standing-row ${standing.school === leadingSchool ? "leader" : ""} ${standing.school === player?.school ? "you" : ""}`} key={standing.school}>
+                    <b className="standing-place">{standing.place ?? "—"}</b>
+                    <div>
+                      <b>{standing.school}{standing.school === player?.school ? " · your school" : ""}</b>
+                      <div className="small muted">{standing.players} {standing.players === 1 ? "player" : "players"}</div>
+                    </div>
+                    <div className="standing-score">
+                      <b>{standing.players ? standing.averageScore : "—"}</b>
+                      <div className="small muted">avg {boardKind === "today" ? "Dig Score" : "XP"}</div>
+                    </div>
+                  </div>
+                ))}
+                <p className="small muted">Ranked by average score of real players. Sample classmates are not counted.</p>
+              </div>
+            ) : (
+            <>
             <div className="field">
               <label htmlFor="school-filter">School</label>
               <select id="school-filter" value={school} onChange={(event) => void openBoard(boardKind, event.target.value)}>
@@ -795,6 +924,8 @@ export function GameApp() {
                 </div>
               ))}
             </div>
+            </>
+            )}
             <div className="stack">
               <button className="btn btn-ghost" onClick={() => setView(completed ? "results" : "home")}>Back</button>
             </div>

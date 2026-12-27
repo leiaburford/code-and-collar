@@ -4,7 +4,7 @@ import { dailyPromptIds, featuredPromptIds, isKnownPrompt, publicPrompt, type Pu
 import { newId, type PlayerRow } from "@/lib/auth";
 import { collarForScore, JURISDICTION_LABEL } from "@/lib/collars";
 import { matchAnswer } from "@/lib/match";
-import { rankForXp } from "@/lib/ranks";
+import { LAW_SCHOOLS, normalizeSchool, rankForXp } from "@/lib/ranks";
 import { QUESTION_DURATION_MS, QUESTION_GRACE_MS, QUESTION_SECONDS, xpForCompletedRun } from "@/lib/scoring";
 import { ctDate, dayNumber, msUntilNextMidnightCT, previousCtDate } from "@/lib/time";
 
@@ -581,7 +581,7 @@ export async function todayState(player: PlayerRow | null) {
     ...meta,
     player: {
       displayName: activePlayer.display_name,
-      school: activePlayer.school,
+      school: normalizeSchool(activePlayer.school),
       xp: activePlayer.xp,
       streak: activePlayer.streak,
       rank: rankForXp(activePlayer.xp),
@@ -634,7 +634,7 @@ export async function todayLeaderboard(viewerId: string | null, school?: string 
     ...real.map((row) => ({
       playerId: row.player_id,
       displayName: row.display_name,
-      school: row.school,
+      school: normalizeSchool(row.school),
       score: row.score,
       correctCount: row.correct_count,
       xp: row.xp,
@@ -648,7 +648,7 @@ export async function todayLeaderboard(viewerId: string | null, school?: string 
       return {
         playerId: row.id,
         displayName: row.display_name ?? "Sample classmate",
-        school: row.school,
+        school: normalizeSchool(row.school),
         score: sample.score,
         correctCount: sample.correctCount,
         xp: row.xp,
@@ -673,11 +673,11 @@ export async function allTimeLeaderboard(viewerId: string | null, school?: strin
       order by xp desc, display_name asc`,
   );
   const entries: BoardEntry[] = rows
-    .filter((row) => !school || school === "All" || row.school === school)
+    .filter((row) => !school || school === "All" || normalizeSchool(row.school) === school)
     .map((row) => ({
       playerId: row.id,
       displayName: row.display_name ?? "Player",
-      school: row.school,
+      school: normalizeSchool(row.school),
       score: row.xp,
       correctCount: 0,
       xp: row.xp,
@@ -687,6 +687,79 @@ export async function allTimeLeaderboard(viewerId: string | null, school?: strin
       you: row.id === viewerId,
     }));
   return { entries };
+}
+
+
+export type SchoolStanding = {
+  school: string;
+  players: number;
+  averageScore: number;
+  totalScore: number;
+  place: number | null;
+};
+
+/**
+ * Law School Standings: ranks LSU Law, Tulane Law, Loyola New Orleans, and Southern Law
+ * by average Dig Score (today's completed runs, or career XP for the all-time board).
+ * Only real players count; sample classmates are left out so the rivalry stays honest.
+ */
+export async function schoolStandings(board: "today" | "all") {
+  const date = ctDate();
+  const rows =
+    board === "all"
+      ? await sql<{ school: string | null; score: number }>(
+          `select school, xp as score from players
+            where is_sample = false and display_name is not null and school is not null
+              and (xp > 0 or last_completed_date is not null)`,
+        )
+      : await sql<{ school: string | null; score: number }>(
+          `select p.school, r.score
+             from daily_runs r
+             join players p on p.id = r.player_id
+            where r.play_date = $1 and r.status = 'completed' and p.is_sample = false
+              and p.display_name is not null and p.school is not null`,
+          [date],
+        );
+
+  const totals = new Map<string, { players: number; total: number }>();
+  for (const school of LAW_SCHOOLS) totals.set(school, { players: 0, total: 0 });
+  for (const row of rows) {
+    const school = normalizeSchool(row.school);
+    if (!school || !totals.has(school)) continue;
+    const bucket = totals.get(school)!;
+    bucket.players += 1;
+    bucket.total += Number(row.score) || 0;
+  }
+
+  const standings: SchoolStanding[] = LAW_SCHOOLS.map((school) => {
+    const bucket = totals.get(school)!;
+    return {
+      school,
+      players: bucket.players,
+      totalScore: bucket.total,
+      averageScore: bucket.players ? Math.round(bucket.total / bucket.players) : 0,
+      place: null,
+    };
+  }).sort(
+    (a, b) =>
+      Number(b.players > 0) - Number(a.players > 0) ||
+      b.averageScore - a.averageScore ||
+      b.players - a.players ||
+      a.school.localeCompare(b.school),
+  );
+
+  // Schools with no players stay unranked; ties share a place (1, 1, 3).
+  let ranked = 0;
+  for (let i = 0; i < standings.length; i += 1) {
+    const standing = standings[i];
+    if (standing.players === 0) break;
+    ranked += 1;
+    const prev = i > 0 ? standings[i - 1] : null;
+    standing.place = prev && prev.place !== null && prev.averageScore === standing.averageScore ? prev.place : ranked;
+  }
+
+  const leader = standings.find((s) => s.players > 0)?.school ?? null;
+  return { date, standings, leader };
 }
 
 export type { PublicPrompt };

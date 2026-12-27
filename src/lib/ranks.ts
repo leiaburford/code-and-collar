@@ -1,10 +1,10 @@
 export const RANKS = [
-  { name: "1L Pup", minXp: 0 },
-  { name: "2L Clerk", minXp: 1000 },
-  { name: "3L Advocate", minXp: 2500 },
-  { name: "Bar Passer", minXp: 5000 },
-  { name: "Civilist", minXp: 9000 },
-  { name: "Supreme Court Justice", minXp: 15000 },
+  { name: "Porch Pup", minXp: 0 },
+  { name: "Backyard Sniffer", minXp: 1000 },
+  { name: "Yard Digger", minXp: 2500 },
+  { name: "Bloodhound", minXp: 5000 },
+  { name: "Top Dog", minXp: 9000 },
+  { name: "Best in Show", minXp: 15000 },
 ] as const;
 
 export type RankName = (typeof RANKS)[number]["name"];
@@ -21,11 +21,21 @@ export function rankForXp(xp: number): { name: RankName; minXp: number; next: { 
 
 export const SCHOOLS = [
   "LSU Law",
-  "Loyola Law",
   "Tulane Law",
+  "Loyola New Orleans",
   "Southern Law",
-  "LA Bar / Alumni",
-  "Other",
+  "Other / Alumni",
 ] as const;
 
+/** The four Louisiana law schools ranked in Law School Standings. */
+export const LAW_SCHOOLS = ["LSU Law", "Tulane Law", "Loyola New Orleans", "Southern Law"] as const;
+
 export type School = (typeof SCHOOLS)[number];
+
+/** Map older badge names to the current list so saved players keep their school. */
+export function normalizeSchool(value: string | null | undefined): string | null {
+  if (!value) return null;
+  if (value === "Loyola Law") return "Loyola New Orleans";
+  if (value === "LA Bar / Alumni" || value === "Other") return "Other / Alumni";
+  return value;
+}

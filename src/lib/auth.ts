@@ -1,6 +1,6 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { sql } from "@/lib/db";
-import { SCHOOLS, type School } from "@/lib/ranks";
+import { normalizeSchool, SCHOOLS, type School } from "@/lib/ranks";
 
 export type PlayerRow = {
   id: string;
@@ -55,7 +55,7 @@ export function publicPlayer(player: PlayerRow) {
   return {
     id: player.id,
     displayName: player.display_name,
-    school: player.school,
+    school: normalizeSchool(player.school),
     xp: player.xp,
     streak: player.streak,
     lastCompletedDate: player.last_completed_date,
