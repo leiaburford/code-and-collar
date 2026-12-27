@@ -449,7 +449,6 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
   .modal { margin-bottom: 0; }
 }
 
-
 /* === Unified Run Clock === */
 .run-clock {
   display: grid;
@@ -515,17 +514,17 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
   background: #ffcfcf;
 }
 
-/* === 9-Tier Ocean Depth Meter === */
-.depth-meter {
+/* === 9-Collar dog progression === */
+.collar-track {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 16px;
-  color: #f6f0e2;
-  background: linear-gradient(135deg, var(--depth-bg, #132642) 0%, #091526 100%);
-  border: 1px solid rgba(201, 154, 58, 0.3);
+  background: var(--parchment);
+  border: 1px solid var(--line);
+  color: var(--navy);
 }
 
-.depth-meter-top {
+.collar-track-top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -533,54 +532,45 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
   flex-wrap: wrap;
 }
 
-.depth-title {
+.collar-title {
   display: flex;
   align-items: center;
   gap: 6px;
   font-weight: 700;
   font-size: 0.92rem;
+  color: var(--navy);
 }
 
-.depth-meters-tag {
-  font-size: 0.76rem;
-  color: #d9cba8;
-  font-weight: 600;
-}
-
-.rarity-pill {
+.collar-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   padding: 3px 9px;
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 700;
-  background: rgba(201, 154, 58, 0.2);
-  color: #f5d88e;
+  background: rgba(201, 154, 58, 0.16);
+  color: var(--burgundy);
   border: 1px solid rgba(201, 154, 58, 0.45);
 }
 
-.depth-ladder {
+.collar-ladder {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
   gap: 5px;
   margin-top: 10px;
 }
 
-.depth-step {
-  height: 10px;
+.collar-step {
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  position: relative;
-  transition: transform 0.15s ease, background 0.15s ease;
+  background: #e7dcc8;
 }
 
-.depth-step.ok { background: #38a169; }
-.depth-step.miss { background: #c53030; }
-.depth-step.now {
-  background: var(--gold);
-  box-shadow: 0 0 0 2px rgba(201, 154, 58, 0.4);
-  transform: scaleY(1.2);
+.collar-step.ok { background: var(--gold); }
+.collar-step.miss { background: var(--burgundy); }
+.collar-step.now {
+  background: var(--burgundy);
+  box-shadow: 0 0 0 2px rgba(122, 31, 43, 0.22);
 }
 
 /* === Jurisdiction Pills === */
@@ -615,9 +605,9 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
 }
 
 .pill-mixed {
-  background: rgba(22, 93, 114, 0.13);
-  color: #114b5f;
-  border: 1px solid rgba(22, 93, 114, 0.3);
+  background: rgba(201, 154, 58, 0.16);
+  color: #7a5a16;
+  border: 1px solid rgba(201, 154, 58, 0.4);
 }
 
 .pill-cat {
@@ -626,29 +616,23 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
   border: 1px solid var(--line);
 }
 
-/* === Max Depth Result Showcase === */
-.depth-result-banner {
+.collar-result-banner {
   margin-top: 14px;
   padding: 14px 16px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #132642 0%, #071120 100%);
-  color: #f6f0e2;
-  border: 1px solid rgba(201, 154, 58, 0.45);
+  background: var(--parchment);
+  border: 1px solid var(--gold);
+  color: var(--navy);
 }
 
-.depth-result-banner .kicker {
-  color: var(--gold);
-}
-
-.depth-result-banner h2 {
-  color: #ffffff;
+.collar-result-banner h2 {
   margin-top: 4px;
   font-size: 1.25rem;
 }
 
-.depth-result-banner p {
+.collar-result-banner p {
   margin: 4px 0 0;
-  color: #d9cba8;
+  color: var(--muted);
   font-size: 0.86rem;
 }
 
@@ -659,25 +643,26 @@ h2 { font-size: 1.35rem; line-height: 1.25; }
   margin-top: 14px;
 }
 
-.depth-cell {
+.collar-cell {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 4px;
   padding: 8px 10px;
   border-radius: 12px;
   background: var(--parchment);
   border: 1px solid var(--line);
-  font-size: 0.82rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--navy);
 }
 
-.depth-cell.ok {
-  border-color: rgba(56, 161, 105, 0.45);
-  background: #edf7f0;
+.collar-cell.ok {
+  border-color: rgba(31, 122, 77, 0.4);
+  background: #f3f8f1;
 }
 
-.depth-cell.miss {
-  border-color: rgba(197, 48, 48, 0.3);
-  background: #fdf2f2;
+.collar-cell.miss {
+  border-color: rgba(122, 31, 43, 0.28);
+  background: #fbf4f2;
 }

@@ -1,23 +1,20 @@
-import { QUESTION_BY_ID, questionsForDepth, type Question } from "@/data/questions";
+import { QUESTION_BY_ID, questionsForCollar, type Question } from "@/data/questions";
 import {
   JURISDICTION_LABEL,
-  tierForDepth,
-  type DepthLevel,
+  tierForCollar,
+  type CollarLevel,
   type Jurisdiction,
-} from "@/lib/depths";
+} from "@/lib/collars";
 import { hashString, mulberry32, shuffle } from "@/lib/rng";
 import { RUN_DURATION_SECONDS } from "@/lib/scoring";
 
 export type PublicQuestion = {
   index: number;
   id: string;
-  depth: DepthLevel;
-  depthName: string;
-  depthSubtitle: string;
-  depthMeters: string;
-  depthEmoji: string;
-  rarityLabel: string;
-  rarityPercent: number;
+  collar: CollarLevel;
+  collarName: string;
+  collarSubtitle: string;
+  collarEmoji: string;
   jurisdiction: Jurisdiction;
   jurisdictionLabel: string;
   category: string;
@@ -29,14 +26,13 @@ export type PublicQuestion = {
 };
 
 /**
- * Picks 9 questions for the given Central Time date — strictly ordered
- * from Depth 1 (Surface / 1L Basics) down to Depth 9 (The Abyss / Arcane Law),
- * with a balanced mix of Civil Law, Common Law, and Mixed Jurisdiction every day.
+ * Picks 9 questions for the given Central Time date, ordered from
+ * Collar 1 (Puppy) through Collar 9 (Best in Show), with a balanced mix
+ * of Civil Law, Common Law, and Mixed Jurisdiction every day.
  */
 export function dailyQuestionIds(dateStr: string): string[] {
   const random = mulberry32(hashString(`code-and-collar-v2:${dateStr}`));
-  // Target balanced jurisdiction pattern across the 9 depth tiers:
-  // 3 Civil, 3 Common, 3 Mixed (shuffled across depths 1..9 each day).
+  // 3 Civil, 3 Common, 3 Mixed, shuffled across the 9 collar tiers each day.
   const targetJurisdictions = shuffle<Jurisdiction>(
     ["civil", "civil", "civil", "common", "common", "common", "mixed", "mixed", "mixed"],
     random,
@@ -44,8 +40,8 @@ export function dailyQuestionIds(dateStr: string): string[] {
 
   const picked: string[] = [];
   for (let d = 1; d <= 9; d += 1) {
-    const depth = d as DepthLevel;
-    const pool = questionsForDepth(depth);
+    const collar = d as CollarLevel;
+    const pool = questionsForCollar(collar);
     const wanted = targetJurisdictions[d - 1];
     const matching = pool.filter((q) => q.jurisdiction === wanted);
     const candidates = matching.length > 0 ? matching : pool;
@@ -68,17 +64,14 @@ export function publicQuestion(
 ): PublicQuestion {
   const question = QUESTION_BY_ID.get(questionId);
   if (!question) throw new Error("Unknown question");
-  const tier = tierForDepth(question.depth);
+  const tier = tierForCollar(question.collar);
   return {
     index,
     id: question.id,
-    depth: question.depth,
-    depthName: tier.name,
-    depthSubtitle: tier.subtitle,
-    depthMeters: tier.meters,
-    depthEmoji: tier.emoji,
-    rarityLabel: tier.rarityLabel,
-    rarityPercent: tier.rarityPercent,
+    collar: question.collar,
+    collarName: tier.name,
+    collarSubtitle: tier.subtitle,
+    collarEmoji: tier.emoji,
     jurisdiction: question.jurisdiction,
     jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
     category: question.category,

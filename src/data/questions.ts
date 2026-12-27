@@ -1,8 +1,8 @@
-import type { DepthLevel, Jurisdiction } from "@/lib/depths";
+import type { CollarLevel, Jurisdiction } from "@/lib/collars";
 
 export type Question = {
   id: string;
-  depth: DepthLevel;
+  collar: CollarLevel;
   jurisdiction: Jurisdiction;
   category: string;
   prompt: string;
@@ -15,7 +15,7 @@ export type Question = {
 export const QUESTIONS: Question[] = [
   {
     "id": "d1-c1",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "civil",
     "category": "Vocabulary",
     "prompt": "Under the Louisiana Civil Code, what are the three elements of full ownership?",
@@ -31,7 +31,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-c2",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "civil",
     "category": "Cite the Code",
     "prompt": "Which foundational Civil Code article states that every act causing damage obliges the person at fault to repair it?",
@@ -47,7 +47,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-c3",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "civil",
     "category": "Cite the Code",
     "prompt": "What is the liberative prescriptive period for general delictual (tort) actions in Louisiana?",
@@ -63,7 +63,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-c4",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "civil",
     "category": "Vocabulary",
     "prompt": "In Louisiana property law, what is a 'usufruct'?",
@@ -79,7 +79,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-m1",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "common",
     "category": "Contracts",
     "prompt": "Under common law contract formation, what is 'consideration'?",
@@ -95,7 +95,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-m2",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "common",
     "category": "Torts",
     "prompt": "Which four elements establish a prima facie case of common-law negligence?",
@@ -111,7 +111,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-m3",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "What is the largest and most complete estate in land recognized at common law?",
@@ -127,7 +127,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-m4",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "common",
     "category": "Criminal Law",
     "prompt": "In criminal law, what does 'mens rea' refer to?",
@@ -143,7 +143,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-x1",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Louisiana Civil Code counterpart to common-law 'tort'?",
@@ -159,7 +159,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-x2",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "In Louisiana contract law, what replaces common-law 'consideration'?",
@@ -175,7 +175,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-x3",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana classify property instead of common law's 'real' and 'personal' property?",
@@ -191,7 +191,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d1-x4",
-    "depth": 1,
+    "collar": 1,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Civil Code counterpart to common-law 'statute of limitations'?",
@@ -207,7 +207,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-c1",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "civil",
     "category": "Successions",
     "prompt": "What are the formal requirements for a valid olographic testament in Louisiana?",
@@ -223,7 +223,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-c2",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "civil",
     "category": "Cite the Code",
     "prompt": "What is the default liberative prescriptive period for personal actions (including most breach-of-contract claims) in Louisiana?",
@@ -239,7 +239,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-c3",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "civil",
     "category": "Vocabulary",
     "prompt": "In Louisiana sales law, what is 'redhibition'?",
@@ -255,7 +255,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-c4",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "civil",
     "category": "Property",
     "prompt": "Under Louisiana law, how long is the acquisitive prescription period for an immovable without good faith or just title?",
@@ -271,7 +271,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-m1",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "common",
     "category": "Contracts",
     "prompt": "Under the common-law 'mailbox rule', when is an acceptance by mail generally effective?",
@@ -287,7 +287,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-m2",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "common",
     "category": "Evidence",
     "prompt": "Under Federal Rule of Evidence 801(c), what defines 'hearsay'?",
@@ -303,7 +303,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-m3",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "common",
     "category": "Torts",
     "prompt": "What distinguishes common-law 'assault' from 'battery'?",
@@ -319,7 +319,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-m4",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "common",
     "category": "Con Law",
     "prompt": "Under Equal Protection strict scrutiny, the government must prove the classification is:",
@@ -335,7 +335,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-x1",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'jurisprudence constante' differ from common-law 'stare decisis'?",
@@ -351,7 +351,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-x2",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Civil Code counterpart to common-law 'adverse possession'?",
@@ -367,7 +367,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-x3",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "Which common-law estate is the closest functional counterpart to a Louisiana 'usufruct'?",
@@ -383,7 +383,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d2-x4",
-    "depth": 2,
+    "collar": 2,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Civil Code counterpart to a common-law 'easement appurtenant'?",
@@ -399,7 +399,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-c1",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "civil",
     "category": "Torts",
     "prompt": "Under Louisiana's amended comparative fault article (effective Jan. 1, 2026), at what percentage of fault is a plaintiff barred from recovery?",
@@ -415,7 +415,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-c2",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "civil",
     "category": "Successions",
     "prompt": "In Louisiana, who qualifies as a 'forced heir' based on age?",
@@ -431,7 +431,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-c3",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "civil",
     "category": "Property",
     "prompt": "What four requirements establish 10-year acquisitive prescription of an immovable in Louisiana?",
@@ -447,7 +447,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-c4",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "civil",
     "category": "Obligations",
     "prompt": "What are the formal requirements of a Louisiana 'authentic act'?",
@@ -463,7 +463,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-m1",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "common",
     "category": "Contracts",
     "prompt": "Under the common-law Statute of Frauds, which of these agreements generally requires a signed writing?",
@@ -479,7 +479,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-m2",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "Which four unities are traditionally required to create a common-law joint tenancy with right of survivorship?",
@@ -495,7 +495,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-m3",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "common",
     "category": "Torts",
     "prompt": "What does the common-law 'eggshell skull' (thin skull) rule establish?",
@@ -511,7 +511,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-m4",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "common",
     "category": "Evidence",
     "prompt": "Under FRE 803(2), what makes an out-of-court statement admissible as an 'excited utterance'?",
@@ -527,7 +527,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-x1",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does an irrevocable 'firm offer' work in Louisiana Civil Law compared to classic Common Law?",
@@ -543,7 +543,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-x2",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "Which remedy is the default for breach of contract in Louisiana Civil Law vs. Common Law?",
@@ -559,7 +559,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-x3",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana protect children at death compared to most common-law states?",
@@ -575,7 +575,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d3-x4",
-    "depth": 3,
+    "collar": 3,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "In Louisiana, what is the Civil Code counterpart to common-law 'condition precedent'?",
@@ -591,7 +591,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-c1",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "civil",
     "category": "Successions",
     "prompt": "Under La. C.C. art. 1577, where must the testator sign a standard Louisiana notarial testament?",
@@ -607,7 +607,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-c2",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "civil",
     "category": "Property",
     "prompt": "Under Louisiana law, how is a predial servitude extinguished by nonuse?",
@@ -623,7 +623,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-c3",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "civil",
     "category": "Torts",
     "prompt": "What must a plaintiff prove under La. C.C. art. 2317.1 for damage caused by a ruin, vice, or defect in a thing?",
@@ -639,7 +639,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-c4",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "civil",
     "category": "Family Law",
     "prompt": "Under La. C.C. art. 103(1), how long must spouses with minor children live separate and apart to obtain a no-fault divorce?",
@@ -655,7 +655,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-m1",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "common",
     "category": "Torts",
     "prompt": "What does the Latin maxim 'res ipsa loquitur' allow a negligence plaintiff to establish?",
@@ -671,7 +671,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-m2",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "common",
     "category": "Contracts",
     "prompt": "What does the common-law 'parol evidence rule' generally bar?",
@@ -687,7 +687,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-m3",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "common",
     "category": "Criminal Law",
     "prompt": "What distinguishes common-law 'embezzlement' from 'larceny'?",
@@ -703,7 +703,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-m4",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "common",
     "category": "Con Law",
     "prompt": "What does the 'Dormant Commerce Clause' prohibit states from doing?",
@@ -719,7 +719,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-x1",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "In Louisiana, how does 'detrimental reliance' (La. C.C. art. 1967) compare to common-law 'promissory estoppel'?",
@@ -735,7 +735,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-x2",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Civil Code counterpart to a common-law 'third-party beneficiary contract'?",
@@ -751,7 +751,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-x3",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'peremption' differ from both liberative prescription and common-law statutes of limitation?",
@@ -767,7 +767,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d4-x4",
-    "depth": 4,
+    "collar": 4,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "In Louisiana, how does 'confusion' (La. C.C. art. 1903) mirror the common-law doctrine of 'merger'?",
@@ -783,7 +783,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-c1",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "civil",
     "category": "Sales",
     "prompt": "When may a seller rescind the sale of a corporeal immovable for 'lesion beyond moiety' in Louisiana?",
@@ -799,7 +799,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-c2",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "civil",
     "category": "Obligations",
     "prompt": "In Louisiana obligations law, what is 'compensation' (La. C.C. art. 1893)?",
@@ -815,7 +815,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-c3",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "civil",
     "category": "Successions",
     "prompt": "What does the Louisiana doctrine of 'seisin' (le mort saisit le vif) establish at the moment of death?",
@@ -831,7 +831,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-c4",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "civil",
     "category": "Torts",
     "prompt": "Under La. C.C. art. 667, which two activities remain strictly 'ultrahazardous' in Louisiana?",
@@ -839,7 +839,7 @@ export const QUESTIONS: Question[] = [
       "Pile driving and blasting with explosives",
       "Crop dusting and oil refining",
       "Demolition and transporting gasoline",
-      "Operating cranes and excavating trenches"
+      "Operating cranes and excavating pits"
     ],
     "answer": 0,
     "citation": "La. C.C. art. 667",
@@ -847,7 +847,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-m1",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "Under the classic common-law Rule Against Perpetuities, a contingent future interest is void unless it must vest, if at all, within:",
@@ -863,7 +863,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-m2",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "common",
     "category": "Evidence",
     "prompt": "Under FRE 804(b)(2), in which proceedings is a 'dying declaration' admissible?",
@@ -879,7 +879,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-m3",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "common",
     "category": "Contracts",
     "prompt": "Under UCC Article 2 (adopted in common-law states), what is the 'battle of the forms' rule in § 2-207?",
@@ -895,7 +895,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-m4",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "common",
     "category": "Equity",
     "prompt": "What does the equitable defense of 'laches' require a defendant to prove?",
@@ -911,7 +911,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-x1",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'lesion beyond moiety' contrast with common-law contract adequacy rules?",
@@ -927,7 +927,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-x2",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Louisiana Civil Code counterpart to common-law 'fraudulent transfer / conveyance'?",
@@ -943,7 +943,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-x3",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'solidary obligation' compare to common-law 'joint and several liability'?",
@@ -959,7 +959,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d5-x4",
-    "depth": 5,
+    "collar": 5,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the Civil Code counterpart to common-law 'accord and satisfaction' by transferring property to settle a debt?",
@@ -975,7 +975,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-c1",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "civil",
     "category": "Obligations",
     "prompt": "What is the 'oblique action' under La. C.C. art. 2044?",
@@ -991,7 +991,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-c2",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "civil",
     "category": "Obligations",
     "prompt": "Under La. C.C. art. 2298, what makes 'enrichment without cause' (actio de in rem verso) a subsidiary remedy?",
@@ -1007,7 +1007,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-c3",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "civil",
     "category": "Property",
     "prompt": "In Louisiana property law, what is 'habitation' (La. C.C. art. 639)?",
@@ -1023,7 +1023,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-c4",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "civil",
     "category": "Successions",
     "prompt": "What does La. C.C. art. 1520 prohibit under the rule against 'prohibited substitutions'?",
@@ -1039,7 +1039,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-m1",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "What is a common-law 'profit à prendre'?",
@@ -1055,7 +1055,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-m2",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "common",
     "category": "Trusts & Equity",
     "prompt": "When does a common-law court apply the 'cy pres' doctrine?",
@@ -1071,7 +1071,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-m3",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "common",
     "category": "Evidence",
     "prompt": "Under the common-law 'best evidence rule' (FRE 1002), when is the original writing, recording, or photograph required?",
@@ -1087,7 +1087,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-m4",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "common",
     "category": "Latin & French Maxims",
     "prompt": "What does the statutory-interpretation canon 'ejusdem generis' mean?",
@@ -1103,7 +1103,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-x1",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'negotiorum gestio' (La. C.C. art. 2292) clash with the classic common-law rule on volunteers?",
@@ -1119,7 +1119,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-x2",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the rule of 'contra proferentem' recognized in both Louisiana Civil Law and Common Law?",
@@ -1135,7 +1135,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-x3",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "When does ownership of a thing transfer in a sale under Louisiana Civil Law vs. Common Law (UCC Art. 2)?",
@@ -1151,7 +1151,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d6-x4",
-    "depth": 6,
+    "collar": 6,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'public records doctrine' (La. C.C. art. 3338) differ from common-law 'notice' recording statutes?",
@@ -1167,7 +1167,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-c1",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "civil",
     "category": "Obligations",
     "prompt": "In Louisiana obligations law, what distinguishes an 'absolute simulation' from a 'relative simulation'?",
@@ -1183,7 +1183,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-c2",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "civil",
     "category": "Property",
     "prompt": "Under La. C.C. art. 740, which predial servitudes can be acquired by 'destination of the owner' or acquisitive prescription?",
@@ -1199,7 +1199,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-c3",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "civil",
     "category": "Conflicts",
     "prompt": "What is Louisiana's general rule on 'renvoi' under La. C.C. art. 3517?",
@@ -1215,7 +1215,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-c4",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "civil",
     "category": "Torts",
     "prompt": "Under La. C.C. art. 2321, which animal owner remains subject to strict liability in Louisiana?",
@@ -1231,7 +1231,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-m1",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "What does the historical common-law 'Rule in Shelley's Case' do to 'to A for life, then to A's heirs'?",
@@ -1247,7 +1247,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-m2",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "What is the 'Doctrine of Worthier Title' in common-law future interests?",
@@ -1263,7 +1263,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-m3",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "common",
     "category": "Latin & French Maxims",
     "prompt": "What does the common-law property maxim 'nemo dat quod non habet' mean?",
@@ -1279,7 +1279,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-m4",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "common",
     "category": "Latin & French Maxims",
     "prompt": "In statutory interpretation, what does 'expressio unius est exclusio alterius' mean?",
@@ -1295,7 +1295,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-x1",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does Louisiana's 'jactitation' (now part of the possessory action, La. C.C.P. art. 3655) compare to common-law 'slander of title / quiet title'?",
@@ -1311,7 +1311,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-x2",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What is the civilian 'rebus sic stantibus' doctrine, and what is its common-law analog?",
@@ -1327,7 +1327,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-x3",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does common-law 'quantum meruit' differ from Louisiana's 'enrichment without cause' (art. 2298)?",
@@ -1343,7 +1343,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d7-x4",
-    "depth": 7,
+    "collar": 7,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How did both Louisiana Civil Law and Common Law overcome the old maxim 'actio personalis moritur cum persona'?",
@@ -1359,7 +1359,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-c1",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "civil",
     "category": "Security Rights",
     "prompt": "What is the effect of a 'pactum de non alienando' clause in a Louisiana mortgage?",
@@ -1375,7 +1375,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-c2",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "civil",
     "category": "Obligations",
     "prompt": "Under La. C.C. art. 1879, what is 'subjective novation'?",
@@ -1391,7 +1391,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-c3",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "civil",
     "category": "Property",
     "prompt": "Under La. C.C. art. 550, what distinguishes 'civil fruits' from 'natural fruits'?",
@@ -1407,7 +1407,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-c4",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "civil",
     "category": "Successions",
     "prompt": "In Louisiana successions, what is 'collation' (La. C.C. art. 1227)?",
@@ -1423,7 +1423,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-m1",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "common",
     "category": "Property",
     "prompt": "What was the notorious common-law 'Rule in Dumpor's Case' (1603)?",
@@ -1439,7 +1439,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-m2",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "common",
     "category": "Extraordinary Writs",
     "prompt": "What is a common-law writ of 'quo warranto'?",
@@ -1455,7 +1455,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-m3",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "common",
     "category": "Extraordinary Writs",
     "prompt": "When is a federal writ of error 'coram nobis' used?",
@@ -1471,7 +1471,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-m4",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "common",
     "category": "Common Law Ethics",
     "prompt": "What did the historical common-law doctrines of 'maintenance' and 'champerty' prohibit?",
@@ -1487,7 +1487,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-x1",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What does the Latin maxim 'noscitur a sociis' teach in both civilian and common-law statutory interpretation?",
@@ -1503,7 +1503,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-x2",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What does 'volenti non fit injuria' express across common law and civilian tort theory?",
@@ -1519,13 +1519,13 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-x3",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "How does the common-law 'ad coelum' doctrine compare to Louisiana's La. C.C. art. 490?",
     "choices": [
-      "Both start from ownership extending above and below the surface, while modern law limits airspace control to what can be reasonably used (Causby / art. 490)",
-      "Louisiana gives all subsurface oil and gas to the state automatically",
+      "Both start from ownership extending above and below the land, while modern law limits airspace control to what can be reasonably used (Causby / art. 490)",
+      "Louisiana gives all underground oil and gas to the state automatically",
       "Common law forbids landowners from owning anything below 10 feet",
       "Ad coelum grants landowners absolute power to ban commercial airlines at 30,000 feet"
     ],
@@ -1535,7 +1535,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d8-x4",
-    "depth": 8,
+    "collar": 8,
     "jurisdiction": "mixed",
     "category": "Mixed Contrast",
     "prompt": "What does the maxim 'res inter alios acta' mean in both contract and evidence law?",
@@ -1551,7 +1551,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-c1",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "civil",
     "category": "Arcane Civil Law",
     "prompt": "In historical Roman and Louisiana civil law, what was an 'antichresis'?",
@@ -1567,12 +1567,12 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-c2",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "civil",
     "category": "Arcane Civil Law",
     "prompt": "In Louisiana property law, what is a 'predial servitude of drain' (natural servitude under La. C.C. art. 655)?",
     "choices": [
-      "An estate situated below is bound to receive the surface waters that flow naturally from an estate situated above",
+      "An estate situated below is bound to receive the waters that flow naturally from an estate situated above",
       "A neighbor's right to pipe sewage across a lower lot",
       "A parish's power to expropriate levees without compensation",
       "A right to pump groundwater from beneath an adjoining tract"
@@ -1583,7 +1583,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-c3",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "civil",
     "category": "Arcane Civil Law",
     "prompt": "Under Louisiana's 'droit de retour' (La. C.C. art. 1534), what may a donor stipulate in an inter vivos donation?",
@@ -1599,7 +1599,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-c4",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "civil",
     "category": "Arcane Civil Law",
     "prompt": "In Louisiana civil law, what does 'contra non valentem agere nulla currit praescriptio' allow?",
@@ -1615,7 +1615,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-m1",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "common",
     "category": "Arcane Common Law",
     "prompt": "Under the historical common-law 'Destructibility of Contingent Remainders' rule, what happened if a contingent remainder failed to vest when the preceding life estate ended?",
@@ -1631,7 +1631,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-m2",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "common",
     "category": "Arcane Common Law",
     "prompt": "What was a common-law 'writ of scire facias'?",
@@ -1647,7 +1647,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-m3",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "common",
     "category": "Arcane Common Law",
     "prompt": "In classic common-law property (Pierson v. Post), what does 'ferae naturae' govern?",
@@ -1655,7 +1655,7 @@ export const QUESTIONS: Question[] = [
       "Wild animals, which become private property only upon actual capture, mortal wounding, or deprivation of natural liberty",
       "Crops planted by a tenant before lease termination (emblements)",
       "Abandoned shipwrecks found on the high seas",
-      "Subsurface percolating groundwater"
+      "Percolating groundwater"
     ],
     "answer": 0,
     "citation": "Pierson v. Post, 3 Cai. R. 175 (N.Y. Sup. Ct. 1805)",
@@ -1663,7 +1663,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-m4",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "common",
     "category": "Arcane Common Law",
     "prompt": "What estate did the medieval English Statute De Donis Conditionalibus (1285) create?",
@@ -1679,7 +1679,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-x1",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "mixed",
     "category": "Arcane Mixed",
     "prompt": "What does the Latin maxim 'in pari delicto potior est conditio defendentis' mean in both traditions?",
@@ -1695,7 +1695,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-x2",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "mixed",
     "category": "Arcane Mixed",
     "prompt": "What does 'de minimis non curat lex' establish across both common law and civil law?",
@@ -1711,7 +1711,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-x3",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "mixed",
     "category": "Arcane Mixed",
     "prompt": "How does Louisiana's 'alluvion' (La. C.C. art. 499) compare to common-law 'accretion'?",
@@ -1727,7 +1727,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     "id": "d9-x4",
-    "depth": 9,
+    "collar": 9,
     "jurisdiction": "mixed",
     "category": "Arcane Mixed",
     "prompt": "What is the shared Roman-law origin of both Louisiana's 'negotiorum gestio' and common-law 'maritime salvage'?",
@@ -1745,6 +1745,6 @@ export const QUESTIONS: Question[] = [
 
 export const QUESTION_BY_ID = new Map<string, Question>(QUESTIONS.map((q) => [q.id, q]));
 
-export function questionsForDepth(depth: DepthLevel): Question[] {
-  return QUESTIONS.filter((q) => q.depth === depth);
+export function questionsForCollar(collar: CollarLevel): Question[] {
+  return QUESTIONS.filter((q) => q.collar === collar);
 }

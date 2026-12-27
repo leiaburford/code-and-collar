@@ -10,10 +10,10 @@ import {
 import { newId, type PlayerRow } from "@/lib/auth";
 import {
   JURISDICTION_LABEL,
-  maxDepthFromResults,
-  tierForDepth,
-  type DepthTier,
-} from "@/lib/depths";
+  bestCollarFromResults,
+  tierForCollar,
+  type CollarTier,
+} from "@/lib/collars";
 import { rankForXp } from "@/lib/ranks";
 import {
   computeRunTimeBonus,
@@ -270,7 +270,7 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
       updated[0].score,
     );
     const fresh = await snapshot(playerAfter, updated[0]);
-    const tier = tierForDepth(question.depth);
+    const tier = tierForCollar(question.collar);
     return {
       feedback: {
         correct: false,
@@ -279,9 +279,9 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
         correctIndex: orders[index].indexOf(question.answer),
         citation: question.citation,
         explanation: question.explanation,
-        depth: question.depth,
-        depthName: tier.name,
-        depthEmoji: tier.emoji,
+        collar: question.collar,
+        collarName: tier.name,
+        collarEmoji: tier.emoji,
         jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
         points: 0,
         timeBonus: 0,
@@ -302,7 +302,7 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
   const correct = gradeChoice(question, orders[index], choice as number);
   const nextStreak = correct ? run.run_streak + 1 : 0;
   const scored = scoreAnswer({
-    depth: question.depth,
+    collar: question.collar,
     correct,
     streakAfterAnswer: nextStreak,
   });
@@ -365,7 +365,7 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
   }
 
   const fresh = await snapshot(playerAfter, updated[0]);
-  const tier = tierForDepth(question.depth);
+  const tier = tierForCollar(question.collar);
   return {
     feedback: {
       correct,
@@ -374,9 +374,9 @@ export async function submitAnswer(player: PlayerRow, choice: number | null, tim
       correctIndex: orders[index].indexOf(question.answer),
       citation: question.citation,
       explanation: question.explanation,
-      depth: question.depth,
-      depthName: tier.name,
-      depthEmoji: tier.emoji,
+      collar: question.collar,
+      collarName: tier.name,
+      collarEmoji: tier.emoji,
       jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
       points: scored.points,
       timeBonus,
@@ -408,17 +408,14 @@ export async function reviewToday(player: PlayerRow) {
     dayNumber: dayNumber(date),
     items: ids.map((id, index) => {
       const question = QUESTION_BY_ID.get(id)!;
-      const tier = tierForDepth(question.depth);
+      const tier = tierForCollar(question.collar);
       const order = orders[index];
       const answer = answers[index];
       return {
         index,
-        depth: question.depth,
-        depthName: tier.name,
-        depthMeters: tier.meters,
-        depthEmoji: tier.emoji,
-        rarityLabel: tier.rarityLabel,
-        rarityPercent: tier.rarityPercent,
+        collar: question.collar,
+        collarName: tier.name,
+        collarEmoji: tier.emoji,
         jurisdiction: question.jurisdiction,
         jurisdictionLabel: JURISDICTION_LABEL[question.jurisdiction],
         category: question.category,
@@ -440,7 +437,7 @@ async function completedSummary(player: PlayerRow, run: RunRow) {
   const board = await todayLeaderboard(null);
   const rank = board.entries.findIndex((entry) => entry.playerId === player.id) + 1;
   const answers = parseJson<AnswerRecord[]>(run.answers, []);
-  const maxDepth: DepthTier | null = maxDepthFromResults(answers);
+  const bestCollar: CollarTier | null = bestCollarFromResults(answers);
   const timedOutRun = answers.some((a) => a.timedOut);
   const rawElapsed = run.completed_at
     ? Math.max(0, toMs(run.completed_at) - toMs(run.started_at))
@@ -463,15 +460,12 @@ async function completedSummary(player: PlayerRow, run: RunRow) {
     elapsedMs,
     timeRemainingMs,
     timeBonus,
-    maxDepth: maxDepth
+    bestCollar: bestCollar
       ? {
-          level: maxDepth.level,
-          name: maxDepth.name,
-          subtitle: maxDepth.subtitle,
-          meters: maxDepth.meters,
-          rarityLabel: maxDepth.rarityLabel,
-          rarityPercent: maxDepth.rarityPercent,
-          emoji: maxDepth.emoji,
+          level: bestCollar.level,
+          name: bestCollar.name,
+          subtitle: bestCollar.subtitle,
+          emoji: bestCollar.emoji,
         }
       : null,
   };

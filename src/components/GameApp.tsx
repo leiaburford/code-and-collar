@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DEPTH_TIERS, type DepthLevel, type Jurisdiction } from "@/lib/depths";
+import { COLLAR_TIERS, type CollarLevel, type Jurisdiction } from "@/lib/collars";
 import { SCHOOLS } from "@/lib/ranks";
 
 type RankInfo = { name: string; minXp: number; next: { name: string; minXp: number } | null };
@@ -17,13 +17,10 @@ type Player = {
 type PublicQuestion = {
   index: number;
   id: string;
-  depth: DepthLevel;
-  depthName: string;
-  depthSubtitle: string;
-  depthMeters: string;
-  depthEmoji: string;
-  rarityLabel: string;
-  rarityPercent: number;
+  collar: CollarLevel;
+  collarName: string;
+  collarSubtitle: string;
+  collarEmoji: string;
   jurisdiction: Jurisdiction;
   jurisdictionLabel: string;
   category: string;
@@ -34,13 +31,10 @@ type PublicQuestion = {
   basePoints: number;
 };
 
-type MaxDepthInfo = {
-  level: DepthLevel;
+type BestCollarInfo = {
+  level: CollarLevel;
   name: string;
   subtitle: string;
-  meters: string;
-  rarityLabel: string;
-  rarityPercent: number;
   emoji: string;
 };
 
@@ -67,7 +61,7 @@ type RunState = {
     elapsedMs: number;
     timeRemainingMs: number;
     timeBonus: number;
-    maxDepth: MaxDepthInfo | null;
+    bestCollar: BestCollarInfo | null;
   } | null;
 };
 
@@ -87,9 +81,9 @@ type Feedback = {
   correctIndex: number;
   citation: string;
   explanation: string;
-  depth: DepthLevel;
-  depthName: string;
-  depthEmoji: string;
+  collar: CollarLevel;
+  collarName: string;
+  collarEmoji: string;
   jurisdictionLabel: string;
   points: number;
   timeBonus: number;
@@ -105,12 +99,9 @@ type Feedback = {
 
 type ReviewItem = {
   index: number;
-  depth: DepthLevel;
-  depthName: string;
-  depthMeters: string;
-  depthEmoji: string;
-  rarityLabel: string;
-  rarityPercent: number;
+  collar: CollarLevel;
+  collarName: string;
+  collarEmoji: string;
   jurisdiction: Jurisdiction;
   jurisdictionLabel: string;
   category: string;
@@ -178,15 +169,15 @@ function jurisdictionClass(j: Jurisdiction): string {
 }
 
 function dukeLine(feedback: Feedback | null, completed: boolean): string {
-  if (completed && feedback?.runTimedOut) return "Clock hit zero! Solid dive — check your max depth on the board.";
+  if (completed && feedback?.runTimedOut) return "Clock hit zero! Good run. Check the board and your collar.";
   if (completed && feedback?.leveledUp) return `Rank up to ${feedback.rank}! The collar fits.`;
-  if (completed) return "That's a wrap. Check your depth and compare with your school.";
-  if (!feedback) return "You've got this. Let's see how deep you can go.";
-  if (feedback.correct && feedback.depth >= 8) return "Abyssal knowledge! Hardly anyone knows that one.";
-  if (feedback.correct && feedback.runStreak >= 3) return `That's a ${feedback.runStreak}-answer heater. Keep diving.`;
-  if (feedback.correct) return "Clean hit. Going deeper on the next one.";
+  if (completed) return "That's a wrap. Check the board and come back after midnight Central.";
+  if (!feedback) return "You've got this. One question at a time.";
+  if (feedback.correct && feedback.collar >= 8) return "Best-in-show answer! That one was a tough collar.";
+  if (feedback.correct && feedback.runStreak >= 3) return `That's a ${feedback.runStreak}-answer heater. Keep climbing.`;
+  if (feedback.correct) return "Yes. Clean answer. On to the next one.";
   if (feedback.timedOut) return "Clock ran out. Shake it off — Sheppie has the cite.";
-  return "Tough depth. Read Sheppie's note and keep descending.";
+  return "Missed that one. No shame. Read Sheppie's note and come back sharper.";
 }
 
 async function api<T>(path: string, token: string | null, init?: RequestInit): Promise<T> {
@@ -446,7 +437,7 @@ export function GameApp() {
         [0, 1, 2]
           .map((offset) => {
             const idx = start + offset;
-            const tier = DEPTH_TIERS[idx];
+            const tier = COLLAR_TIERS[idx];
             const ok = results[idx] === true;
             return `${tier.emoji}${ok ? "🟩" : "🟥"}`;
           })
@@ -457,15 +448,15 @@ export function GameApp() {
     const timeStr = summary
       ? `${formatElapsed(summary.elapsedMs)}${summary.timedOutRun ? " (Time)" : ""}`
       : "—";
-    const depthLine = summary?.maxDepth
-      ? `Max Depth: ${summary.maxDepth.emoji} Depth ${summary.maxDepth.level} — ${summary.maxDepth.name} (${summary.maxDepth.meters} · Top ${summary.maxDepth.rarityPercent}%)`
-      : "Max Depth: Shoreline (0m)";
+    const collarLine = summary?.bestCollar
+      ? `Best Collar: ${summary.bestCollar.emoji} ${summary.bestCollar.name}`
+      : "Best Collar: none yet";
     return [
       `Code & Collar #${today?.dayNumber ?? 1}`,
       `${summary?.correctCount ?? 0}/9 · ${summary?.score ?? 0} pts · ⏱ ${timeStr} · ${rank} · Streak ${summary?.streak ?? 0}`,
-      depthLine,
+      collarLine,
       rows,
-      "Mixed Jurisdiction Daily · Civil + Common Law",
+      "Sheppie & Duke Daily",
     ].join("\n");
   }
 
@@ -496,7 +487,7 @@ export function GameApp() {
   const summary = run?.summary ?? today?.run?.summary ?? null;
   const clockClass =
     remainingMs <= 20_000 ? "run-clock urgent" : remainingMs <= 45_000 ? "run-clock warn" : "run-clock";
-  const currentTier = question ? DEPTH_TIERS[question.depth - 1] : null;
+  const currentTier = question ? COLLAR_TIERS[question.collar - 1] : null;
 
   return (
     <div className="app-shell">
@@ -504,7 +495,7 @@ export function GameApp() {
         <div className="wrap topbar-inner">
           <div className="brand">
             <strong>Code &amp; Collar</strong>
-            <span>Mixed Jurisdiction Daily · Civil + Common Law</span>
+            <span>Louisiana Civil Law Daily</span>
           </div>
           <div className="rank-pill">{player?.rank.name ?? "1L Pup"}</div>
         </div>
@@ -516,14 +507,13 @@ export function GameApp() {
             <section className="hero-card">
               <img
                 src="/images/sheppie-duke.jpg"
-                alt="Sheppie, the legal scholar, and Duke, the courtroom hype buddy"
+                alt="Sheppie, the Civil Code scholar, and Duke, the courtroom hype buddy"
               />
               <div className="hero-copy">
                 <div className="kicker">Day {today?.dayNumber ?? "—"} · Resets midnight CT</div>
-                <h1>Nine depths. One 3:00 clock. How niche can you go?</h1>
+                <h1>Nine questions. One 3:00 clock. Same run for every classmate.</h1>
                 <p className="lede">
-                  Dive from 1L basics at the Surface down to arcane mixed-jurisdiction law in The Abyss.
-                  Louisiana Civil Law + Common Law, crisp rapid-fire prompts, with Sheppie on cites and Duke on hype.
+                  Sheppie keeps the citations honest. Duke keeps the streak loud. Nine crisp questions, Louisiana Civil Law and Common Law, on one clock.
                 </p>
                 <div className="stats">
                   <div className="stat"><b>{player?.streak ?? 0}</b><span>Day streak</span></div>
@@ -535,7 +525,7 @@ export function GameApp() {
                     <button className="btn btn-primary" onClick={() => setView("results")}>See today&apos;s result</button>
                   ) : (
                     <button className="btn btn-primary" disabled={busy} onClick={() => void startRun()}>
-                      {today?.run?.status === "in_progress" ? "Resume today's dive" : "Start today's dive"}
+                      {today?.run?.status === "in_progress" ? "Resume today's run" : "Start today's run"}
                     </button>
                   )}
                   <button className="btn btn-ghost" onClick={() => void openBoard("today")}>Live leaderboard</button>
@@ -544,12 +534,9 @@ export function GameApp() {
               </div>
             </section>
             <section className="panel">
-              <h2>How the dive works</h2>
+              <h2>How the run works</h2>
               <p className="lede">
-                Every daily run is 9 crisp questions on one continuous 3:00 clock—no long hypotheticals.
-                Each question descends deeper into the ocean, from Depth 1 Surface (1L Basics · 100 pts)
-                down to Depth 9 The Abyss (Ultra-Niche Arcane Law · 300 pts), mixing Louisiana Civil Law,
-                Common Law, and Mixed Jurisdiction contrasts. Finish fast with a hot streak for a time bonus.
+                Every daily run is 9 crisp questions on one continuous 3:00 clock. The collars climb from Puppy to Best in Show as the questions get harder, mixing Louisiana Civil Law, Common Law, and Mixed Jurisdiction. Finish fast with a hot streak for a time bonus.
               </p>
             </section>
           </>
@@ -569,32 +556,26 @@ export function GameApp() {
 
         {view === "play" && question && currentTier && (
           <section className="question-card">
-            <div
-              className="depth-meter"
-              style={{ ["--depth-bg" as string]: currentTier.color }}
-            >
-              <div className="depth-meter-top">
-                <div className="depth-title">
-                  <span>{question.depthEmoji}</span>
-                  <span>Depth {question.depth} · {question.depthName}</span>
-                  <span className="depth-meters-tag">({question.depthMeters})</span>
+            <div className="collar-track">
+              <div className="collar-track-top">
+                <div className="collar-title">
+                  <span>{question.collarEmoji}</span>
+                  <span>Collar {question.collar} · {question.collarName}</span>
                 </div>
-                <span className="rarity-pill">
-                  {question.rarityLabel} · Top {question.rarityPercent}%
-                </span>
+                <span className="collar-pill">{question.collarSubtitle}</span>
               </div>
-              <div className="depth-ladder" aria-label={`Depth ${question.depth} of 9`}>
-                {DEPTH_TIERS.map((tier, idx) => {
+              <div className="collar-ladder" aria-label={`Collar ${question.collar} of 9`}>
+                {COLLAR_TIERS.map((tier, idx) => {
                   const past = run?.results.find((r) => r.index === idx);
                   const cls =
                     idx === question.index
-                      ? "depth-step now"
+                      ? "collar-step now"
                       : past
                         ? past.correct
-                          ? "depth-step ok"
-                          : "depth-step miss"
-                        : "depth-step";
-                  return <span key={tier.level} className={cls} title={`Depth ${tier.level}: ${tier.name}`} />;
+                          ? "collar-step ok"
+                          : "collar-step miss"
+                        : "collar-step";
+                  return <span key={tier.level} className={cls} title={`Collar ${tier.level}: ${tier.name}`} />;
                 })}
               </div>
             </div>
@@ -628,7 +609,7 @@ export function GameApp() {
         {view === "feedback" && feedback && (
           <section className="feedback-card">
             <div className="kicker">
-              {feedback.depthEmoji} Depth {feedback.depth} ({feedback.depthName}) · {feedback.jurisdictionLabel} ·{" "}
+              {feedback.collarEmoji} {feedback.collarName} · {feedback.jurisdictionLabel} ·{" "}
               {feedback.correct ? "Correct" : feedback.timedOut ? "Time" : "Not quite"} · +{feedback.points} pts
             </div>
             <div className="mascot-row" style={{ marginTop: 12 }}>
@@ -651,7 +632,7 @@ export function GameApp() {
             )}
             <div className="stack">
               <button className="btn btn-primary" onClick={() => void continueAfterFeedback()}>
-                {feedback.completed ? "See results" : "Dive deeper →"}
+                {feedback.completed ? "See results" : "Next question"}
               </button>
             </div>
           </section>
@@ -670,38 +651,36 @@ export function GameApp() {
               {summary.timeBonus > 0 ? ` (+${summary.timeBonus} time bonus)` : ""} · Streak {summary.streak} · {summary.rankName}.
             </p>
 
-            <div className="depth-result-banner">
-              <div className="kicker">Max Depth Reached</div>
-              {summary.maxDepth ? (
+            <div className="collar-result-banner">
+              <div className="kicker">Best Collar Earned</div>
+              {summary.bestCollar ? (
                 <>
                   <h2>
-                    {summary.maxDepth.emoji} Depth {summary.maxDepth.level} — {summary.maxDepth.name} ({summary.maxDepth.meters})
+                    {summary.bestCollar.emoji} {summary.bestCollar.name}
                   </h2>
-                  <p>
-                    {summary.maxDepth.subtitle} · {summary.maxDepth.rarityLabel} (Top {summary.maxDepth.rarityPercent}%)
-                  </p>
+                  <p>{summary.bestCollar.subtitle}</p>
                 </>
               ) : (
                 <>
-                  <h2>🏖️ Shoreline (0m)</h2>
-                  <p>No depths cleared today — review Sheppie&apos;s notes and dive back in tomorrow.</p>
+                  <h2>🐾 Still a Puppy</h2>
+                  <p>No collars earned today. Review Sheppie&apos;s notes and come back tomorrow.</p>
                 </>
               )}
             </div>
 
             <div className="result-grid-9">
-              {DEPTH_TIERS.map((tier, index) => {
+              {COLLAR_TIERS.map((tier, index) => {
                 const ok = summary.results[index] === true;
                 return (
-                  <div className={`depth-cell ${ok ? "ok" : "miss"}`} key={tier.level}>
-                    <span>{tier.emoji} D{tier.level}</span>
+                  <div className={`collar-cell ${ok ? "ok" : "miss"}`} key={tier.level}>
+                    <span>{tier.emoji} {tier.name}</span>
                     <span>{ok ? "🟩" : "🟥"}</span>
                   </div>
                 );
               })}
             </div>
 
-            <div className="notice">Next dive unlocks at midnight Central. Countdown: {countdown}</div>
+            <div className="notice">Next run unlocks at midnight Central. Countdown: {countdown}</div>
             <pre className="notice" style={{ whiteSpace: "pre-wrap", fontFamily: "inherit" }}>{shareCard()}</pre>
             <div className="stack">
               <button className="btn btn-primary" onClick={() => void copyShare()}>{copied ? "Copied!" : "Copy shareable score card"}</button>
@@ -714,11 +693,11 @@ export function GameApp() {
 
         {view === "review" && review && (
           <section className="panel">
-            <h2>Review today&apos;s dive</h2>
+            <h2>Review today&apos;s answers</h2>
             {review.map((item) => (
               <article key={item.index} style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid var(--line)" }}>
                 <div className="meta-pills" style={{ marginTop: 0 }}>
-                  <span className="pill pill-cat">{item.depthEmoji} D{item.depth} · {item.depthName}</span>
+                  <span className="pill pill-cat">{item.collarEmoji} {item.collarName}</span>
                   <span className={jurisdictionClass(item.jurisdiction)}>{item.jurisdictionLabel}</span>
                   <span className="pill pill-cat">
                     {item.correct ? "Correct" : item.timedOut ? "Timed out" : "Missed"} · {item.points} pts

@@ -1,4 +1,4 @@
-import { tierForDepth, type DepthLevel } from "@/lib/depths";
+import { tierForCollar, type CollarLevel } from "@/lib/collars";
 
 export const RUN_DURATION_SECONDS = 180;
 export const RUN_DURATION_MS = RUN_DURATION_SECONDS * 1000;
@@ -10,11 +10,11 @@ export function streakMultiplier(streakAfterAnswer: number): number {
 }
 
 export function scoreAnswer(options: {
-  depth: DepthLevel;
+  collar: CollarLevel;
   correct: boolean;
   streakAfterAnswer: number;
 }): { points: number; basePoints: number; multiplier: number } {
-  const basePoints = tierForDepth(options.depth).basePoints;
+  const basePoints = tierForCollar(options.collar).basePoints;
   if (!options.correct) return { points: 0, basePoints, multiplier: 1 };
   const multiplier = streakMultiplier(options.streakAfterAnswer);
   const points = Math.round(basePoints * multiplier);
