@@ -416,7 +416,7 @@ async function api<T>(path: string, token: string | null, init?: RequestInit): P
   const headers = new Headers(init?.headers);
   if (token) headers.set("authorization", `Bearer ${token}`);
   if (init?.body) headers.set("content-type", "application/json");
-  const response = await fetch(path, { ...init, headers });
+  const response = await fetch(path, { ...init, headers, cache: "no-store" });
   const data = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (!response.ok) throw new Error(data.error || "Something went wrong.");
   return data;
@@ -456,6 +456,9 @@ export function GameApp() {
   const [inquiryDone, setInquiryDone] = useState(false);
   const [stats, setStats] = useState<PlayerStats | null>(null);
   const timeoutSent = useRef(false);
+  const loadedDate = useRef<string | null>(null);
+  const tokenRef = useRef<string | null>(null);
+  const rolloverBusy = useRef(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   const player = today?.player ?? null;
@@ -535,12 +538,12 @@ export function GameApp() {
             saveTodayLocal(payload.date, payload.run, payload.player?.school ?? null);
           } else if (payload.run.status === "in_progress") setView("play");
         } else {
-          const cached = readJson<{ date: string; run: RunState }>(TODAY_KEY_PREFIX + payload.date);
-          if (cached?.run?.status === "completed" && payload.player?.displayName) {
-            setRun(cached.run);
-            setView("results");
-          }
+          // No run on the server for today (Central Time): the day is fresh and playable.
+          // A cached result is never allowed to lock today, so a new day always opens clean.
+          setRun(null);
+          setView("home");
         }
+        loadedDate.current = payload.date;
         const sponsorPayload = await api<{ sponsors: Sponsor[] }>("/api/sponsors", null);
         if (!cancelled) setSponsors(sponsorPayload.sponsors);
       } catch (err) {
@@ -590,6 +593,8 @@ export function GameApp() {
   async function refreshToday(nextToken = token) {
     if (!nextToken) return;
     const payload = await api<TodayPayload>("/api/today", nextToken);
+    const rolledOver = loadedDate.current !== null && loadedDate.current !== payload.date;
+    loadedDate.current = payload.date;
     setToday(payload);
     setFetchedAt(Date.now());
     if (payload.stats) {
@@ -600,8 +605,76 @@ export function GameApp() {
       setRun(payload.run);
       syncClock(payload.run.remainingMs);
       if (payload.run.status === "completed") saveTodayLocal(payload.date, payload.run, payload.player?.school ?? null);
+      if (rolledOver) setView(payload.run.status === "completed" ? "results" : "play");
+    } else if (rolledOver) {
+      // Midnight Central passed while this page stayed open or was restored from memory.
+      // Yesterday's locked result goes away; today's new run is ready to start.
+      setRun(null);
+      setReview(null);
+      setFeedback(null);
+      setTyped("");
+      setView("home");
+    } else {
+      // Same day, but the server has no run for it: never keep a stale locked result on screen.
+      setRun((current) => {
+        if (current?.status === "completed") {
+          setView("home");
+          return null;
+        }
+        return current;
+      });
     }
   }
+
+  // Re-check the Central Time day whenever the player comes back to the page
+  // (tab switch, phone unlock, link reopened from memory) and when the countdown hits midnight.
+  useEffect(() => {
+    tokenRef.current = token;
+  }, [token]);
+
+  useEffect(() => {
+    async function checkForNewDay() {
+      const currentToken = tokenRef.current;
+      if (!currentToken || !loadedDate.current || rolloverBusy.current) return;
+      rolloverBusy.current = true;
+      try {
+        await refreshToday(currentToken);
+      } catch {
+        // Keep showing the current screen; the next return to the page will retry.
+      } finally {
+        rolloverBusy.current = false;
+      }
+    }
+    function onVisible() {
+      if (document.visibilityState === "visible") void checkForNewDay();
+    }
+    function onPageShow() {
+      void checkForNewDay();
+    }
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pageshow", onPageShow);
+    window.addEventListener("focus", onPageShow);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("focus", onPageShow);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!today || !loadedDate.current) return;
+    if (today.msUntilReset - (now - fetchedAt) > 0) return;
+    const currentToken = tokenRef.current;
+    if (!currentToken || rolloverBusy.current) return;
+    rolloverBusy.current = true;
+    refreshToday(currentToken)
+      .catch(() => undefined)
+      .finally(() => {
+        rolloverBusy.current = false;
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [now, today, fetchedAt]);
 
   async function saveProfile() {
     if (!token) return;
